@@ -1,0 +1,61 @@
+[project]
+name = "wealthlens-backend"
+version = "0.1.0"
+description = "WealthLens API: portfolio ingest, risk, signals, optimisation, compliance and agent tools"
+requires-python = "==3.12.*"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.32",
+    "pydantic>=2.9",
+    "pydantic-settings>=2.6",
+    "python-multipart>=0.0.17",
+    "pandas>=2.2",
+    "pyarrow>=18",
+    "casparser>=1.5,<2",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "pytest-cov>=6",
+    "httpx>=0.28",
+    "ruff>=0.8",
+    "mypy>=1.13",
+    "pandas-stubs>=2.2",
+]
+# Only used by scripts/, never by the running app or the tests' data path.
+data = [
+    "reportlab>=4.2",
+    "yfinance>=0.2.66",
+    "requests>=2.32",
+]
+
+[tool.uv]
+package = false
+default-groups = ["dev", "data"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q --strict-markers"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "ANN", "SIM", "RUF"]
+ignore = ["RUF001", "RUF002", "RUF003"]
+
+[tool.ruff.lint.flake8-bugbear]
+extend-immutable-calls = ["fastapi.File", "fastapi.Form", "fastapi.Depends"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+files = ["app"]
+plugins = ["pydantic.mypy"]
+
+[[tool.mypy.overrides]]
+module = ["casparser.*", "pyarrow.*"]
+ignore_missing_imports = true

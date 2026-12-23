@@ -1,0 +1,23 @@
+{
+  "instruments": {
+    "file": "instruments.csv",
+    "as_of": "2026-12-22",
+    "source": "Curated by hand; see PLAN.md",
+    "fetched_at": "2026-12-23T13:22:40+00:00",
+    "sha256": "1d5059bed243b232f0adcba8221e08c087fc6393f555b8e71c74a3e72d796b9b"
+  },
+  "prices": {
+    "file": "prices.parquet",
+    "as_of": "2026-12-22",
+    "source": "yfinance (NSE)",
+    "fetched_at": "2026-12-23T13:22:40+00:00",
+    "sha256": "695980a2400877f67f8f1fab07ce8ea037392c3197de9d857c6bbbc7c7848204"
+  },
+  "navs": {
+    "file": "navs.parquet",
+    "as_of": "2026-12-22",
+    "source": "AMFI NAV history via mfapi.in",
+    "fetched_at": "2026-12-23T13:22:40+00:00",
+    "sha256": "bcfc20a62fa8108d508df642e6f2d895299ccfb1acaf96d8c3c1396699ed051a"
+  }
+}

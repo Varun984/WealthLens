@@ -1,0 +1,22 @@
+services:
+  backend:
+    build: ./backend
+    ports: ["127.0.0.1:8000:8000"]
+    volumes:
+      - ./data/cache:/srv/data/cache:ro
+      - ./data/demo:/srv/data/demo:ro
+      - runtime:/srv/data/runtime
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 5s
+      retries: 10
+
+  frontend:
+    build: ./frontend
+    ports: ["127.0.0.1:3000:3000"]
+    depends_on:
+      backend:
+        condition: service_healthy
+
+volumes:
+  runtime:

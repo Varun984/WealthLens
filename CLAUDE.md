@@ -1,0 +1,22 @@
+# WealthLens
+
+An agentic wealth-intelligence demo for affluent Indian families: ingest a CAS statement and broker holdings, measure risk, read signals, propose a rebalance (mean-variance vs an RA-HRL allocator built in `research/`), check suitability, and explain every number.
+
+**Read PLAN.md before starting any task.** It holds the goal, MVP scope, architecture, stack, data sources, week-by-week plan and risks. Stay inside the MVP list unless I say otherwise; put new ideas in the "later" list in PLAN.md.
+
+## Rules
+
+- Work one module at a time. Write tests first, then the implementation, then run the tests.
+- Type every function. Quant code: pure functions with unit tests, no I/O. No network calls in tests; use cached data.
+- Every agent-facing tool returns JSON with a `sources` field. The agent may only state numbers returned by tools.
+- Backtests: fixed date-based train/test split, transaction costs included, report out-of-sample results only.
+- Never place real orders. Never give buy/sell advice outside the computed rebalance.
+- Only synthetic demo data in the repo. Real statements stay in .gitignore and never appear in code, logs or screenshots.
+- Keep PLAN.md's task checklist up to date as modules are finished.
+
+## Commands
+
+- Backend (from `backend/`): `uv sync`, `uv run pytest`, `uv run ruff check .`, `uv run mypy`, `uv run uvicorn app.main:app --reload`
+- Frontend (from `frontend/`): `npm ci`, `npm test`, `npm run lint`, `npm run dev`
+- Refresh cached market data (network): `uv run python -m scripts.refresh_cache`
+- Rebuild the demo family (offline): `uv run python -m scripts.generate_demo`

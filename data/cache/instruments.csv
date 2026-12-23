@@ -1,0 +1,16 @@
+isin,name,kind,asset_class,sector,symbol,amfi
+INE002A01018,Reliance Industries,stock,equity,Energy,RELIANCE.NS,
+INE040A01034,HDFC Bank,stock,equity,Financials,HDFCBANK.NS,
+INE090A01021,ICICI Bank,stock,equity,Financials,ICICIBANK.NS,
+INE009A01021,Infosys,stock,equity,Information Technology,INFY.NS,
+INE467B01029,Tata Consultancy Services,stock,equity,Information Technology,TCS.NS,
+INE154A01025,ITC,stock,equity,Consumer Staples,ITC.NS,
+INE018A01030,Larsen & Toubro,stock,equity,Industrials,LT.NS,
+INF204KB17I5,Nippon India ETF Gold BeES,etf,gold,,GOLDBEES.NS,
+INF247L01AP3,Motilal Oswal Nasdaq 100 ETF,etf,us_equity,,MON100.NS,
+INF179K01YV8,HDFC Large Cap Fund,fund,equity,,,119018
+INF109K016L0,ICICI Prudential Large Cap Fund,fund,equity,,,120586
+INF879O01027,Parag Parikh Flexi Cap Fund,fund,equity,,,122639
+INF846K01EH3,Axis Midcap Fund,fund,equity,,,120505
+INF179K01XD8,HDFC Corporate Bond Fund,fund,debt,,,118987
+INF109K01Q49,ICICI Prudential Liquid Fund,fund,cash,,,120197

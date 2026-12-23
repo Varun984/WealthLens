@@ -1,0 +1,30 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# real statements and local state: never committed
+data/private/
+data/runtime/
+
+# python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# node
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+
+# os / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
