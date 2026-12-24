@@ -28,13 +28,13 @@ The MVP deliberately places no real trades and gives no personalised advice: it 
 
 ## Architecture
 
-The Claude agent is a thin planner: all maths lives in tested Python tools, and every tool reads and writes one portfolio store.
+The agent is a thin planner: all maths lives in tested Python tools, and every tool reads and writes one portfolio store.
 
 ```text
 You or an adviser  (Next.js dashboard + chat)
         |
         v
-Claude agent  (plans steps, calls tools, cites every number)
+Chat agent  (plans steps, calls tools, cites every number)
         |  tool calls
         +--> Risk           VaR, CVaR, drawdown, fund overlap
         +--> Signals        momentum, valuation band, HMM regime
@@ -58,7 +58,7 @@ WealthLens/
 ├── CLAUDE.md
 ├── README.md
 ├── docker-compose.yml
-├── .env.example                  # ANTHROPIC_API_KEY etc.; the real .env is git-ignored
+├── .env.example                  # GEMINI_API_KEY; the real .env is git-ignored
 ├── .gitignore                    # .env, data/private/, data/runtime/
 ├── .github/workflows/ci.yml      # lint + tests for backend and frontend
 │
@@ -125,14 +125,14 @@ WealthLens/
 
 ## Tech stack
 
-Python does the maths, a thin TypeScript UI shows it, and Claude drives the agent through typed tools. Every choice below is common, free to run and easy for Claude Code to scaffold.
+Python does the maths, a thin TypeScript UI shows it, and a language model drives the agent through typed tools. Every choice below is common, free to run and easy for Claude Code to scaffold.
 
 | Layer | Choice | Why |
 | --- | --- | --- |
 | Backend API | Python 3.12, FastAPI, Pydantic | Quant libraries live in Python; typed schemas double as agent tool definitions |
 | Quant | pandas, numpy, scipy, PyPortfolioOpt, hmmlearn; RA-HRL built with PyTorch / Stable-Baselines3 | Proven libraries for risk, optimisation and regimes |
 | PDF parsing | pdfplumber (+ casparser for CAS statements) | CAS PDFs are password-protected and structured; casparser handles most of the work |
-| Agent | Claude via the Anthropic API with tool use (or the Claude Agent SDK) | Each module is exposed as a tool; the agent plans, calls tools and cites their outputs |
+| Agent | Google Gemini API, free tier, with function calling. The model sits behind a small interface, so Claude or another provider can replace it | Free with no card. Each module is exposed as a tool; the agent plans, calls tools and cites their outputs |
 | Storage | SQLite (Postgres later), plus a JSON audit log | Zero setup for a demo, easy to inspect |
 | Frontend | Next.js + Tailwind + Recharts | Clean dashboard and chat in one app |
 | Quality | pytest, ruff, GitHub Actions, Docker Compose | One command to run, tests on every push |
@@ -160,7 +160,7 @@ Each gate is a check you must pass before moving on; if one slips, cut from the 
 
 - **Week 1, Foundations:** repo, CI, Docker; synthetic family data; Ingest (CAS + CSV); local price cache. *Gate: the demo CAS parses correctly.*
 - **Week 2, Risk and signals:** Risk with tests; fund overlap; 3 backtested signals; dashboard v1.
-- **Week 3, Optimise and agent:** mean-variance baseline; RA-HRL adapter; compliance and audit log; rebalance order list; Claude agent with tools. *Gate: the MVP runs end to end. Freeze scope here.*
+- **Week 3, Optimise and agent:** mean-variance baseline; RA-HRL adapter; compliance and audit log; rebalance order list; agent with tools. *Gate: the MVP runs end to end. Freeze scope here.*
 - **Week 4, Polish and demo:** UI polish; README, GIF, deploy; demo video. *Gate: the live demo runs without a hitch.*
 
 Work module by module with Claude Code: ask for tests first, then the implementation, then run the tests yourself before moving to the next module.
@@ -234,39 +234,39 @@ Tick a task only when its tests pass. Within each module: tests first, then the 
 ### Week 3: Optimise and agent
 
 **optimise**
-- [ ] Mean-variance baseline with PyPortfolioOpt
-- [ ] RA-HRL allocator built and trained in `research/`: PPO + TD3, HMM regime input, CVaR constraint, training dates only
-- [ ] RA-HRL training is repeatable from fixed seeds; results reported across several seeds, not the best one
-- [ ] RA-HRL adapter: loads the trained weights from `research/`, returns target weights that sum to 1
-- [ ] Both allocators run on the same assets, dates and costs
-- [ ] Comparison: CAGR, Sharpe, max drawdown, turnover, out-of-sample only
-- [ ] Agent tool and endpoint
+- [x] Mean-variance baseline with PyPortfolioOpt
+- [x] RA-HRL allocator built and trained in `research/`: PPO + TD3, HMM regime input, CVaR constraint, training dates only
+- [x] RA-HRL training is repeatable from fixed seeds; results reported across several seeds, not the best one
+- [x] RA-HRL adapter: loads the trained weights from `research/`, returns target weights that sum to 1
+- [x] Both allocators run on the same assets, dates and costs
+- [x] Comparison: CAGR, Sharpe, max drawdown, turnover, out-of-sample only
+- [x] Agent tool and endpoint
 
 **compliance**
-- [ ] Risk-profile questionnaire and scoring
-- [ ] Suitability rules: equity cap by profile, single-stock cap
-- [ ] Append-only audit log of every suggestion with its inputs and reasons
-- [ ] Test that existing log entries cannot be edited or removed through the app
-- [ ] Agent tool and endpoint
+- [x] Risk-profile questionnaire and scoring
+- [x] Suitability rules: equity cap by profile, single-stock cap
+- [x] Append-only audit log of every suggestion with its inputs and reasons
+- [x] Test that existing log entries cannot be edited or removed through the app
+- [x] Agent tool and endpoint
 
 **execution**
-- [ ] Current vs target weights to an order list: whole units for stocks, cash left over reported
-- [ ] No broker connection anywhere in the code; output labelled as a simulation
-- [ ] Agent tool and endpoint
+- [x] Current vs target weights to an order list: whole units for stocks, cash left over reported
+- [x] No broker connection anywhere in the code; output labelled as a simulation
+- [x] Agent tool and endpoint
 
 **agent**
-- [ ] Claude tool-use loop over the module tools, with token and step caps
-- [ ] Every number in an answer is checked against tool outputs; unmatched numbers are blocked
-- [ ] Refuses buy/sell advice outside the computed rebalance
-- [ ] Tests run on recorded API responses, with no live calls
-- [ ] Chat endpoint and chat page with clickable citations
+- [x] Tool-use loop (Gemini free tier) over the module tools, with token and step caps
+- [x] Every number in an answer is checked against tool outputs; unmatched numbers are blocked
+- [x] Refuses buy/sell advice outside the computed rebalance
+- [x] Tests run on hand-written API responses, with no live calls
+- [x] Chat endpoint and chat page with clickable citations
 
 *Gate: the MVP runs end to end, from upload to order list. Freeze scope here.*
 
 ### Week 4: Polish and demo
 
 - [ ] Order-list and compliance screens, UI polish
-- [ ] Full demo runs offline except for the Claude API
+- [ ] Full demo runs offline except for the Gemini API
 - [ ] README: architecture diagram, one-command run, coverage badge, limitations
 - [ ] Deploy backend and frontend
 - [ ] Demo GIF and 2-minute video
@@ -276,11 +276,10 @@ Tick a task only when its tests pass. Within each module: tests first, then the 
 
 ### Open points
 
-- [ ] **RA-HRL is a new build:** there is no existing code to load, so it is designed, trained and tested here in week 3. Quote only what this repo's out-of-sample backtest shows, even if mean-variance wins.
-- [ ] **RA-HRL scope:** the allocator works on Nifty 50 stocks, but the demo family also holds funds and gold. Plan: compare both allocators on the stock portion only and leave the rest unchanged.
+- [x] **RA-HRL is a new build:** designed, trained and tested here in week 3. Out of sample it lost to mean-variance and to equal weights; the README gives the numbers and the reason.
+- [x] **RA-HRL scope:** the allocator works on Nifty 50 stocks, but the demo family also holds funds and gold. Decision: compare both allocators on the stock portion only and leave the rest unchanged.
 - [x] **Nifty 50 P/E history:** taken from NSE's daily index snapshot archive. The March 2021 change from standalone to consolidated earnings is spliced.
-- [ ] **Survivorship bias:** using today's Nifty 50 members for past dates flatters a backtest. Use historical members, or state the limitation beside the results.
-
+- [x] **Survivorship bias:** using today's Nifty 50 members for past dates flatters a backtest. The limitation is stated beside the results.
 - [ ] **Real CAS check:** ingest is tested on a synthetic statement only. Try one real CAMS or KFintech PDF locally from `data/private/`.
 
 ### Later
@@ -288,6 +287,7 @@ Tick a task only when its tests pass. Within each module: tests first, then the 
 New ideas go here, not into the MVP.
 
 - Stretch items from the scope table above
+- RA-HRL: a loss limit that recovers faster after a crash. It needs a new held-out period to be judged fairly, because the 2020 onwards results have been seen
 
 ## Demo script
 
@@ -310,5 +310,6 @@ The biggest risk is breadth: seven modules done shallowly impress less than five
 | Agent invents numbers | The agent may only state figures returned by tools; each answer lists its tool calls |
 | Looks like investment advice | Label it a research demo; no buy/sell calls outside the computed rebalance; no real orders |
 | Real financial data leaks | Synthetic demo data in the repo; real statements in .gitignore and never in screenshots |
-| Free data source breaks on demo day | Cache all prices locally; the demo runs fully offline except the Claude API |
-| API cost | Use a smaller Claude model for routine tool calls and cap tokens per request |
+| Free data source breaks on demo day | Cache all prices locally; the demo runs fully offline except the Gemini API |
+| API cost and limits | Free Gemini tier with billing off; steps and tokens are capped per question, and a used-up limit gives a clear message |
+| Free-tier text may be used by Google | The chat refuses any portfolio that was not loaded from the demo files |

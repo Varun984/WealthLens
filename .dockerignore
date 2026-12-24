@@ -1,0 +1,10 @@
+# For deploy/Dockerfile. Nothing is sent to the build unless it is listed here.
+*
+!backend/pyproject.toml
+!backend/uv.lock
+!backend/app
+!backend/scripts
+!data/cache
+!data/demo
+!research/policies.json
+**/__pycache__

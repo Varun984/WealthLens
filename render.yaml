@@ -1,0 +1,15 @@
+# Render blueprint for the backend, on the free plan. The frontend goes on Vercel: see README.md.
+services:
+  - type: web
+    name: wealthlens-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./deploy/Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    autoDeployTrigger: 'off'
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false # typed in on Render, never stored here
+      - key: WEALTHLENS_CORS_ORIGINS
+        sync: false # the frontend's address, such as ["https://wealthlens.vercel.app"]
