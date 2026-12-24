@@ -6,7 +6,7 @@ A conflict-free audit of a family's investments. It reads a CAS statement and br
 
 A team of AI agents does the review: it plans, investigates, checks its own work and stops for your approval. A second agent, the watcher, wakes the team only when something changes.
 
-**Status:** works end to end on a synthetic family. Deployment is next.
+**Status:** works end to end on a synthetic family. Live demo: <https://wealthlens-beta.vercel.app> (free server, so the first visit can take a minute or two).
 
 This is not investment advice, and it never places orders. All data in the repo about people is synthetic.
 

@@ -275,7 +275,7 @@ Tick a task only when its tests pass. Within each module: tests first, then the 
 - [x] Full demo runs offline except for the Gemini API
 - [x] README: architecture diagram, one-command run, CI badge, limitations
 - [x] Free deployment setup: Render blueprint and Vercel steps, tried locally under the free tier's limits
-- [ ] Deploy backend and frontend, after the local review
+- [x] Deploy backend and frontend: Render and Vercel, free plans, checked on the public site
 - [x] Demo GIF
 - [ ] 2-minute video
 - [x] Demo rehearsed 3 times in a row without a hitch
@@ -299,7 +299,7 @@ Varun chose the audit as the lead feature and dropped the RA-HRL allocator. Its 
 - [x] Trace of every step behind an answer
 - [x] Fixed question set, graded by rule, with the live score saved in `data/eval`
 - [x] Audit first on the dashboard, with the reliability score
-- [ ] Reviewed by Varun, then deployed
+- [x] Reviewed by Varun, then deployed
 
 ### Agent team and watcher (24 Dec 2026)
 
