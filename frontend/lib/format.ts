@@ -30,6 +30,10 @@ export const formatDate = (iso: string): string =>
     timeZone: "UTC",
   });
 
+/** Dates inside a sentence from the API, in the same style. */
+export const datesInText = (text: string): string =>
+  text.replace(/\b\d{4}-\d{2}-\d{2}\b/g, formatDate);
+
 const ASSET_CLASSES: Record<string, string> = {
   equity: "Indian equity",
   us_equity: "US equity",

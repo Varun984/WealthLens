@@ -7,9 +7,12 @@ import { CostSection } from "@/components/CostSection";
 import { OptimiserSection } from "@/components/OptimiserSection";
 import { RebalanceSection } from "@/components/RebalanceSection";
 import { ReliabilitySection } from "@/components/ReliabilitySection";
+import { ReviewSection } from "@/components/ReviewSection";
 import { RiskSection } from "@/components/RiskSection";
 import { SignalsSection } from "@/components/SignalsSection";
+import { TeamScore } from "@/components/TeamScore";
 import { UploadForm } from "@/components/UploadForm";
+import { WatchSection } from "@/components/WatchSection";
 import {
   ApiError,
   loadDashboard,
@@ -17,12 +20,16 @@ import {
   loadOptimiser,
   loadQuestionnaire,
   loadSignals,
+  loadTeamScore,
+  loadWatchYear,
   type Dashboard,
   type Evaluation,
   type OptimiseReport,
   type Questionnaire,
   type SignalsReport,
+  type TeamComparison,
   type ToolResult,
+  type WatchYear,
 } from "@/lib/api";
 
 const NOT_FOUND = 404;
@@ -33,6 +40,8 @@ export default function Home() {
   const [optimiser, setOptimiser] = useState<ToolResult<OptimiseReport> | null>(null);
   const [questionnaire, setQuestionnaire] = useState<Questionnaire | null>(null);
   const [evaluation, setEvaluation] = useState<ToolResult<Evaluation> | null>(null);
+  const [year, setYear] = useState<ToolResult<WatchYear> | null>(null);
+  const [teamScore, setTeamScore] = useState<ToolResult<TeamComparison> | null>(null);
   const [loading, setLoading] = useState(true);
   const [problem, setProblem] = useState<string | null>(null);
 
@@ -59,6 +68,12 @@ export default function Home() {
     loadEvaluation()
       .then(setEvaluation)
       .catch(() => {}); // the score is extra; the dashboard works without it
+    loadWatchYear()
+      .then(setYear)
+      .catch(() => {});
+    loadTeamScore()
+      .then(setTeamScore)
+      .catch(() => {});
     loadQuestionnaire()
       .then(setQuestionnaire)
       .catch((e: ApiError) => setProblem(e.message));
@@ -85,6 +100,9 @@ export default function Home() {
       )}
       {loading && <p className="text-sm text-muted">Looking for a loaded portfolio…</p>}
       {dashboard && <CostSection result={dashboard.costs} />}
+      {dashboard && <ReviewSection />}
+      {year && <WatchSection result={year} />}
+      {teamScore && <TeamScore result={teamScore} />}
       {dashboard && <ChatSection />}
       {evaluation && <ReliabilitySection result={evaluation} />}
       {dashboard && <RiskSection dashboard={dashboard} />}

@@ -14,6 +14,7 @@ from app.agent.model import AgentUnavailableError, Reply, ToolReply, ToolRequest
 
 MAX_TOKENS = 6_000  # for one response, including the model's thinking
 TIMEOUT_MS = 40_000
+USED_UP = 429  # each model has its own limit
 BUSY = {500, 502, 503, 504}
 
 BUSY_MESSAGE = "Google's free models are overloaded right now. Try again in a minute"
@@ -61,7 +62,7 @@ class GeminiConversation:
                     model=self._models[0], contents=list(self._contents), config=self._config
                 )
             except errors.APIError as e:
-                if e.code not in BUSY or len(self._models) == 1:
+                if e.code not in BUSY | {USED_UP} or len(self._models) == 1:
                     raise AgentUnavailableError(_explain(e)) from e
             except httpx.TimeoutException as e:
                 if len(self._models) == 1:
@@ -110,7 +111,11 @@ class GeminiModel:
         self._models = models
 
     def start(
-        self, system: str, tools: Sequence[ToolSpec], history: Sequence[Turn]
+        self,
+        system: str,
+        tools: Sequence[ToolSpec],
+        history: Sequence[Turn],
+        careful: bool = False,
     ) -> GeminiConversation:
         declarations = [
             types.FunctionDeclaration(
@@ -125,7 +130,9 @@ class GeminiModel:
             max_output_tokens=MAX_TOKENS,
         )
         contents = [_content("user" if t.role == "user" else "model", t.text) for t in history]
-        return GeminiConversation(self._client, self._models, config, contents)
+        # The models are listed fastest first, which is also weakest first.
+        models = list(reversed(self._models)) if careful else self._models
+        return GeminiConversation(self._client, models, config, contents)
 
 
 def _content(role: str, text: str) -> types.Content:
@@ -133,7 +140,7 @@ def _content(role: str, text: str) -> types.Content:
 
 
 def _explain(error: errors.APIError) -> str:
-    if error.code == 429:
+    if error.code == USED_UP:
         return (
             "The free Gemini limit is used up for now. Try again in a minute, or tomorrow if it"
             " keeps happening"

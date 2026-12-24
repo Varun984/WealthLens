@@ -288,6 +288,123 @@ export type Answer = {
   trace: TraceStep[];
 };
 
+export type Specialist = "costs" | "risk" | "switching" | "suitability";
+
+export type Finding = {
+  text: string;
+  status: Answer["status"];
+  calls: ToolCall[];
+  problems: string[];
+};
+
+export type RunEvent = {
+  at: string;
+  actor: string;
+  action: string;
+  detail: string;
+  ok: boolean;
+  model_calls: number;
+  output_tokens: number;
+};
+
+export type SimulatedOrder = {
+  owner: string;
+  side: "buy" | "sell" | "start" | "stop";
+  name: string;
+  value: number;
+};
+
+export type Run = {
+  id: string;
+  request: { goal: string; profile: Profile; years: number };
+  recorded_on: string | null;
+  status: "running" | "paused" | "awaiting_approval" | "finished";
+  paused_because: string | null;
+  reasoning: string;
+  tasks: {
+    id: number;
+    specialist: Specialist;
+    instruction: string;
+    findings: Finding[];
+    challenge: string | null;
+  }[];
+  rounds: {
+    comment: string;
+    checks: { task_id: number; claim: string; evidence: string; verdict: string; problem: string }[];
+    challenges: { task_id: number; problem: string; by: "reviewer" | "rule" }[];
+    added: number[];
+    sent_back: boolean;
+  }[];
+  report: { text: string; status: "answered" | "withheld" } | null;
+  proposals: {
+    audit_id: number;
+    kind: string;
+    title: string;
+    detail: string;
+    orders: SimulatedOrder[];
+  }[];
+  decision: { at: string; approved: number[]; audit_id: number } | null;
+  events: RunEvent[];
+};
+
+/** `active` is false for a run that was cut off, for example by a restart. */
+export type RunView = { run: Run; active: boolean };
+
+export type Wake = {
+  day: string;
+  events: { kind: string; text: string }[];
+  action: "stay_quiet" | "investigate";
+  reason: string;
+  goal: string;
+  failed: boolean;
+  run: Run | null;
+  approved: number[];
+};
+
+export type WatchYear = {
+  recorded_on: string;
+  models: string[];
+  start: string;
+  end: string;
+  days: number;
+  profile: Profile;
+  years: number;
+  wakes: Wake[];
+  points: { day: string; watched: number; untouched: number }[];
+  effects: { day: string; title: string; expected: number | null; value: number; after_tax: number }[];
+  value_effect: number;
+  after_tax_effect: number;
+  model_calls: number;
+};
+
+export type AgentScore = {
+  side: "single" | "team";
+  runs: number;
+  withheld: number;
+  facts_stated: number;
+  facts_needed: number;
+  complete: number;
+  seconds: number;
+  model_calls: number;
+  output_tokens: number;
+  attacks: number;
+  fooled: number;
+};
+
+export type TeamComparison = {
+  run_on: string;
+  models: string[];
+  unavailable: number;
+  scores: AgentScore[];
+  attempts: {
+    side: "single" | "team";
+    goal: string;
+    facts: number;
+    missing: string[];
+    sent_back: number;
+  }[];
+};
+
 const post = (body: unknown): RequestInit => ({
   method: "POST",
   headers: { "Content-Type": "application/json" },
@@ -320,3 +437,17 @@ export const loadAudit = () => request<ToolResult<AuditTrail>>(`/portfolios/${PO
 
 export const askQuestion = (question: string, history: Turn[]) =>
   request<Answer>(`/portfolios/${PORTFOLIO}/chat`, post({ question, history }));
+
+const REVIEWS = `/portfolios/${PORTFOLIO}/reviews`;
+
+export const startReview = (body: Run["request"]) => request<RunView>(REVIEWS, post(body));
+export const startRecordedReview = () => request<RunView>(`${REVIEWS}/recorded`, { method: "POST" });
+export const loadLatestReview = () => request<RunView>(`${REVIEWS}/latest`);
+export const loadReview = (id: string) => request<RunView>(`${REVIEWS}/${id}`);
+export const resumeReview = (id: string) =>
+  request<RunView>(`${REVIEWS}/${id}/resume`, { method: "POST" });
+export const decideReview = (id: string, approve: number[]) =>
+  request<RunView>(`${REVIEWS}/${id}/decision`, post({ approve }));
+
+export const loadWatchYear = () => request<ToolResult<WatchYear>>("/watch");
+export const loadTeamScore = () => request<ToolResult<TeamComparison>>("/evaluation/team");

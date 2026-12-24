@@ -2,8 +2,8 @@
 
 import { useState, type FormEvent } from "react";
 import { Card } from "@/components/Card";
-import { askQuestion, type Answer, type ToolCall, type Turn } from "@/lib/api";
-import { splitCitations } from "@/lib/citations";
+import { CitedText } from "@/components/CitedText";
+import { askQuestion, type Answer, type Turn } from "@/lib/api";
 
 type Exchange = { question: string; answer: Answer };
 
@@ -104,38 +104,11 @@ export function ChatSection() {
 }
 
 function AnswerView({ answer }: { answer: Answer }) {
-  const [open, setOpen] = useState<ToolCall | null>(null);
   return (
     <>
-      <p className="max-w-prose whitespace-pre-line">
-        {splitCitations(answer.text).map((piece, i) => {
-          if ("text" in piece) return piece.text;
-          const call = answer.calls.find((c) => c.citation === piece.citation);
-          return (
-            <button
-              key={i}
-              onClick={() => setOpen(open === call ? null : (call ?? null))}
-              aria-label={`Show source ${piece.citation}`}
-              className="mx-0.5 rounded border border-line px-1 text-xs"
-            >
-              {piece.citation}
-            </button>
-          );
-        })}
-      </p>
+      <CitedText text={answer.text} calls={answer.calls} />
       {answer.status === "withheld" && answer.problems.length > 0 && (
         <p className="text-xs text-muted">Why: {answer.problems.join(". ")}</p>
-      )}
-      {open && (
-        <div className="rounded-md border border-line p-3 text-xs">
-          <p className="font-medium">
-            {open.citation}. {open.name}
-          </p>
-          <p className="text-muted">
-            From {open.result.sources.map((s) => `${s.ref} (${s.as_of})`).join(", ")}
-          </p>
-          <pre className="mt-2 max-h-72 overflow-auto">{JSON.stringify(open.result.data, null, 2)}</pre>
-        </div>
       )}
       <details className="text-xs text-muted">
         <summary className="cursor-pointer">

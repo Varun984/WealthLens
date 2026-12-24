@@ -3,8 +3,11 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
 from app.agent.model import AgentUnavailableError
+from app.agent.review.router import router as review_router
+from app.agent.review.store import ReviewNotFoundError
 from app.agent.router import NotDemoDataError, evaluation_router
 from app.agent.router import router as agent_router
+from app.agent.watch.router import router as watch_router
 from app.compliance.router import router as compliance_router
 from app.config import get_settings
 from app.core.store import PortfolioNotFoundError
@@ -32,6 +35,8 @@ app.include_router(optimise_router)
 app.include_router(compliance_router)
 app.include_router(agent_router)
 app.include_router(evaluation_router)
+app.include_router(review_router)
+app.include_router(watch_router)
 
 
 @app.exception_handler(IngestError)
@@ -59,8 +64,9 @@ def _unavailable(_: Request, error: Exception) -> JSONResponse:
     return JSONResponse({"message": str(error), "details": []}, status_code=503)
 
 
+@app.exception_handler(ReviewNotFoundError)
 @app.exception_handler(PortfolioNotFoundError)
-def _not_found(_: Request, error: PortfolioNotFoundError) -> JSONResponse:
+def _not_found(_: Request, error: Exception) -> JSONResponse:
     return JSONResponse({"message": str(error)}, status_code=404)
 
 

@@ -8,6 +8,8 @@ Build **WealthLens**: a working, agentic wealth-intelligence demo for one afflue
 
 The lead feature is a **conflict-free portfolio audit**. Upload a family’s CAS statement and broker holdings. WealthLens shows what commissions and duplicated funds cost the family each year in rupees, plans the way out after tax and exit loads, checks the plan against suitability rules, and gives the source of every number. An agent explains it in plain English, and its reliability is measured.
 
+An **agent team** does the audit's thinking: it plans, investigates, reviews its own work and stops for a person's approval. A **watcher** wakes it when something changes. All maths and hard limits stay in tested code.
+
 Risk, signals and a mean-variance rebalance support the audit.
 
 Honest backtests, correct risk maths, clean module boundaries and reproducibility matter more than UI polish.
@@ -25,6 +27,7 @@ Ship the MVP by week 3 and keep week 4 for polish and the demo. Stretch items on
 | Optimise | Mean-variance vs equal weights, compared on the same backtest | Tax-aware rebalancing (LTCG/STCG) |
 | Compliance | Risk-profile questionnaire, suitability checks, audit log of every suggestion | SEBI-style disclosure report as PDF |
 | Execution | Rebalance order list (buy/sell quantities), no real orders | Paper-trading simulator |
+| Agent team | A review run with a planner, four specialists, a reviewer that can send work back, and an approval gate; saved after every step; a watcher replayed over the past 12 months; recorded runs that play back offline; measured against a single agent | Watching a live portfolio every day |
 | Agent | Chat that answers from the portfolio using tools, with every number traceable, a trace of each step, and a measured score | Proactive weekly brief by email |
 
 The MVP deliberately places no real trades and gives no personalised advice: it is a research and analytics demo.
@@ -96,7 +99,8 @@ WealthLens/
 └── data/
     ├── demo/                     # synthetic Sharma family: CAS PDF, broker CSV, expected holdings
     ├── cache/                    # committed snapshot of prices, NAVs, index P/E, fund holdings, fund plans
-    ├── eval/                     # last measured score of the chat
+    ├── eval/                     # last measured scores: the chat, and the team against one agent
+    ├── review/, watch/           # recorded model replies, for playback without the live model
     ├── runtime/                  # git-ignored: SQLite database, audit log
     └── private/                  # git-ignored: any real statement used for local testing
 ```
@@ -297,6 +301,22 @@ Varun chose the audit as the lead feature and dropped the RA-HRL allocator. Its 
 - [x] Audit first on the dashboard, with the reliability score
 - [ ] Reviewed by Varun, then deployed
 
+### Agent team and watcher (24 Dec 2026)
+
+Varun asked for agentic AI to be the visible core. It is built on the branch `agentic-review`.
+
+- [x] Review run: planner, four specialists, a reviewer that can send work back, a writer
+- [x] Hard checks in code at every hand-over: numbers, citations, advice, blocked proposals
+- [x] Stops for a person's approval before any simulated order; the decision goes in the audit log
+- [x] Saved after every step; resumes after a crash, a failed tool or a busy model
+- [x] Live board and step-by-step replay of any run
+- [x] SIP redirect planner and a suitability limits tool
+- [x] Watcher: code notices events, the agent decides whether they matter
+- [x] Replay of the past 12 months that sees only data up to each day, compared with doing nothing
+- [x] Recorded model replies that play back through the real tools and checks
+- [ ] Measured against a single agent, including instructions hidden in a statement
+- [ ] Reviewed by Varun, then merged
+
 ### Open points
 
 - [x] **Scope of the rebalance:** it works on Nifty 50 stocks held directly and leaves funds and gold unchanged. The audit covers the funds.
@@ -308,6 +328,8 @@ Varun chose the audit as the lead feature and dropped the RA-HRL allocator. Its 
 
 New ideas go here, not into the MVP.
 
+- Run the watcher every day on a live portfolio, with a notification
+- Tell the watcher what it already looked into, so it does not investigate the same limit again
 - Stretch items from the scope table above
 - Tax: surcharge, losses brought forward, and the 31 January 2018 cost rule for older units
 - Tax on gains in the share rebalance
@@ -315,14 +337,16 @@ New ideas go here, not into the MVP.
 
 ## Demo script
 
-Five minutes, on the synthetic family:
+Eight minutes, on the synthetic family:
 
 1. **Upload:** load the family; the audit appears first.
 2. **Audit:** commission a year in rupees, the money in the same shares twice, and the SIPs still going into regular plans. Open the sources.
 3. **Switch plan:** compare the choices for 10 years, then for 1 year. Point out that switching everything today loses money over a short horizon, and that the bond fund never pays for its tax.
-4. **Ask the agent:** “How much commission do we pay each year?” Click a citation, then open the steps behind the answer.
-5. **Reliability:** open the measured score and the questions it got wrong.
-6. **Compliance:** propose a rebalance as a Conservative family; it gets blocked, with the rule and the audit-log entry shown.
+4. **Review this family:** play the recorded review. Watch the plan, the specialists and the reviewer, then approve one proposal and decline the other.
+5. **The watcher:** play the year. Show a day it stayed quiet and why, a day it acted, and the investigations that led to nothing.
+6. **Ask the agent:** “How much commission do we pay each year?” Click a citation, then open the steps behind the answer.
+7. **Reliability:** open the measured score and the questions it got wrong.
+8. **Compliance:** propose a rebalance as a Conservative family; it gets blocked, with the rule and the audit-log entry shown.
 
 ## Risks and guardrails
 

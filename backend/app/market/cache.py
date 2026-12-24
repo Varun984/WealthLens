@@ -150,7 +150,7 @@ class MarketCache:
         if dataset not in self._frames:
             self._frames[dataset] = pd.read_parquet(self._verified_path(dataset))
         frame = self._frames[dataset]
-        missing = sorted(set(wanted) - set(frame[key]))
+        missing = sorted(set(wanted) - set(frame[key].unique()))
         if missing:
             raise CacheError(f"No cached {dataset} for {', '.join(missing)}: {_HINT}")
         rows = frame[frame[key].isin(wanted)]

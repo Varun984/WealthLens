@@ -9,6 +9,8 @@ COPY backend/scripts/__init__.py backend/scripts/precompute.py ./scripts/
 COPY data/cache /srv/data/cache
 COPY data/demo /srv/data/demo
 COPY data/eval /srv/data/eval
+COPY data/review /srv/data/review
+COPY data/watch /srv/data/watch
 ENV PATH="/srv/backend/.venv/bin:$PATH" WEALTHLENS_DATA_DIR=/srv/data WEALTHLENS_RESULTS_DIR=/srv/results
 # Free hosts have little processor time, so the backtests run here instead of on the first visit.
 RUN python -m scripts.precompute

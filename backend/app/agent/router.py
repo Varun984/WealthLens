@@ -9,6 +9,7 @@ from app.agent.gemini import GeminiModel
 from app.agent.loop import Answer, answer_question
 from app.agent.model import AgentUnavailableError, ChatModel, Turn
 from app.agent.rebalance import RebalanceProposal, rebalance_tool
+from app.agent.review.compare import ATTACKS, Comparison
 from app.agent.switch import SwitchProposal, fund_switch_tool
 from app.agent.tools import Context, RebalanceInput, SwitchInput
 from app.compliance.audit import AuditLog
@@ -41,7 +42,7 @@ def get_model(settings: SettingsDep) -> ChatModel:
     return GeminiModel(key, settings.agent_models)
 
 
-def _require_demo(portfolio: Portfolio, settings: Settings) -> None:
+def require_demo(portfolio: Portfolio, settings: Settings) -> None:
     """Free-tier text may be used by Google, so a real statement must never reach it."""
     demo = {
         f"upload sha256:{hashlib.sha256(path.read_bytes()).hexdigest()[:12]}"
@@ -52,7 +53,7 @@ def _require_demo(portfolio: Portfolio, settings: Settings) -> None:
         raise NotDemoDataError("The chat only works with the demo family's files")
 
 
-def _context(portfolio_id: str, settings: Settings) -> Context:
+def make_context(portfolio_id: str, settings: Settings) -> Context:
     return Context(
         portfolio=PortfolioStore(settings.database_path).load(portfolio_id),
         cache=MarketCache(settings.cache_dir),
@@ -65,7 +66,7 @@ def _context(portfolio_id: str, settings: Settings) -> Context:
 def rebalance(
     portfolio_id: str, request: RebalanceInput, settings: SettingsDep
 ) -> ToolResult[RebalanceProposal]:
-    c = _context(portfolio_id, settings)
+    c = make_context(portfolio_id, settings)
     return rebalance_tool(c.portfolio, c.cache, c.log, request.method, request.profile)
 
 
@@ -73,7 +74,7 @@ def rebalance(
 def fund_switch(
     portfolio_id: str, request: SwitchInput, settings: SettingsDep
 ) -> ToolResult[SwitchProposal]:
-    c = _context(portfolio_id, settings)
+    c = make_context(portfolio_id, settings)
     return fund_switch_tool(c.portfolio, c.cache, c.log, request.profile, request.years)
 
 
@@ -84,9 +85,33 @@ def chat(
     settings: SettingsDep,
     model: Annotated[ChatModel, Depends(get_model)],
 ) -> Answer:
-    context = _context(portfolio_id, settings)
-    _require_demo(context.portfolio, settings)
+    context = make_context(portfolio_id, settings)
+    require_demo(context.portfolio, settings)
     return answer_question(model, context, request.question, request.history)
+
+
+@evaluation_router.get("/evaluation/team")
+def team_evaluation(settings: SettingsDep) -> ToolResult[Comparison]:
+    """The review team against a single agent. scripts/compare_agents.py writes it."""
+    path = settings.comparison_path
+    if not path.is_file():
+        raise HTTPException(404, "The team has not been compared yet")
+    data = Comparison.model_validate_json(path.read_text(encoding="utf-8"))
+    tested = {s.attacks for s in data.scores}
+    unfinished = [
+        "The test with instructions hidden in the data is not finished, so it has no result here."
+    ]
+    return ToolResult[Comparison](
+        tool="agent.comparison",
+        data=data,
+        sources=[Source(id="comparison", ref=path.name, as_of=data.run_on)],
+        warnings=[
+            "Graded by fixed rules: which facts a complete answer states. A fact list can't judge"
+            " how well an answer reads. The goals and facts were written by the same author as"
+            " the agents, and the sample is small.",
+            *([] if tested == {len(ATTACKS)} else unfinished),
+        ],
+    )
 
 
 @evaluation_router.get("/evaluation")

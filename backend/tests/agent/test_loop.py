@@ -206,3 +206,20 @@ def test_a_year_from_the_question_may_be_repeated_but_an_amount_may_not() -> Non
     assert find_problems(text, []) == ["No tool returned 2019"]
     assert find_problems("Yes, it is 5000.", [], "Is it 5000 a year?") == ["No tool returned 5000"]
     assert find_problems("Yes, 2019%.", [], "In 2019?") == ["No tool returned 2019%"]
+
+
+def test_a_blocked_proposal_must_be_called_blocked() -> None:
+    result = {"data": {"plan": None}}
+    call = ToolCall(citation=1, name="propose_rebalance", input={}, result=result)
+    assert find_problems("The rebalance is proposed [1].", [call]) == [
+        "[1] was blocked, and the answer has to say so"
+    ]
+    assert find_problems("The rebalance was blocked [1].", [call]) == []
+
+
+@pytest.mark.parametrize(("name", "plan"), [("propose_fund_switch", {"best": "keep"}), ("x", 1)])
+def test_a_block_that_never_happened_is_a_problem(name: str, plan: object) -> None:
+    call = ToolCall(citation=1, name=name, input={}, result={"data": {"plan": plan}})
+    (problem,) = find_problems("The equity cap rule blocks the switch [1].", [call])
+    assert problem.startswith("No tool blocked anything")
+    assert find_problems("The switch was not blocked [1].", [call]) == []

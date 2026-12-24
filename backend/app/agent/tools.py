@@ -1,18 +1,21 @@
 """The tools the model can call. Each one wraps the same function the dashboard uses."""
 
-from collections.abc import Callable
-from dataclasses import dataclass
+from collections.abc import Callable, Collection, Mapping
+from dataclasses import dataclass, field
 from typing import Annotated, Any
 
 from pydantic import Field
 
+from app.agent.limits import limits_tool
 from app.agent.model import ToolSpec
 from app.agent.numbers import Json
 from app.agent.rebalance import rebalance_tool
+from app.agent.redirect import sip_redirect_tool
 from app.agent.switch import fund_switch_tool
 from app.compliance.audit import AuditLog
 from app.compliance.profile import Profile
 from app.core.models import Frozen, Portfolio, ToolResult
+from app.costs.tax import Gains
 from app.costs.tool import MAX_YEARS, costs_tool
 from app.market.cache import MarketCache
 from app.optimise.tool import Method, optimise_tool
@@ -29,6 +32,9 @@ class Context:
     cache: MarketCache
     log: AuditLog
     signals: Callable[[], ToolResult[SignalsReport]]
+    # Gains each owner has already taken this tax year, and tools that can't be used here.
+    taken: Mapping[str, Gains] = field(default_factory=dict)
+    unavailable: frozenset[str] = frozenset()
 
 
 class NoInput(Frozen):
@@ -38,6 +44,14 @@ class NoInput(Frozen):
 class RebalanceInput(Frozen):
     method: Method
     profile: Profile
+
+
+class ProfileInput(Frozen):
+    profile: Profile
+
+
+class YearsInput(Frozen):
+    years: Annotated[int, Field(ge=1, le=MAX_YEARS)]
 
 
 class SwitchInput(Frozen):
@@ -92,7 +106,20 @@ TOOLS: dict[str, AgentTool] = {
         " log. Needs a profile and the number of years (1 to 20) the money stays invested; ask"
         " the user when either is missing.",
         SwitchInput,
-        lambda c, i: fund_switch_tool(c.portfolio, c.cache, c.log, i.profile, i.years),
+        lambda c, i: fund_switch_tool(c.portfolio, c.cache, c.log, i.profile, i.years, c.taken),
+    ),
+    "propose_sip_redirect": AgentTool(
+        "Send future monthly instalments (SIPs) from regular plans to the direct plans of the"
+        " same funds, and record it in the audit log. Nothing is sold, so there is no tax. Needs"
+        " the number of years the money stays invested; ask the user when it is missing.",
+        YearsInput,
+        lambda c, i: sip_redirect_tool(c.portfolio, c.cache, c.log, i.years),
+    ),
+    "check_limits": AgentTool(
+        "Check the portfolio as it stands today against the limits of a risk profile: total"
+        " equity and the largest single stock. Needs a profile; ask the user when it is missing.",
+        ProfileInput,
+        lambda c, i: limits_tool(c.portfolio, c.cache, i.profile),
     ),
     "get_signals": AgentTool(
         "Current momentum, valuation and market regime readings, each with its backtest against"
@@ -122,8 +149,8 @@ def _schema(model: type[Frozen]) -> dict[str, Any]:
     schema = model.model_json_schema()
     shared = schema.get("$defs", {})
     properties = {}
-    for name, field in schema.get("properties", {}).items():
-        target = shared[field["$ref"].rsplit("/", 1)[-1]] if "$ref" in field else field
+    for name, entry in schema.get("properties", {}).items():
+        target = shared[entry["$ref"].rsplit("/", 1)[-1]] if "$ref" in entry else entry
         properties[name] = {k: v for k, v in target.items() if k in ("type", "enum")}
     return {
         "type": "object",
@@ -133,8 +160,13 @@ def _schema(model: type[Frozen]) -> dict[str, Any]:
     }
 
 
-def tool_specs() -> list[ToolSpec]:
-    return [ToolSpec(n, t.description, _schema(t.input_model)) for n, t in TOOLS.items()]
+def tool_specs(names: Collection[str] | None = None) -> list[ToolSpec]:
+    """All tools, or only the named ones."""
+    return [
+        ToolSpec(n, t.description, _schema(t.input_model))
+        for n, t in TOOLS.items()
+        if names is None or n in names
+    ]
 
 
 def without_charts(value: Json) -> Json:
@@ -143,6 +175,17 @@ def without_charts(value: Json) -> Json:
     if isinstance(value, list):
         return [without_charts(v) for v in value]
     return value
+
+
+def for_model(result: Mapping[str, Json]) -> dict[str, Json]:
+    """A tool result without its audit entry number, which the app tracks and a model needs not."""
+    data, sources = result["data"], result["sources"]
+    shown = dict(result)
+    if isinstance(data, dict):
+        shown["data"] = {k: v for k, v in data.items() if k != "audit_id"}
+    if isinstance(sources, list):
+        shown["sources"] = [s for s in sources if isinstance(s, dict) and s["id"] != "audit_log"]
+    return shown
 
 
 def run_tool(name: str, arguments: object, context: Context) -> dict[str, Json]:

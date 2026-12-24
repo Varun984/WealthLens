@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { assetClassName, formatDate, formatInr, formatPercent, formatRupees } from "./format";
+import { assetClassName, datesInText, formatDate, formatInr, formatPercent, formatRupees } from "./format";
 
 describe("formatInr", () => {
   it.each([
@@ -36,4 +36,8 @@ it("formats dates without shifting the day", () => {
 it("names asset classes and passes unknown ones through", () => {
   expect(assetClassName("us_equity")).toBe("US equity");
   expect(assetClassName("art")).toBe("art");
+});
+
+it("rewrites dates inside a sentence", () => {
+  expect(datesInText("From 2026-06-15: 1%.")).toBe("From 15 Jun 2026: 1%.");
 });

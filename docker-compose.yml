@@ -6,6 +6,8 @@ services:
       - ./data/cache:/srv/data/cache:ro
       - ./data/demo:/srv/data/demo:ro
       - ./data/eval:/srv/data/eval:ro
+      - ./data/review:/srv/data/review:ro
+      - ./data/watch:/srv/data/watch:ro
       - runtime:/srv/data/runtime
     environment:
       GEMINI_API_KEY: ${GEMINI_API_KEY:-}

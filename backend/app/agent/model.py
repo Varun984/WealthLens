@@ -56,5 +56,11 @@ class Conversation(Protocol):
 
 class ChatModel(Protocol):
     def start(
-        self, system: str, tools: Sequence[ToolSpec], history: Sequence[Turn]
-    ) -> Conversation: ...
+        self,
+        system: str,
+        tools: Sequence[ToolSpec],
+        history: Sequence[Turn],
+        careful: bool = False,
+    ) -> Conversation:
+        """``careful`` asks for the strongest model first, even when it is slower."""
+        ...

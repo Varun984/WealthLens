@@ -98,7 +98,6 @@ def test_unusable_responses(server: Server, body: dict[str, Any], status: str) -
 @pytest.mark.parametrize(
     ("code", "message", "expected"),
     [
-        (429, "Quota exceeded", "free Gemini limit"),
         (400, "API key not valid.", "rejected"),
         (403, "Forbidden", "rejected"),
         (404, "No such model", "does not offer"),
@@ -118,6 +117,22 @@ def test_an_overloaded_model_is_replaced_for_the_rest_of_the_conversation(server
     conversation = _start()
     assert (conversation.ask().text, conversation.ask().text) == ("Yes.", "No.")
     assert server.models == ["first", "second", "second"]
+
+
+def test_each_model_has_its_own_limit(server: Server) -> None:
+    used_up = (429, {"error": {"code": 429, "message": "Quota exceeded", "status": "X"}})
+    server.replies = [used_up, used_up]
+    with pytest.raises(AgentUnavailableError, match="free Gemini limit"):
+        _start().ask()
+    assert server.models == ["first", "second"]
+
+
+def test_careful_work_asks_the_strongest_model_first(server: Server) -> None:
+    server.replies = [(200, _answer([{"text": "Yes."}]))]
+    conversation = GeminiModel("test", ["first", "second"]).start("Check.", [], [], careful=True)
+    conversation.add_user("Is this right?")
+    conversation.ask()
+    assert server.models == ["second"]
 
 
 def test_every_model_overloaded(server: Server) -> None:

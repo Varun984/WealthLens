@@ -19,6 +19,7 @@ from app.market.cache import ExitLoad
 # Both from Taxmann's guide to mutual fund taxation, law as of 16 November 2026.
 STT = 0.00001
 STAMP_DUTY = 0.00005
+NO_GAINS = Gains()
 
 
 class Strategy(StrEnum):
@@ -102,12 +103,12 @@ def _grow(lots: list[UnitLot], funds: Mapping[str, Fund], days: int) -> list[Uni
     return grown
 
 
-def _charges(lot: UnitLot, fund: Fund, day: date, *, plan_switch: bool) -> tuple[float, float]:
+def charges(lot: UnitLot, fund: Fund, day: date, *, plan_switch: bool) -> tuple[float, float]:
     load = exit_load(fund.loads, lot.bought, day, lot.value, plan_switch=plan_switch)
     return load, lot.value * STT if fund.equity else 0.0
 
 
-def _gain(lot: UnitLot, fund: Fund, day: date, charges: float) -> Gains:
+def gain_on(lot: UnitLot, fund: Fund, day: date, charges: float) -> Gains:
     return classify(fund.equity, lot.bought, day, lot.value - charges - lot.cost)
 
 
@@ -125,10 +126,10 @@ def _tax_free(
         for i, lot in enumerate(lots):
             if lot.fund != name or lot.direct:
                 continue
-            load, stt = _charges(lot, fund, day, plan_switch=True)
+            load, stt = charges(lot, fund, day, plan_switch=True)
             if load or not held_beyond(lot.bought, day, 12):
                 break
-            gain = _gain(lot, fund, day, stt).equity_long
+            gain = gain_on(lot, fund, day, stt).equity_long
             shares[i] = 1.0 if gain <= room else room / gain
             room -= max(gain, 0.0) * shares[i]
             if shares[i] < 1:
@@ -144,10 +145,12 @@ def simulate(
     years: int,
     slab_rate: float,
     only: Collection[str] | None = None,
+    already: Gains = NO_GAINS,
 ) -> Outcome:
     """Follow one person's lots, given oldest first, until ``years`` after ``start``.
 
-    ``only`` names the funds to switch; None means all of them.
+    ``only`` names the funds to switch; None means all of them. ``already`` holds gains taken
+    earlier in the same tax year, which have used up some of the exemption.
     """
     end = date(start.year + years, start.month, min(start.day, 28))
     decisions = [start]
@@ -155,7 +158,7 @@ def simulate(
         april = date(tax_year(start) + 1, 4, 1)
         decisions += [d for n in range(years + 1) if (d := date(april.year + n, 4, 1)) < end]
     held, today = list(lots), start
-    by_year: dict[int, Gains] = {}
+    by_year: dict[int, Gains] = {tax_year(start): already}
     steps: list[Step] = []
 
     def tax_on(gains: Gains, day: date) -> float:
@@ -185,8 +188,8 @@ def simulate(
                 before[lot.fund] = before.get(lot.fund, 0.0) + lot.value
             if share:
                 part = replace(lot, value=lot.value * share, cost=lot.cost * share)
-                lot_load, stt = _charges(part, funds[lot.fund], day, plan_switch=True)
-                gains += _gain(part, funds[lot.fund], day, lot_load + stt)
+                lot_load, stt = charges(part, funds[lot.fund], day, plan_switch=True)
+                gains += gain_on(part, funds[lot.fund], day, lot_load + stt)
                 load, levies = load + lot_load, levies + stt
                 sold[lot.fund] = sold.get(lot.fund, 0.0) + part.value
                 net[lot.fund] = net.get(lot.fund, 0.0) + part.value - lot_load - stt
@@ -209,8 +212,8 @@ def simulate(
     held = _grow(held, funds, (end - today).days)
     gains, received = Gains(), 0.0
     for lot in held:
-        lot_load, stt = _charges(lot, funds[lot.fund], end, plan_switch=False)
-        gains += _gain(lot, funds[lot.fund], end, lot_load + stt)
+        lot_load, stt = charges(lot, funds[lot.fund], end, plan_switch=False)
+        gains += gain_on(lot, funds[lot.fund], end, lot_load + stt)
         received += lot.value - lot_load - stt
     return Outcome(steps, received - tax_on(gains, end))
 
@@ -221,6 +224,7 @@ def best_funds_to_switch(
     start: date,
     years: int,
     slab_rate: float,
+    already: Gains = NO_GAINS,
 ) -> tuple[str, ...]:
     """The set of funds that leaves the most money at the end, trying every set.
 
@@ -231,6 +235,6 @@ def best_funds_to_switch(
     return max(
         sets,
         key=lambda only: (
-            simulate(lots, funds, Strategy.SELECTED, start, years, slab_rate, only).final
+            simulate(lots, funds, Strategy.SELECTED, start, years, slab_rate, only, already).final
         ),
     )

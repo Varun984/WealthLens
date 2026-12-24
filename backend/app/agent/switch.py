@@ -1,11 +1,14 @@
 """The fund switch from start to finish: the plan, the suitability check and the audit entry."""
 
-from app.agent.rebalance import EQUITY
+from collections.abc import Mapping
+
+from app.agent.limits import exposure
 from app.compliance.audit import AuditLog
 from app.compliance.profile import Profile
-from app.compliance.rules import Exposure, Suitability, check_suitability
+from app.compliance.rules import Suitability, check_suitability
 from app.core.models import Frozen, Portfolio, Source, ToolResult
-from app.costs.tool import SwitchPlan, SwitchStep, switch_tool
+from app.costs.tax import Gains
+from app.costs.tool import SwitchPlan, switch_tool
 from app.market.cache import MarketCache
 
 WORSE = 0.001
@@ -17,31 +20,20 @@ class SwitchProposal(Frozen):
     audit_id: int
 
 
-def _exposure(portfolio: Portfolio, cache: MarketCache, step: SwitchStep | None) -> Exposure:
-    """Shares of the portfolio by value, after ``step`` when one is given."""
-    known, total = cache.instruments(), float(portfolio.total_value)
-    equity = float(sum(h.value for h in portfolio.holdings if h.asset_class in EQUITY))
-    for move in step.moves if step else []:
-        spent = move.sold - move.reinvested
-        total -= spent
-        if known[move.from_isin].asset_class in EQUITY:
-            equity -= spent
-    stocks: dict[str, float] = {}
-    for h in portfolio.holdings:
-        if h.isin in known and known[h.isin].kind == "stock":
-            stocks[h.name] = stocks.get(h.name, 0.0) + float(h.value)
-    return Exposure(equity=equity / total, stocks={n: v / total for n, v in stocks.items()})
-
-
 def fund_switch_tool(
-    portfolio: Portfolio, cache: MarketCache, log: AuditLog, profile: Profile, years: int
+    portfolio: Portfolio,
+    cache: MarketCache,
+    log: AuditLog,
+    profile: Profile,
+    years: int,
+    taken: Mapping[str, Gains] | None = None,
 ) -> ToolResult[SwitchProposal]:
     """A switch stays in the same funds, so it is blocked only if it makes a broken limit worse."""
-    result = switch_tool(portfolio, cache, years)
+    result = switch_tool(portfolio, cache, years, taken)
     plan = result.data
-    before = check_suitability(_exposure(portfolio, cache, None), profile)
+    before = check_suitability(exposure(portfolio, cache), profile)
     after = check_suitability(
-        _exposure(portfolio, cache, plan.steps[0] if plan.steps else None), profile
+        exposure(portfolio, cache, plan.steps[0] if plan.steps else None), profile
     )
     worse = any(
         not new.passed and new.actual > old.actual + WORSE

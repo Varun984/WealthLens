@@ -20,4 +20,6 @@ A conflict-free portfolio audit for affluent Indian families: ingest a CAS state
 - Frontend (from `frontend/`): `npm ci`, `npm test`, `npm run lint`, `npm run dev`
 - Refresh cached market data (network): `uv run python -m scripts.refresh_cache`
 - Grade the live chat (network, uses API quota): `uv run python -m scripts.evaluate_agent`
+- Record the review and the watcher's year (network, uses API quota): `uv run python -m scripts.record_review`, `uv run python -m scripts.record_watch`. Needed after any change to prompts, tool specs or tool results.
+- Compare the team with one agent (network, uses API quota): `uv run python -m scripts.compare_agents`
 - Rebuild the demo family (offline): `uv run python -m scripts.generate_demo`

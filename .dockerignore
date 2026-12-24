@@ -7,4 +7,6 @@
 !data/cache
 !data/demo
 !data/eval
+!data/review
+!data/watch
 **/__pycache__

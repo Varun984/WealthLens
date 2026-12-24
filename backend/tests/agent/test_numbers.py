@@ -1,6 +1,6 @@
 import pytest
 
-from app.agent.numbers import unsupported_numbers
+from app.agent.numbers import separate_citations, unsupported_numbers
 
 OUTPUT = {
     "volatility": 0.12134,
@@ -52,3 +52,10 @@ def test_anything_else_is_reported(text: str, bad: list[str]) -> None:
 
 def test_no_tool_output_supports_no_number() -> None:
     assert unsupported_numbers("About 5%.", []) == ["5%"]
+
+
+def test_grouped_citations_are_separated() -> None:
+    assert (
+        separate_citations("Both hold [1, 2] and [3,4 and 5].") == "Both hold [1][2] and [3][4][5]."
+    )
+    assert separate_citations("One [1] and [2].") == "One [1] and [2]."

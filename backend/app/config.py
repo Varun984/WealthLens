@@ -38,6 +38,18 @@ class Settings(BaseSettings):
         return self.data_dir / "eval" / "agent.json"
 
     @property
+    def comparison_path(self) -> Path:
+        return self.data_dir / "eval" / "team.json"
+
+    @property
+    def review_dir(self) -> Path:
+        return self.data_dir / "review"
+
+    @property
+    def watch_dir(self) -> Path:
+        return self.data_dir / "watch"
+
+    @property
     def audit_path(self) -> Path:
         return self.data_dir / "runtime" / "audit.db"
 

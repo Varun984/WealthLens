@@ -20,6 +20,7 @@ _NUMBER = re.compile(
     re.IGNORECASE,
 )
 _CITATION = re.compile(r"\[\d+\]")
+_CITATION_GROUP = re.compile(r"\[(\d+(?:\s*(?:,|;|and)\s*\d+)+)\]")
 _LIST_MARKER = re.compile(r"^\s*\d+[.)]\s", re.MULTILINE)
 _ISO_DATE = re.compile(r"\b(\d{4})-(\d{2})-(\d{2})\b")
 
@@ -65,6 +66,11 @@ def _matches(stated: _Stated, value: Decimal, unit: str | None) -> bool:
     assert isinstance(exponent, int)
     places = Decimal(1).scaleb(min(exponent, 0))
     return value.quantize(places, ROUND_HALF_UP) == stated.value
+
+
+def separate_citations(text: str) -> str:
+    """Write [1, 2] as [1][2], so a grouped citation is not taken for a figure."""
+    return _CITATION_GROUP.sub(lambda m: "".join(f"[{n}]" for n in re.findall(r"\d+", m[1])), text)
 
 
 def states_value(answer: str, value: float, tolerance: float = 0.02) -> bool:
