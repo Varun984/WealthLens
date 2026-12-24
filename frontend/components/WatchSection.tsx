@@ -13,11 +13,14 @@ import {
   YAxis,
 } from "recharts";
 import { Card } from "@/components/Card";
+import { AgentFlow } from "@/components/AgentFlow";
 import { RunBoard } from "@/components/RunBoard";
-import type { ToolResult, Wake, WatchYear } from "@/lib/api";
+import { StepControl, useSteps } from "@/components/Steps";
+import type { Run, ToolResult, Wake, WatchYear } from "@/lib/api";
 import { datesInText, formatDate, formatRupees } from "@/lib/format";
 
-const TICK_MS = 700; // about 40 seconds for the year
+const TICK_MS = 350;
+const WAKE_MS = 2600; // long enough to read why it woke
 const LAKH = 100_000;
 const FIRST_OF_QUARTER = ["01", "04", "07", "10"];
 
@@ -27,17 +30,18 @@ export function WatchSection({ result }: { result: ToolResult<WatchYear> }) {
   const [shown, setShown] = useState(end);
   const [playing, setPlaying] = useState(false);
 
-  useEffect(() => {
-    if (!playing) return;
-    const timer = setInterval(() => {
-      setShown((n) => Math.min(n + 1, end));
-    }, TICK_MS);
-    return () => clearInterval(timer);
-  }, [playing, end]);
-
   const running = playing && shown < end;
   const today = year.points[shown - 1].day;
+  const awake = year.wakes.some((w) => w.day === today);
+
+  useEffect(() => {
+    if (!running) return;
+    const timer = setTimeout(() => setShown(shown + 1), awake ? WAKE_MS : TICK_MS);
+    return () => clearTimeout(timer);
+  }, [running, shown, awake]);
+
   const wakes = year.wakes.filter((w) => w.day <= today);
+  const latest = wakes[wakes.length - 1];
   const all = year.points.map((p) => p.watched - p.untouched);
   // Days still to come keep their place on both axes, so the scale doesn't move while playing.
   const points = year.points.map((p, i) => ({
@@ -61,28 +65,36 @@ export function WatchSection({ result }: { result: ToolResult<WatchYear> }) {
       sources={result.sources}
       warnings={result.warnings}
     >
-      <Summary year={year} />
       <div className="flex flex-wrap items-center gap-3 text-sm">
         <button
           onClick={running ? () => setPlaying(false) : play}
-          className="rounded-md bg-ink px-4 py-2 text-surface"
+          className="rounded bg-accent px-4 py-2 text-on-accent"
         >
           {running ? "Stop" : "Play the year"}
         </button>
-        <input
-          type="range"
-          min={1}
-          max={end}
-          value={shown}
-          onChange={(e) => {
-            setPlaying(false);
-            setShown(Number(e.target.value));
-          }}
-          aria-label="Day in the replay"
-          className="min-w-40 flex-1 accent-ink"
-        />
-        <span className="w-28 text-right tabular-nums">{formatDate(today)}</span>
+        <span className="text-lg font-semibold tabular-nums">{formatDate(today)}</span>
       </div>
+      <Timeline
+        year={year}
+        today={today}
+        onChoose={(day) => {
+          setPlaying(false);
+          setShown(year.points.findIndex((p) => p.day >= day) + 1);
+        }}
+      />
+      <p className="min-h-18 max-w-[75ch] text-base" aria-live={running ? "polite" : "off"}>
+        {awake ? (
+          <>
+            <strong className="font-semibold">
+              {latest.action === "investigate" ? "Sent in the team." : "Woke, and stayed quiet."}
+            </strong>{" "}
+            {datesInText(latest.reason)}
+          </>
+        ) : (
+          `Quiet since ${formatDate(latest.day)}.`
+        )}
+      </p>
+      <Summary year={year} />
       <figure className="space-y-1">
         <figcaption className="text-sm text-muted">
           Value of the portfolio compared with doing nothing, before any tax still to come
@@ -125,24 +137,90 @@ export function WatchSection({ result }: { result: ToolResult<WatchYear> }) {
                   x={w.day}
                   y={points.find((p) => p.day === w.day)?.difference ?? 0}
                   r={5}
-                  fill={w.action === "investigate" ? "var(--series-1)" : "var(--surface)"}
-                  stroke="var(--series-1)"
+                  fill={w.action === "investigate" ? "var(--turmeric)" : "var(--surface)"}
+                  stroke="var(--turmeric)"
                   strokeWidth={2}
                 />
               ))}
             </LineChart>
           </ResponsiveContainer>
         </div>
-        <p className="text-xs text-muted">
-          Filled dots are investigations. Open dots are days it woke and stayed quiet.
-        </p>
       </figure>
-      <ol className="space-y-4" aria-live={running ? "polite" : "off"}>
+      <ol>
         {[...wakes].reverse().map((w) => (
           <WakeView key={w.day} wake={w} />
         ))}
       </ol>
     </Card>
+  );
+}
+
+const share = (year: WatchYear, day: string) => {
+  const from = Date.parse(year.start);
+  return ((Date.parse(day) - from) / (Date.parse(year.end) - from)) * 100;
+};
+
+function monthStarts(year: WatchYear): string[] {
+  const [y, m] = year.start.split("-").map(Number);
+  return Array.from({ length: 12 }, (_, i) =>
+    new Date(Date.UTC(y, m + i, 1)).toISOString().slice(0, 10),
+  ).filter((day) => day <= year.end);
+}
+
+type TimelineProps = { year: WatchYear; today: string; onChoose: (day: string) => void };
+
+/** The whole year at a glance: long quiet stretches, and the few days it woke. */
+function Timeline({ year, today, onChoose }: TimelineProps) {
+  const now = share(year, today);
+  return (
+    <div className="space-y-2">
+      <div className="relative mx-3 h-16">
+        <div className="absolute inset-x-0 top-1/2 h-1 -translate-y-1/2 rounded bg-line" />
+        <div
+          className="absolute left-0 top-1/2 h-1 -translate-y-1/2 rounded bg-accent transition-[width] duration-300 ease-linear"
+          style={{ width: `${now}%` }}
+        />
+        {year.wakes.map((w) => {
+          const past = w.day <= today;
+          const investigated = w.action === "investigate";
+          const size = investigated ? "size-6" : "size-4";
+          const look = !past
+            ? "border-line bg-surface"
+            : investigated
+              ? "border-turmeric bg-turmeric"
+              : "border-turmeric bg-surface";
+          return (
+            <button
+              key={w.day}
+              type="button"
+              onClick={() => onChoose(w.day)}
+              title={`${formatDate(w.day)}: ${investigated ? "investigated" : "stayed quiet"}`}
+              aria-label={`Go to ${formatDate(w.day)}, when it ${investigated ? "investigated" : "woke and stayed quiet"}`}
+              className="absolute top-1/2 grid size-8 -translate-x-1/2 -translate-y-1/2 place-items-center"
+              style={{ left: `${share(year, w.day)}%` }}
+            >
+              <span
+                className={`${size} rounded-full border-[3px] transition-colors duration-300 ${look} ${w.day === today ? "asking" : ""}`}
+              />
+            </button>
+          );
+        })}
+      </div>
+      <div aria-hidden className="relative mx-3 h-5 text-xs text-muted">
+        {monthStarts(year).map((day, i) => (
+          <span
+            key={day}
+            className={`absolute -translate-x-1/2 ${i % 3 ? "hidden sm:inline" : ""}`}
+            style={{ left: `${share(year, day)}%` }}
+          >
+            {new Date(day).toLocaleDateString("en-GB", { month: "short", timeZone: "UTC" })}
+          </span>
+        ))}
+      </div>
+      <p className="text-xs text-muted">
+        Filled marks are investigations. Open marks are days it woke and stayed quiet.
+      </p>
+    </div>
   );
 }
 
@@ -222,6 +300,17 @@ function Figure({ value, label }: { value: string; label: string }) {
   );
 }
 
+function TeamRun({ run }: { run: Run }) {
+  const steps = useSteps(run, false);
+  return (
+    <div className="space-y-6">
+      <AgentFlow run={run} step={steps.step} />
+      <StepControl run={run} steps={steps} />
+      <RunBoard run={run} step={steps.step} live={steps.moving} />
+    </div>
+  );
+}
+
 function WakeView({ wake }: { wake: Wake }) {
   const verdict = wake.failed
     ? "No decision, left for a person"
@@ -229,9 +318,9 @@ function WakeView({ wake }: { wake: Wake }) {
       ? "Investigated"
       : "Stayed quiet";
   return (
-    <li className="space-y-2 border-t border-line pt-3 text-sm">
-      <p className="flex flex-wrap justify-between gap-x-4">
-        <strong className="font-medium">{formatDate(wake.day)}</strong>
+    <li className="grid gap-x-8 gap-y-2 border-t border-line py-4 text-sm lg:grid-cols-[9rem_minmax(0,1fr)_minmax(0,1.2fr)]">
+      <p>
+        <strong className="block text-base font-semibold">{formatDate(wake.day)}</strong>
         <span className={wake.action === "investigate" ? "font-medium" : "text-muted"}>{verdict}</span>
       </p>
       <ul className="max-w-prose text-muted">
@@ -239,22 +328,24 @@ function WakeView({ wake }: { wake: Wake }) {
           <li key={e.text}>{datesInText(e.text)}</li>
         ))}
       </ul>
-      <p className="max-w-prose">{datesInText(wake.reason)}</p>
-      {wake.run && (
-        <>
+      <div className="max-w-prose space-y-2">
+        <p>{datesInText(wake.reason)}</p>
+        {wake.run && (
           <p className="max-w-prose">
             {wake.run.proposals.length > 0
               ? `Proposed: ${wake.run.proposals.map((p) => p.title).join("; ")}.`
               : "The team found nothing to propose."}
           </p>
-          <details>
+        )}
+      </div>
+      {wake.run && (
+          <details className="lg:col-span-3">
             <summary className="cursor-pointer">Step through the team&apos;s work</summary>
             <div className="mt-3 space-y-3">
               <p className="max-w-prose font-medium">{wake.goal}</p>
-              <RunBoard run={wake.run} />
+              <TeamRun run={wake.run} />
             </div>
           </details>
-        </>
       )}
     </li>
   );

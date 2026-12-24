@@ -84,7 +84,7 @@ export function ChatSection() {
         />
         <button
           disabled={busy || !question.trim()}
-          className="rounded-md bg-ink px-4 py-2 text-sm text-surface disabled:opacity-50"
+          className="rounded-md bg-accent px-4 py-2 text-sm text-on-accent disabled:opacity-50"
         >
           {busy ? "Thinking…" : "Ask"}
         </button>

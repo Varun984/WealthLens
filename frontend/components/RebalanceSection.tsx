@@ -71,7 +71,7 @@ export function RebalanceSection({ questionnaire }: { questionnaire: Questionnai
             <Choice name="method" legend="Which optimiser?" options={METHODS} />
             <button
               disabled={busy}
-              className="rounded-md bg-ink px-4 py-2 text-surface disabled:opacity-50"
+              className="rounded-md bg-accent px-4 py-2 text-on-accent disabled:opacity-50"
             >
               {busy ? "Working…" : "Propose a rebalance"}
             </button>

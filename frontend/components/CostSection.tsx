@@ -22,12 +22,12 @@ export function CostSection({ result }: { result: ToolResult<CostReport> }) {
   return (
     <section className="space-y-4">
       <header>
-        <h2 className="text-xl font-semibold">Portfolio audit</h2>
-        <p className="text-sm text-muted">
+        <h2 className="text-3xl font-semibold">Portfolio audit</h2>
+        <p className="mt-1 text-muted">
           What the family pays distributors, and what it would take to stop.
         </p>
       </header>
-      <div className="grid gap-4 sm:grid-cols-3">
+      <div className="grid gap-x-10 gap-y-6 border-y border-line py-6 sm:grid-cols-3">
         <Figure
           value={formatRupees(costs.commission_inr)}
           label={`commission a year, ${formatPercent(costs.commission_rate, 2)} of the money in funds`}
@@ -82,8 +82,8 @@ export function CostSection({ result }: { result: ToolResult<CostReport> }) {
 
 function Figure({ value, label }: { value: string; label: string }) {
   return (
-    <div className="rounded-lg border border-line bg-surface p-5">
-      <p className="text-3xl font-semibold tabular-nums">{value}</p>
+    <div>
+      <p className="text-4xl font-semibold tabular-nums">{value}</p>
       <p className="mt-1 text-sm text-muted">{label}</p>
     </div>
   );
@@ -137,7 +137,7 @@ function SwitchCard() {
         </label>
         <button
           disabled={busy}
-          className="rounded-md bg-ink px-4 py-2 text-surface disabled:opacity-50"
+          className="rounded-md bg-accent px-4 py-2 text-on-accent disabled:opacity-50"
         >
           {busy ? "Working…" : "Compare"}
         </button>

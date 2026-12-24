@@ -13,10 +13,10 @@ type Props = {
 /** Every card shows where its numbers came from and what to be careful about. */
 export function Card({ title, subtitle, sources, warnings, children }: Props) {
   return (
-    <section className="flex min-w-0 flex-col gap-4 rounded-lg border border-line bg-surface p-5">
+    <section className="flex min-w-0 flex-col gap-5 rounded border border-line bg-surface p-5 sm:p-6">
       <header>
-        <h2 className="font-semibold">{title}</h2>
-        {subtitle && <p className="text-sm text-muted">{subtitle}</p>}
+        <h2 className="text-xl font-semibold">{title}</h2>
+        {subtitle && <p className="mt-1 max-w-[75ch] text-sm text-muted">{subtitle}</p>}
       </header>
       {children}
       {warnings && warnings.length > 0 && (

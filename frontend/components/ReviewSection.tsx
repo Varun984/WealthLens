@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
-import { Card } from "@/components/Card";
+import { AgentFlow } from "@/components/AgentFlow";
 import { OrderTable, RunBoard } from "@/components/RunBoard";
+import { StepControl, useSteps } from "@/components/Steps";
 import {
   decideReview,
   loadLatestReview,
@@ -21,11 +22,20 @@ const PROFILES: Profile[] = ["conservative", "moderate", "aggressive"];
 const HORIZONS = [1, 3, 5, 10, 15];
 const GOAL =
   "Review this family. Are we paying too much, are we taking too much risk, and what should change?";
-const FIELD = "rounded-md border border-line bg-surface px-2 py-2";
-const BUTTON = "rounded-md bg-ink px-4 py-2 text-surface disabled:opacity-50";
-const QUIET_BUTTON = "rounded-md border border-line px-4 py-2 disabled:opacity-50";
+const FIELD = "rounded border border-line bg-surface px-2 py-2 text-ink";
+const BUTTON = "rounded bg-accent px-4 py-2 text-on-accent disabled:opacity-50";
+const QUIET_BUTTON = "rounded border border-current/40 px-4 py-2 disabled:opacity-50";
+const MAIN_BUTTON =
+  "rounded bg-turmeric px-5 py-2.5 font-semibold text-[#1b2140] disabled:opacity-60";
 
-export function ReviewSection() {
+type Props = {
+  /** Nothing can be reviewed until a family is loaded. */
+  prepare: () => Promise<void>;
+  loading: boolean;
+};
+
+/** The first thing a visitor sees: the team, what it is doing, and what it found. */
+export function ReviewSection({ prepare, loading }: Props) {
   const [view, setView] = useState<RunView | null>(null);
   const [problem, setProblem] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -35,6 +45,8 @@ export function ReviewSection() {
       .then(setView)
       .catch(() => {}); // no review yet
   }, []);
+
+  const steps = useSteps(view?.run ?? null, view?.active ?? false);
 
   const id = view?.active ? view.run.id : null;
   useEffect(() => {
@@ -59,10 +71,19 @@ export function ReviewSection() {
     }
   }
 
+  function start(work: () => Promise<RunView>) {
+    void act(async () => {
+      await prepare();
+      const started = await work();
+      steps.play();
+      return started;
+    });
+  }
+
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
-    void act(() =>
+    start(() =>
       startReview({
         goal: String(form.get("goal")),
         profile: form.get("profile") as Profile,
@@ -71,77 +92,119 @@ export function ReviewSection() {
     );
   }
 
-  const working = busy || Boolean(view?.active);
+  const working = busy || loading || Boolean(view?.active);
+  const run = view?.run ?? null;
   return (
-    <Card
-      title="Review this family"
-      subtitle="Give one goal. A planner splits it into tasks, specialists work on them with tested tools, a reviewer checks their work and can send it back, and then everything stops for your approval."
-    >
-      <form onSubmit={submit} className="space-y-3 text-sm">
-        <label className="block space-y-1">
-          <span className="block">Goal</span>
-          <textarea
-            name="goal"
-            defaultValue={GOAL}
-            required
-            minLength={5}
-            maxLength={400}
-            rows={2}
-            className={`${FIELD} w-full`}
-          />
-        </label>
-        <div className="flex flex-wrap items-end gap-3">
-          <label className="space-y-1">
-            <span className="block">Risk profile</span>
-            <select name="profile" defaultValue="moderate" className={FIELD}>
-              {PROFILES.map((p) => (
-                <option key={p}>{p}</option>
-              ))}
-            </select>
-          </label>
-          <label className="space-y-1">
-            <span className="block">Money stays invested for</span>
-            <select name="years" defaultValue={10} className={FIELD}>
-              {HORIZONS.map((y) => (
-                <option key={y} value={y}>
-                  {y === 1 ? "1 year" : `${y} years`}
-                </option>
-              ))}
-            </select>
-          </label>
-          <button disabled={working} className={BUTTON}>
-            {view?.active ? "Working…" : "Start a review"}
-          </button>
-          <button
-            type="button"
-            disabled={working}
-            onClick={() => void act(startRecordedReview)}
-            className={QUIET_BUTTON}
-          >
-            Play the recorded review
-          </button>
+    <>
+      <div className="mx-auto w-full max-w-7xl space-y-8 px-4 pb-10 sm:px-8">
+        <div className="grid items-end gap-x-12 gap-y-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
+          <h1 className="text-4xl font-semibold sm:text-5xl">
+            AI agents audit a family&apos;s investments, then wait for your yes
+          </h1>
+          <div className="space-y-5">
+            <p className="max-w-[62ch] text-lg">
+              A planner splits the goal into tasks. Specialists work them out with tested tools. A
+              reviewer checks the findings and can send them back. Nothing happens until you approve.
+            </p>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+            <button
+              type="button"
+              disabled={working}
+              onClick={() => start(startRecordedReview)}
+              className={MAIN_BUTTON}
+            >
+              {loading ? "Loading the family…" : view?.active ? "Working…" : "Play the recorded review"}
+            </button>
+            <p className="max-w-[34ch] text-sm">
+              The model&apos;s replies were recorded. The tools, the arithmetic and the checks run now.
+            </p>
+          </div>
+          </div>
         </div>
-      </form>
-      {problem && (
-        <p role="alert" className="text-sm">
-          {problem}
-        </p>
-      )}
+        <AgentFlow run={run} step={steps.step} />
+        {run && (
+          <StepControl run={run} steps={steps} active={view?.active && steps.step >= steps.last} />
+        )}
+        <details>
+          <summary className="cursor-pointer">Give the team your own goal</summary>
+          <form onSubmit={submit} className="mt-4 max-w-3xl space-y-3 text-sm">
+            <label className="block space-y-1">
+              <span className="block">Goal</span>
+              <textarea
+                name="goal"
+                defaultValue={GOAL}
+                required
+                minLength={5}
+                maxLength={400}
+                rows={2}
+                className={`${FIELD} w-full`}
+              />
+            </label>
+            <div className="flex flex-wrap items-end gap-3">
+              <label className="space-y-1">
+                <span className="block">Risk profile</span>
+                <select name="profile" defaultValue="moderate" className={FIELD}>
+                  {PROFILES.map((p) => (
+                    <option key={p}>{p}</option>
+                  ))}
+                </select>
+              </label>
+              <label className="space-y-1">
+                <span className="block">Money stays invested for</span>
+                <select name="years" defaultValue={10} className={FIELD}>
+                  {HORIZONS.map((y) => (
+                    <option key={y} value={y}>
+                      {y === 1 ? "1 year" : `${y} years`}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <button disabled={working} className={QUIET_BUTTON}>
+                Start a review
+              </button>
+            </div>
+          </form>
+        </details>
+        {problem && (
+          <p role="alert" className="rounded bg-thread px-4 py-3 text-[#741a2f]">
+            {problem}
+          </p>
+        )}
+      </div>
       {view && (
-        <div className="space-y-5 border-t border-line pt-4">
-          <Status view={view} busy={busy} onResume={() => void act(() => resumeReview(view.run.id))} />
-          <RunBoard key={view.run.id} run={view.run} live={view.active} />
-          {view.run.proposals.length > 0 && (
-            <Approval
-              key={`${view.run.id} approval`}
-              run={view.run}
+        <div className="bg-surface text-ink">
+          <div className="mx-auto w-full max-w-7xl space-y-6 px-4 py-8 sm:px-8">
+            <Status
+              view={view}
               busy={busy}
-              onDecide={(ids) => void act(() => decideReview(view.run.id, ids))}
+              onResume={() =>
+                void act(async () => {
+                  const resumed = await resumeReview(view.run.id);
+                  steps.play();
+                  return resumed;
+                })
+              }
             />
-          )}
+            <RunBoard run={view.run} step={steps.step} live={view.active || steps.moving}>
+              {view.run.proposals.length > 0 && (
+                <Approval
+                  key={view.run.id}
+                  run={view.run}
+                  busy={busy}
+                  onDecide={(ids) =>
+                    void act(async () => {
+                      const decided = await decideReview(view.run.id, ids);
+                      steps.showAll();
+                      return decided;
+                    })
+                  }
+                />
+              )}
+            </RunBoard>
+          </div>
         </div>
       )}
-    </Card>
+    </>
   );
 }
 
@@ -150,9 +213,9 @@ function Status({ view, busy, onResume }: { view: RunView; busy: boolean; onResu
   const cutOff = run.status === "paused" || (run.status === "running" && !active);
   return (
     <div className="space-y-2 text-sm" aria-live="polite">
-      <p className="font-medium">{run.request.goal}</p>
+      <h2 className="max-w-[60ch] text-xl font-semibold">{run.request.goal}</h2>
       <p className="text-muted">
-        {run.request.profile} profile, {run.request.years} {run.request.years === 1 ? "year" : "years"}.
+        <span className="capitalize">{run.request.profile}</span> profile, {run.request.years} {run.request.years === 1 ? "year" : "years"}.
         {run.recorded_on &&
           ` Recorded: the model's replies are from ${formatDate(run.recorded_on)}. The tools and checks run now.`}
       </p>
@@ -181,7 +244,7 @@ function Approval({ run, busy, onDecide }: ApprovalProps) {
   const toggle = (id: number) =>
     setChosen((all) => (all.includes(id) ? all.filter((x) => x !== id) : [...all, id]));
   return (
-    <div className="space-y-4 rounded-md border-2 border-ink p-4 text-sm">
+    <div className="space-y-4 rounded border-2 border-turmeric p-4 text-sm">
       <div>
         <h3 className="text-base font-semibold">
           {decision ? "Your decision" : "Your approval is needed"}

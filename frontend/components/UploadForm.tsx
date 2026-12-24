@@ -4,7 +4,7 @@ import { useState, type FormEvent } from "react";
 import { ApiError, DEMO_ONLY, loadDemo, uploadStatements } from "@/lib/api";
 
 const FIELD = "block w-full rounded border border-line bg-surface px-3 py-2 text-sm";
-const BUTTON = "rounded bg-ink px-4 py-2 text-sm font-medium text-surface disabled:opacity-50";
+const BUTTON = "rounded bg-accent px-4 py-2 text-sm font-medium text-on-accent disabled:opacity-50";
 
 export function UploadForm({ onLoaded }: { onLoaded: () => void }) {
   const [busy, setBusy] = useState(false);

@@ -1,6 +1,6 @@
 import { expect, it } from "vitest";
 import type { Run } from "./api";
-import { boardAt, totals } from "./review";
+import { boardAt, describe, flowAt, totals } from "./review";
 
 const event = (actor: string, action: string, model_calls = 0) => ({
   at: "2026-12-24T10:00:00Z",
@@ -22,6 +22,8 @@ const run = {
     { challenges: [{ task_id: 1 }], added: [2], sent_back: true },
     { challenges: [], added: [], sent_back: false },
   ],
+  proposals: [{}],
+  decision: null,
   events: [
     event("Planner", "planned 1 task", 1),
     event("Cost analyst", "started"),
@@ -55,4 +57,21 @@ it("follows a task that is sent back and done again", () => {
 
 it("adds up the work", () => {
   expect(totals(run)).toEqual({ calls: 10, tokens: 100 });
+});
+
+it("shows who holds the work", () => {
+  expect(flowAt(null, 0).planner).toBe("waiting");
+  expect(flowAt(run, 0).planner).toBe("working");
+  expect(flowAt(run, 1).specialists).toMatchObject({ costs: "waiting", risk: "not_needed" });
+  expect(flowAt(run, 4).reviewer).toBe("working");
+  expect(flowAt(run, 5)).toMatchObject({ reviewer: "sent_back", writer: "waiting" });
+  expect(flowAt(run, 6).reviewer).toBe("waiting");
+  expect(flowAt(run, 10)).toMatchObject({ reviewer: "done", writer: "working" });
+  expect(flowAt(run, 11)).toMatchObject({ writer: "done", person: "asked" });
+  expect(flowAt({ ...run, proposals: [] }, 11).person).toBe("not_needed");
+});
+
+it("describes a tool call in plain words", () => {
+  expect(describe(run.events[2])).toBe("Cost analyst: adding up commission");
+  expect(describe(run.events[3])).toBe("Cost analyst reported");
 });

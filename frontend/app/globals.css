@@ -1,43 +1,146 @@
 @import "tailwindcss";
 
+/* The look comes from the bahi-khata, the red cloth account book tied with white thread. */
 :root {
   color-scheme: light;
-  --page: #f6f6f4;
+  --cover: #741a2f;
+  --thread: #f6ecdf;
+  --page: #eff1f6;
   --surface: #ffffff;
-  --ink: #191919;
-  --muted: #666666;
-  --line: #e4e4e1;
-  --series-1: #257de0;
-  --series-2: #f47230;
-  --series-3: #00b894;
+  --ink: #1b2140;
+  --muted: #5b6178;
+  --line: #dde0ea;
+  --accent: #741a2f;
+  --on-accent: #ffffff;
+  --turmeric: #e8a917;
+  --slip: var(--accent);
+  --slip-ink: var(--on-accent);
+  --series-1: #3056c9;
+  --series-2: #d9622b;
+  --series-3: #0e9372;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
     color-scheme: dark;
-    --page: #101010;
-    --surface: #191919;
-    --ink: #efefef;
-    --muted: #9c9c9c;
-    --line: #333333;
-    --series-1: #338ced;
-    --series-2: #e76624;
-    --series-3: #00a888;
+    --cover: #561323;
+    --page: #11131f;
+    --surface: #1a1d2d;
+    --ink: #eceef6;
+    --muted: #a0a6bd;
+    --line: #2f3449;
+    --accent: #f6ecdf;
+    --on-accent: #561323;
+    --series-1: #6f90f2;
+    --series-2: #e97a45;
+    --series-3: #2bb18e;
   }
 }
 
 @theme inline {
+  --color-cover: var(--cover);
+  --color-thread: var(--thread);
   --color-page: var(--page);
   --color-surface: var(--surface);
   --color-ink: var(--ink);
   --color-muted: var(--muted);
   --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-turmeric: var(--turmeric);
   --color-series-1: var(--series-1);
-  --font-sans: system-ui, sans-serif;
+  --font-sans: var(--font-anek), system-ui, sans-serif;
+}
+
+html {
+  scroll-padding-top: 1.5rem;
 }
 
 body {
   background: var(--page);
   color: var(--ink);
   font-family: var(--font-sans);
+  line-height: 1.5;
+}
+
+h1,
+h2 {
+  font-stretch: 112%;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+:focus-visible {
+  outline: 2px solid var(--turmeric);
+  outline-offset: 2px;
+}
+
+/* On the cover, the agent at work turns into a slip of paper. */
+.on-cover {
+  --slip: var(--thread);
+  --slip-ink: #741a2f;
+  background: var(--cover);
+  color: var(--thread);
+}
+
+/* The thread between agents. It only moves while work is moving along it. */
+.stitch {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 7 8;
+  vector-effect: non-scaling-stroke;
+  opacity: 0.25;
+  transition: opacity 400ms;
+}
+
+.stitch-done {
+  opacity: 0.8;
+}
+
+.stitch-moving {
+  opacity: 1;
+  animation: pull 700ms linear infinite;
+}
+
+.stitch-back {
+  stroke: var(--turmeric);
+  opacity: 1;
+  animation: pull 700ms linear infinite reverse;
+}
+
+@keyframes pull {
+  to {
+    stroke-dashoffset: -15;
+  }
+}
+
+/* A person is being waited for. */
+.asking {
+  animation: ask 1.6s ease-out 3;
+}
+
+@keyframes ask {
+  from {
+    box-shadow: 0 0 0 0 var(--turmeric);
+  }
+  to {
+    box-shadow: 0 0 0 14px transparent;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }
