@@ -8,6 +8,8 @@ A wealth-intelligence research demo for affluent Indian families. It reads a fam
 
 This is not investment advice, and it never places orders. All data in the repo about people is synthetic.
 
+![The demo family: risk, a cited chat answer, the optimiser comparison, simulated orders, and a blocked rebalance](docs/demo.gif)
+
 ## Run it
 
 ```bash

@@ -136,7 +136,7 @@ Python does the maths, a thin TypeScript UI shows it, and a language model drive
 | Storage | SQLite (Postgres later), plus a JSON audit log | Zero setup for a demo, easy to inspect |
 | Frontend | Next.js + Tailwind + Recharts | Clean dashboard and chat in one app |
 | Quality | pytest, ruff, GitHub Actions, Docker Compose | One command to run, tests on every push |
-| Deploy | Railway or Render (backend), Vercel (frontend) | A live link to the demo |
+| Deploy | Render (backend) and Vercel (frontend), both on free plans | A live link to the demo |
 
 ## Data sources
 
@@ -265,12 +265,14 @@ Tick a task only when its tests pass. Within each module: tests first, then the 
 
 ### Week 4: Polish and demo
 
-- [ ] Order-list and compliance screens, UI polish
-- [ ] Full demo runs offline except for the Gemini API
-- [ ] README: architecture diagram, one-command run, coverage badge, limitations
-- [ ] Deploy backend and frontend
-- [ ] Demo GIF and 2-minute video
-- [ ] Demo rehearsed 3 times in a row without a hitch
+- [x] Order-list and compliance screens, UI polish
+- [x] Full demo runs offline except for the Gemini API
+- [x] README: architecture diagram, one-command run, CI badge, limitations
+- [x] Free deployment setup: Render blueprint and Vercel steps, tried locally under the free tier's limits
+- [ ] Deploy backend and frontend, after the local review
+- [x] Demo GIF
+- [ ] 2-minute video
+- [x] Demo rehearsed 3 times in a row without a hitch
 
 *Gate: the live demo runs without a hitch.*
 
