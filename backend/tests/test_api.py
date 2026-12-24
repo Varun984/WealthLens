@@ -4,6 +4,7 @@ from pathlib import Path
 import pytest
 from fastapi.testclient import TestClient
 
+from app.agent.router import get_model
 from app.config import Settings, get_settings
 from app.main import app
 from scripts.generate_demo import DEMO_PASSWORD
@@ -71,3 +72,68 @@ def test_risk_of_an_unknown_security_explains_why(client: TestClient) -> None:
     response = client.get("/portfolios/x/risk/market")
     assert response.status_code == 422
     assert "US0378331005" in response.json()["message"]
+
+
+def _load_demo(client: TestClient, demo_dir: Path) -> None:
+    client.post(
+        "/portfolios/demo/ingest",
+        files={
+            "cas_pdf": (demo_dir / "sharma_cas.pdf").read_bytes(),
+            "broker_csv": (demo_dir / "sharma_broker.csv").read_bytes(),
+        },
+        data={"cas_password": DEMO_PASSWORD},
+    )
+
+
+def test_upload_to_order_list(client: TestClient, demo_dir: Path) -> None:
+    """The week 3 gate, without the chat."""
+    _load_demo(client, demo_dir)
+    questions = client.get("/questionnaire").json()["questions"]
+    profile = client.post("/risk-profile", json={q["id"]: 2 for q in questions}).json()["profile"]
+    assert client.get("/portfolios/demo/optimise").status_code == 200
+    ok = client.post("/portfolios/demo/rebalance", json={"method": "ra_hrl", "profile": profile})
+    assert ok.json()["data"]["plan"]["orders"]
+    blocked = client.post(
+        "/portfolios/demo/rebalance", json={"method": "ra_hrl", "profile": "conservative"}
+    )
+    assert blocked.json()["data"]["plan"] is None
+    trail = client.get("/portfolios/demo/audit").json()["data"]
+    assert [e["event"] for e in trail["entries"]] == ["rebalance_proposed", "rebalance_blocked"]
+    assert trail["intact"]
+
+
+def test_incomplete_questionnaire(client: TestClient) -> None:
+    assert client.post("/risk-profile", json={"horizon": 1}).status_code == 422
+
+
+def test_chat_without_a_key_says_so(client: TestClient, demo_dir: Path) -> None:
+    _load_demo(client, demo_dir)
+    response = client.post("/portfolios/demo/chat", json={"question": "Hi"})
+    assert response.status_code == 503
+    assert "GEMINI_API_KEY" in response.json()["message"]
+
+
+def test_chat_refuses_anything_but_the_demo_files(client: TestClient, demo_dir: Path) -> None:
+    app.dependency_overrides[get_model] = lambda: None  # would fail if the chat got that far
+    changed = (demo_dir / "sharma_broker.csv").read_bytes() + b"\n"
+    client.post("/portfolios/mine/ingest", files={"broker_csv": changed})
+    response = client.post("/portfolios/mine/chat", json={"question": "Hi"})
+    assert response.status_code == 403
+    assert "demo family" in response.json()["message"]
+
+
+def test_demo_loads_without_files(client: TestClient) -> None:
+    loaded = client.post("/portfolios/demo/demo")
+    assert loaded.status_code == 200
+    assert len(loaded.json()["data"]["holdings"]) == 15
+
+
+def test_uploads_can_be_turned_off(
+    client: TestClient, api_settings: Settings, demo_dir: Path
+) -> None:
+    closed = api_settings.model_copy(update={"uploads_enabled": False})
+    app.dependency_overrides[get_settings] = lambda: closed
+    broker = (demo_dir / "sharma_broker.csv").read_bytes()
+    refused = client.post("/portfolios/demo/ingest", files={"broker_csv": broker})
+    assert refused.status_code == 403
+    assert client.post("/portfolios/demo/demo").status_code == 200

@@ -78,6 +78,16 @@ class MarketCache:
         """Price symbols of today's Nifty 50 members."""
         return [f"{s}.NS" for s in pd.read_csv(self._verified_path("nifty50"))["symbol"]]
 
+    def nifty50_members(self) -> dict[str, tuple[str, str]]:
+        """ISIN and company name of today's Nifty 50 members, keyed by price symbol."""
+        frame = pd.read_csv(self._verified_path("nifty50"))
+        return {
+            f"{symbol}.NS": (str(isin), str(name).removesuffix(" Ltd."))
+            for symbol, isin, name in zip(
+                frame["symbol"], frame["isin"], frame["name"], strict=True
+            )
+        }
+
     def fund_holdings(self) -> dict[str, FundDisclosure]:
         """The latest cached portfolio disclosure for each equity fund, keyed by fund ISIN."""
         frame = pd.read_csv(self._verified_path("fund_holdings"))

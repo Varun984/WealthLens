@@ -34,9 +34,10 @@ class AllocationReport(Frozen):
 
 
 class MarketRisk(Frozen):
-    """Fractions of portfolio value; losses are positive; VaR and CVaR are one-day, 95%."""
+    """Fractions of portfolio value; losses are positive; VaR and CVaR are one-day."""
 
     volatility: float
+    confidence: float  # of the VaR and CVaR below
     var_95: float
     var_95_inr: float
     cvar_95: float
@@ -122,6 +123,7 @@ def market_risk_tool(portfolio: Portfolio, cache: MarketCache) -> ToolResult[Mar
         tool="risk.market",
         data=MarketRisk(
             volatility=annualised_volatility(daily),
+            confidence=LEVEL,
             var_95=var,
             var_95_inr=round(var * total, 2),
             cvar_95=tail,

@@ -1,0 +1,79 @@
+import hashlib
+from typing import Annotated
+
+from fastapi import APIRouter, Depends
+from pydantic import Field
+
+from app.agent.gemini import GeminiModel
+from app.agent.loop import Answer, answer_question
+from app.agent.model import AgentUnavailableError, ChatModel, Turn
+from app.agent.rebalance import RebalanceProposal, rebalance_tool
+from app.agent.tools import Context, RebalanceInput
+from app.compliance.audit import AuditLog
+from app.config import Settings, get_settings
+from app.core.models import Frozen, Portfolio, ToolResult
+from app.core.store import PortfolioStore
+from app.ingest.demo import DEMO_BROKER, DEMO_CAS
+from app.market.cache import MarketCache
+from app.signals.router import signals
+
+router = APIRouter(prefix="/portfolios/{portfolio_id}", tags=["agent"])
+SettingsDep = Annotated[Settings, Depends(get_settings)]
+Text = Annotated[str, Field(min_length=1, max_length=2_000)]
+
+
+class ChatRequest(Frozen):
+    question: Text
+    history: Annotated[list[Turn], Field(max_length=50)] = Field(default_factory=list)
+
+
+class NotDemoDataError(RuntimeError):
+    """The chat was asked about a portfolio that is not the synthetic demo family."""
+
+
+def get_model(settings: SettingsDep) -> ChatModel:
+    key = settings.gemini_api_key.get_secret_value()
+    if not key:
+        raise AgentUnavailableError("The chat needs a GEMINI_API_KEY. Everything else works")
+    return GeminiModel(key, settings.agent_models)
+
+
+def _require_demo(portfolio: Portfolio, settings: Settings) -> None:
+    """Free-tier text may be used by Google, so a real statement must never reach it."""
+    demo = {
+        f"upload sha256:{hashlib.sha256(path.read_bytes()).hexdigest()[:12]}"
+        for path in (settings.demo_dir / DEMO_CAS, settings.demo_dir / DEMO_BROKER)
+    }
+    uploads = {s.ref for s in portfolio.sources if s.ref.startswith("upload ")}
+    if not uploads or not uploads <= demo:
+        raise NotDemoDataError("The chat only works with the demo family's files")
+
+
+def _context(portfolio_id: str, settings: Settings) -> Context:
+    return Context(
+        portfolio=PortfolioStore(settings.database_path).load(portfolio_id),
+        cache=MarketCache(settings.cache_dir),
+        policies=settings.policies_path,
+        log=AuditLog(settings.audit_path),
+        signals=lambda: signals(settings),
+    )
+
+
+@router.post("/rebalance")
+def rebalance(
+    portfolio_id: str, request: RebalanceInput, settings: SettingsDep
+) -> ToolResult[RebalanceProposal]:
+    c = _context(portfolio_id, settings)
+    return rebalance_tool(c.portfolio, c.cache, c.policies, c.log, request.method, request.profile)
+
+
+@router.post("/chat")
+def chat(
+    portfolio_id: str,
+    request: ChatRequest,
+    settings: SettingsDep,
+    model: Annotated[ChatModel, Depends(get_model)],
+) -> Answer:
+    context = _context(portfolio_id, settings)
+    _require_demo(context.portfolio, settings)
+    return answer_question(model, context, request.question, request.history)

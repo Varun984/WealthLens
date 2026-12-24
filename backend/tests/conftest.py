@@ -8,10 +8,14 @@ from pathlib import Path
 from typing import Any
 
 import pytest
+from pydantic import SecretStr
 
 from app.config import Settings, get_settings
-from app.core.models import AssetClass, Holding
+from app.core.models import AssetClass, Holding, Portfolio
+from app.core.store import PortfolioStore
+from app.ingest.tool import ingest_files
 from app.market.cache import MarketCache
+from scripts.generate_demo import DEMO_PASSWORD
 
 LOOPBACK = {"127.0.0.1", "::1", "localhost"}
 
@@ -43,6 +47,20 @@ def cache(settings: Settings) -> MarketCache:
     return MarketCache(settings.cache_dir)
 
 
+@pytest.fixture(scope="session")
+def demo_portfolio(tmp_path_factory: pytest.TempPathFactory) -> Portfolio:
+    """The demo family, parsed from its CAS and broker files."""
+    settings = get_settings()
+    return ingest_files(
+        portfolio_id="demo",
+        cache=MarketCache(settings.cache_dir),
+        store=PortfolioStore(tmp_path_factory.mktemp("demo") / "demo.db"),
+        cas_pdf=(settings.demo_dir / "sharma_cas.pdf").read_bytes(),
+        cas_password=DEMO_PASSWORD,
+        broker_csv=(settings.demo_dir / "sharma_broker.csv").read_bytes(),
+    ).data
+
+
 @pytest.fixture
 def demo_dir(settings: Settings) -> Path:
     return settings.demo_dir
@@ -71,4 +89,9 @@ def api_settings(settings: Settings, tmp_path: Path) -> Iterator[Settings]:
         def database_path(self) -> Path:
             return tmp_path / "test.db"
 
-    yield TempSettings(data_dir=settings.data_dir)
+        @property
+        def audit_path(self) -> Path:
+            return tmp_path / "audit.db"
+
+    # No key, so no test can call the real API by accident.
+    yield TempSettings(data_dir=settings.data_dir, gemini_api_key=SecretStr(""))

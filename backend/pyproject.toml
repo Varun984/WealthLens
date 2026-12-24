@@ -16,6 +16,10 @@ dependencies = [
     "scipy>=1.14",
     "scikit-learn>=1.6",
     "hmmlearn>=0.3.3",
+    "pyportfolioopt>=1.6.0",
+    "google-genai",
+    "httpx>=0.28",
+    "threadpoolctl>=3.8.0",
 ]
 
 [dependency-groups]
@@ -33,6 +37,11 @@ data = [
     "yfinance>=0.2.66",
     "requests>=2.32",
     "openpyxl>=3.1",
+]
+research = [
+    "gymnasium>=1.4.0",
+    "stable-baselines3>=2.9.2",
+    "torch>=2.16.0",
 ]
 
 [tool.uv]
@@ -62,5 +71,14 @@ files = ["app"]
 plugins = ["pydantic.mypy"]
 
 [[tool.mypy.overrides]]
-module = ["casparser.*", "pyarrow.*", "hmmlearn.*", "scipy.*"]
+module = ["casparser.*", "pyarrow.*", "hmmlearn.*", "scipy.*", "pypfopt.*", "threadpoolctl.*"]
 ignore_missing_imports = true
+
+# PyPI's Linux build of torch pulls in several GB of CUDA libraries.
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }

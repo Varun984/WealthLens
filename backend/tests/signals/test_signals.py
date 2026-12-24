@@ -3,8 +3,9 @@ import pandas as pd
 import pytest
 from hmmlearn.hmm import GaussianHMM
 
+from app.market.regime import RegimeModel, fit_regimes, turbulent_probability
 from app.signals.momentum import equal_weight_targets, momentum_scores, momentum_targets
-from app.signals.regime import RegimeModel, fit_regimes, regime_targets, turbulent_probability
+from app.signals.regime import regime_targets
 from app.signals.valuation import SPLICE_DATE, pe_percentile, splice_pe, valuation_targets
 
 

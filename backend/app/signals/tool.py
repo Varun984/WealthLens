@@ -9,12 +9,13 @@ from app.backtest.config import TEST_START
 from app.backtest.report import BacktestReport, out_of_sample
 from app.core.models import Frozen, ToolResult
 from app.market.cache import MarketCache
+from app.market.cash import cash_returns
+from app.market.regime import RegimeModel, fit_regimes, turbulent_probability
 from app.signals.momentum import equal_weight_targets, momentum_scores, momentum_targets
-from app.signals.regime import RegimeModel, fit_regimes, regime_targets, turbulent_probability
+from app.signals.regime import regime_targets
 from app.signals.valuation import pe_percentile, splice_pe, valuation_targets
 
 INDEX, INDEX_FUND = "^NSEI", "NIFTYBEES.NS"
-CASH_FUND = "INF109K01Q49"  # a liquid fund stands in for the risk-free rate
 TOP = 10
 HELD = "Nifty 50 ETF, held"
 
@@ -45,12 +46,6 @@ class SignalsReport(Frozen):
     momentum: MomentumSignal
     valuation: ValuationSignal
     regime: RegimeSignal
-
-
-def cash_returns(cache: MarketCache, days: pd.DatetimeIndex) -> pd.Series:
-    nav = cache.navs([CASH_FUND])[CASH_FUND]
-    on_days = nav.reindex(nav.index.union(days)).ffill().reindex(days)
-    return on_days.pct_change(fill_method=None).fillna(0)
 
 
 def _momentum(cache: MarketCache) -> MomentumSignal:

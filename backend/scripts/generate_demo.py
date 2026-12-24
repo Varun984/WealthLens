@@ -20,12 +20,12 @@ from reportlab.lib.pdfencrypt import StandardEncryption
 from reportlab.pdfgen.canvas import Canvas
 
 from app.config import get_settings
+from app.ingest.demo import DEMO_PASSWORD
 from app.market.cache import MarketCache
 
 SEED = 2026
 # 0000 is never issued in a real PAN. This opens the synthetic PDF only, so it is safe to commit.
-DEMO_PAN = "AAAPS0000A"
-DEMO_PASSWORD = DEMO_PAN
+DEMO_PAN = DEMO_PASSWORD
 START = date(2023, 1, 2)
 PAISA, UNIT = Decimal("0.01"), Decimal("0.001")
 LAKH = 100_000
