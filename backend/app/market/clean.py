@@ -1,4 +1,7 @@
-"""Detect bad ticks in a price series."""
+"""Fix known faults in a price feed."""
+
+from collections.abc import Iterable
+from dataclasses import dataclass
 
 import numpy as np
 import pandas as pd
@@ -26,3 +29,34 @@ def find_bad_ticks(prices: pd.Series) -> pd.Series:
             if (middle < low * (1 - SPIKE)).all() or (middle > high * (1 + SPIKE)).all():
                 bad[i : i + run] = True
     return pd.Series(bad, index=prices.index)
+
+
+@dataclass(frozen=True)
+class Correction:
+    """A corporate action the feed missed or dated wrongly.
+
+    ``ratio`` rescales every earlier price, as for a bonus issue. With no ratio it is a demerger:
+    holders received shares in the new company, so the drop was not a loss. Only ``adj_close``
+    changes, which makes that day's return zero.
+    """
+
+    symbol: str
+    day: pd.Timestamp
+    reason: str
+    ratio: float | None
+
+
+def apply_corrections(prices: pd.DataFrame, corrections: Iterable[Correction]) -> pd.DataFrame:
+    """Return a corrected copy. A correction is skipped if the feed no longer shows the drop."""
+    fixed = prices.copy()
+    for c in corrections:
+        rows = fixed[fixed["symbol"] == c.symbol].sort_values("date")
+        before, after = rows[rows["date"] < c.day], rows[rows["date"] >= c.day]
+        if before.empty or after.empty:
+            continue
+        drop = after["adj_close"].iloc[0] / before["adj_close"].iloc[-1]
+        if drop > 0.8:
+            continue
+        columns = ["close", "adj_close"] if c.ratio else ["adj_close"]
+        fixed.loc[before.index, columns] *= c.ratio or drop
+    return fixed

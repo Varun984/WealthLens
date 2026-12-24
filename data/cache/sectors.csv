@@ -1,0 +1,752 @@
+isin,symbol,name,sector
+DUM510W01014,DUMMYINXGN,Dummy Inox Green Ltd.,Construction
+INE001B01026,KRBL,KRBL Ltd.,Fast Moving Consumer Goods
+INE002A01018,RELIANCE,Reliance Industries Ltd.,Oil Gas & Consumable Fuels
+INE002L01015,SJVN,SJVN Ltd.,Power
+INE002S01010,MGL,Mahanagar Gas Ltd.,Oil Gas & Consumable Fuels
+INE003A01024,SIEMENS,Siemens Ltd.,Capital Goods
+INE006I01046,ASTRAL,Astral Ltd.,Capital Goods
+INE007A01025,CRISIL,CRISIL Ltd.,Financial Services
+INE007N01010,FEDFINA,Fedbank Financial Services Ltd.,Financial Services
+INE008A01015,IDBI,IDBI Bank Ltd.,Financial Services
+INE009A01021,INFY,Infosys Ltd.,Information Technology
+INE00FF01025,ACUTAAS,Acutaas Chemicals Ltd.,Healthcare
+INE00H001014,SWIGGY,Swiggy Ltd.,Consumer Services
+INE00LO01017,CRAFTSMAN,Craftsman Automation Ltd.,Automobile and Auto Components
+INE00M201021,SWSOLAR,Sterling and Wilson Renewable Energy Ltd.,Construction
+INE00R701025,DALBHARAT,Dalmia Bharat Ltd.,Construction Materials
+INE00VM01036,MANORAMA,Manorama Industries Ltd.,Fast Moving Consumer Goods
+INE00WC01027,AFFLE,Affle 3i Ltd.,Information Technology
+INE00WV01027,CMRGREEN,CMR Green Technologies Ltd.,Capital Goods
+INE00XB01019,SEDEMAC,SEDEMAC Mechatronics Ltd.,Automobile and Auto Components
+INE010601016,ENTERO,Entero Healthcare Solutions Ltd.,Consumer Services
+INE010B01027,ZYDUSLIFE,Zydus Lifesciences Ltd.,Healthcare
+INE010J01012,TEJASNET,Tejas Networks Ltd.,Telecommunication
+INE010V01017,LTTS,L&T Technology Services Ltd.,Information Technology
+INE011E01029,BALUFORGE,Balu Forge Industries Ltd.,Capital Goods
+INE011K01018,TEGA,Tega Industries Ltd.,Capital Goods
+INE012A01025,ACC,ACC Ltd.,Construction Materials
+INE013P01021,ONESOURCE,Onesource Specialty Pharma Ltd.,Healthcare
+INE016A01026,DABUR,Dabur India Ltd.,Fast Moving Consumer Goods
+INE017A01032,GESHIP,Great Eastern Shipping Co. Ltd.,Services
+INE018A01030,LT,Larsen & Toubro Ltd.,Construction
+INE018E01016,SBICARD,SBI Cards and Payment Services Ltd.,Financial Services
+INE019A01038,JSWSTEEL,JSW Steel Ltd.,Metals & Mining
+INE019C01026,HSCL,Himadri Speciality Chemical Ltd.,Chemicals
+INE01EA01019,VMM,Vishal Mega Mart Ltd.,Consumer Services
+INE01IU01018,SKYGOLD,SKY GOLD AND DIAMONDS Ltd.,Consumer Durables
+INE01TY01017,CANHLIFE,Canara HSBC Life Insurance Company Ltd.,Financial Services
+INE020B01018,RECLTD,REC Ltd.,Financial Services
+INE021A01026,ASIANPAINT,Asian Paints Ltd.,Consumer Durables
+INE022Q01020,IEX,Indian Energy Exchange Ltd.,Financial Services
+INE024001021,AEROFLEX,Aeroflex Industries Ltd.,Capital Goods
+INE024F01011,SHILCTECH,Shilchar Technologies Ltd.,Capital Goods
+INE024L01027,GRAVITA,Gravita India Ltd.,Metals & Mining
+INE025B01025,GOLDIAM,Goldiam International Ltd.,Consumer Durables
+INE026A01025,GSFC,Gujarat State Fertilizers & Chemicals Ltd.,Chemicals
+INE027A01015,RCF,Rashtriya Chemicals & Fertilizers Ltd.,Chemicals
+INE027H01010,MAXHEALTH,Max Healthcare Institute Ltd.,Healthcare
+INE028A01039,BANKBARODA,Bank of Baroda,Financial Services
+INE029A01011,BPCL,Bharat Petroleum Corporation Ltd.,Oil Gas & Consumable Fuels
+INE02ID01020,RAYMONDLSL,Raymond Lifestyle Ltd.,Textiles
+INE02IJ01035,AZAD,Azad Engineering Ltd.,Capital Goods
+INE02RE01045,FIRSTCRY,Brainbees Solutions Ltd.,Consumer Services
+INE02YR01019,EMIL,Electronics Mart India Ltd.,Consumer Services
+INE030A01027,HINDUNILVR,Hindustan Unilever Ltd.,Fast Moving Consumer Goods
+INE031A01017,HUDCO,Housing & Urban Development Corporation Ltd.,Financial Services
+INE031B01049,AJANTPHARM,Ajanta Pharmaceuticals Ltd.,Healthcare
+INE034A01011,ARVIND,Arvind Ltd.,Textiles
+INE036B01030,GAEL,Gujarat Ambuja Exports Ltd.,Fast Moving Consumer Goods
+INE036D01028,KARURVYSYA,Karur Vysya Bank Ltd.,Financial Services
+INE038A01020,HINDALCO,Hindalco Industries Ltd.,Metals & Mining
+INE039A01010,IFCI,IFCI Ltd.,Financial Services
+INE039C01032,JAMNAAUTO,Jamna Auto Industries Ltd.,Automobile and Auto Components
+INE03QK01018,COHANCE,Cohance Lifesciences Ltd.,Healthcare
+INE040A01034,HDFCBANK,HDFC Bank Ltd.,Financial Services
+INE040H01021,SUZLON,Suzlon Energy Ltd.,Capital Goods
+INE041025011,EMBASSY,EMBASSY OFFICE PARKS REIT,Realty
+INE042A01014,ESCORTS,Escorts Kubota Ltd.,Capital Goods
+INE043W01024,VIJAYA,Vijaya Diagnostic Centre Ltd.,Healthcare
+INE044A01036,SUNPHARMA,Sun Pharmaceutical Industries Ltd.,Healthcare
+INE045601023,PARAS,Paras Defence and Space Technologies Ltd.,Capital Goods
+INE047A01021,GRASIM,Grasim Industries Ltd.,Construction Materials
+INE048G01026,NAVINFLUOR,Navin Fluorine International Ltd.,Chemicals
+INE049B01025,WOCKPHARMA,Wockhardt Ltd.,Healthcare
+INE04I401011,KPITTECH,KPIT Technologies Ltd.,Information Technology
+INE050E01027,BALAMINES,Balaji Amines Ltd.,Chemicals
+INE053A01029,INDHOTEL,Indian Hotels Co. Ltd.,Consumer Services
+INE053F01010,IRFC,Indian Railway Finance Corporation Ltd.,Financial Services
+INE054A01027,VIPIND,V.I.P. Industries Ltd.,Consumer Durables
+INE055A01016,ABREL,Aditya Birla Real Estate Ltd.,Realty
+INE056I01025,REFEX,Refex Industries Ltd.,Utilities
+INE059A01026,CIPLA,Cipla Ltd.,Healthcare
+INE05HV01027,CMPDI,Central Mine Planning & Design Institute Ltd.,Services
+INE05XR01022,BHARATCOAL,Bharat Coking Coal Ltd.,Oil Gas & Consumable Fuels
+INE061F01013,FORTIS,Fortis Healthcare Ltd.,Healthcare
+INE062A01020,SBIN,State Bank of India,Financial Services
+INE063P01018,EQUITASBNK,Equitas Small Finance Bank Ltd.,Financial Services
+INE064A01026,TIMEX,Timex Group India Ltd.,Consumer Durables
+INE064C01022,TRIDENT,Trident Ltd.,Textiles
+INE065X01017,INDGN,Indegene Ltd.,Healthcare
+INE066A01021,EICHERMOT,Eicher Motors Ltd.,Automobile and Auto Components
+INE066F01020,HAL,Hindustan Aeronautics Ltd.,Capital Goods
+INE066P01011,INOXWIND,Inox Wind Ltd.,Capital Goods
+INE067A01029,CGPOWER,CG Power and Industrial Solutions Ltd.,Capital Goods
+INE068V01023,GLAND,Gland Pharma Ltd.,Healthcare
+INE069I01010,EMBDL,Embassy Developments Ltd.,Realty
+INE070A01015,SHREECEM,Shree Cement Ltd.,Construction Materials
+INE073K01018,SONACOMS,Sona BLW Precision Forgings Ltd.,Automobile and Auto Components
+INE074A01025,PRAJIND,Praj Industries Ltd.,Capital Goods
+INE075A01022,WIPRO,Wipro Ltd.,Information Technology
+INE075I01017,HCG,Healthcare Global Enterprises Ltd.,Healthcare
+INE078V01014,VIKRAMSOLR,Vikram Solar Ltd.,Capital Goods
+INE079A01024,AMBUJACEM,Ambuja Cements Ltd.,Construction Materials
+INE07K301024,ZAGGLE,Zaggle Prepaid Ocean Services Ltd.,Information Technology
+INE07RO01027,SUPRIYA,Supriya Lifescience Ltd.,Healthcare
+INE07T201019,RBA,Restaurant Brands Asia Ltd.,Consumer Services
+INE07Y701011,POWERINDIA,Hitachi Energy India Ltd.,Capital Goods
+INE080I01025,LLOYDSENT,Lloyds Enterprises Ltd.,Metals & Mining
+INE081A01020,TATASTEEL,Tata Steel Ltd.,Metals & Mining
+INE084A01016,BANKINDIA,Bank of India,Financial Services
+INE085001019,WEWORK,WeWork India Management Ltd.,Services
+INE085A01013,CHAMBLFERT,Chambal Fertilizers & Chemicals Ltd.,Chemicals
+INE085J01014,THANGAMAYL,Thangamayil Jewellery Ltd.,Consumer Durables
+INE086A01029,ELECTCAST,Electrosteel Castings Ltd.,Capital Goods
+INE087H01022,RENUKA,Shree Renuka Sugars Ltd.,Fast Moving Consumer Goods
+INE088F01024,PARADEEP,Paradeep Phosphates Ltd.,Chemicals
+INE089A01031,DRREDDY,Dr. Reddy's Laboratories Ltd.,Healthcare
+INE089C01029,STLTECH,Sterlite Technologies Ltd.,Telecommunication
+INE08U801020,SAMHI,Samhi Hotels Ltd.,Consumer Services
+INE090A01021,ICICIBANK,ICICI Bank Ltd.,Financial Services
+INE091G01026,JAIBALAJI,JAI BALAJI INDUSTRIES Ltd.,Metals & Mining
+INE092A01019,TATACHEM,Tata Chemicals Ltd.,Chemicals
+INE092T01019,IDFCFIRSTB,IDFC First Bank Ltd.,Financial Services
+INE093A01041,HEXT,Hexaware Technologies Ltd.,Information Technology
+INE093I01010,OBEROIRLTY,Oberoi Realty Ltd.,Realty
+INE093R01011,LLOYDSENGG,Lloyds Engineering Works Ltd.,Capital Goods
+INE094A01015,HINDPETRO,Hindustan Petroleum Corporation Ltd.,Oil Gas & Consumable Fuels
+INE094J01016,UTIAMC,UTI Asset Management Company Ltd.,Financial Services
+INE095A01012,INDUSINDBK,IndusInd Bank Ltd.,Financial Services
+INE095N01031,NBCC,NBCC (India) Ltd.,Construction
+INE099Z01011,MIDHANI,Mishra Dhatu Nigam Ltd.,Capital Goods
+INE09N301011,FLUOROCHEM,Gujarat Fluorochemicals Ltd.,Chemicals
+INE09VQ01012,INDIGOPNTS,Indigo Paints Ltd.,Consumer Durables
+INE09XN01023,AKUMS,Akums Drugs and Pharmaceuticals Ltd.,Healthcare
+INE0AG901020,CEIGALL,Ceigall India Ltd.,Construction
+INE0AQ201015,THELEELA,Leela Palaces Hotels & Resorts Ltd.,Consumer Services
+INE0BS701011,PREMIERENE,Premier Energies Ltd.,Capital Goods
+INE0BV301023,MAPMYINDIA,C.E. Info Systems Ltd.,Information Technology
+INE0BWX01014,AETHER,Aether Industries Ltd.,Chemicals
+INE0BY001018,JUBLINGREA,Jubilant Ingrevia Ltd.,Chemicals
+INE0BYP01024,OSWALPUMPS,Oswal Pumps Ltd.,Capital Goods
+INE0CAZ01013,URBANCO,Urban Company Ltd.,Consumer Services
+INE0CJD01037,KMEW,Knowledge Marine & Engineering Works Ltd.,Services
+INE0CLI01024,RATEGAIN,Rategain Travel Technologies Ltd.,Information Technology
+INE0CU601026,GMRP&UI,GMR Power and Urban Infra Ltd.,Power
+INE0CZ201020,ANTHEM,Anthem Biosciences Ltd.,Healthcare
+INE0DD101019,RAILTEL,Railtel Corporation Of India Ltd.,Telecommunication
+INE0DK501011,PPLPHARMA,Piramal Pharma Ltd.,Healthcare
+INE0DYJ01015,SYRMA,Syrma SGS Technology Ltd.,Capital Goods
+INE0E7301029,WAKEFIT,Wakefit Innovations Ltd.,Consumer Durables
+INE0EK901012,TARC,TARC Ltd.,Realty
+INE0FDU25010,BIRET,Brookfield India Real Estate Trust,Realty
+INE0FS801015,MSUMI,Motherson Sumi Wiring India Ltd.,Automobile and Auto Components
+INE0HOQ01053,GROWW,Billionbrains Garage Ventures Ltd.,Financial Services
+INE0HV901016,IXIGO,Le Travenues Technology Ltd.,Consumer Services
+INE0I7C01011,LATENTVIEW,Latent View Analytics Ltd.,Information Technology
+INE0ILV01024,CAPILLARY,Capillary Technologies India Ltd.,Information Technology
+INE0INX01018,AEGISVOPAK,Aegis Vopak Terminals Ltd.,Oil Gas & Consumable Fuels
+INE0IX101010,DATAPATTNS,Data Patterns (India) Ltd.,Capital Goods
+INE0J1Y01017,LICI,Life Insurance Corporation of India,Financial Services
+INE0J5401028,HONASA,Honasa Consumer Ltd.,Fast Moving Consumer Goods
+INE0J5801029,JSLL,Jeena Sikho Lifecare Ltd.,Consumer Services
+INE0JO301016,YATHARTH,Yatharth Hospital & Trauma Care Services Ltd.,Healthcare
+INE0KBH01020,BLUEJET,Blue Jet Healthcare Ltd.,Healthcare
+INE0LCL01028,AVALON,Avalon Technologies Ltd.,Capital Goods
+INE0LEZ01016,ATHERENERG,Ather Energy Ltd.,Automobile and Auto Components
+INE0LLY01014,EIEL,Enviro Infra Engineers Ltd.,Utilities
+INE0LMW01024,CELLO,Cello World Ltd.,Consumer Durables
+INE0LP301011,PWL,Physicswallah Ltd.,Consumer Services
+INE0LRU01027,AARTIPHARM,Aarti Pharmalabs Ltd.,Healthcare
+INE0LXG01040,OLAELEC,Ola Electric Mobility Ltd.,Automobile and Auto Components
+INE0NNS01018,NSLNISP,NMDC Steel Ltd.,Metals & Mining
+INE0NT901020,NETWEB,Netweb Technologies India Ltd.,Information Technology
+INE0ONG01011,NTPCGREEN,NTPC Green Energy Ltd.,Power
+INE0Q3J01015,KRN,KRN HEAT EXCHANGER AND REFRIGERATION Ltd.,Capital Goods
+INE0Q9301021,IGIL,International Gemological Institute Ltd.,Services
+INE0QPI01025,SUDEEPPHRM,Sudeep Pharma Ltd.,Chemicals
+INE0RB801010,SENORES,Senores Pharmaceuticals Ltd.,Healthcare
+INE0SII01026,QPOWER,QUALITY POWER ELECTRICAL EQUIPMENTS Ltd.,Capital Goods
+INE0U3I01011,UNIMECH,Unimech Aerospace and Manufacturing Ltd.,Capital Goods
+INE0UH301010,OMNI,Omnitech Engineering Ltd.,Capital Goods
+INE0UIZ01018,BLACKBUCK,Blackbuck Ltd.,Services
+INE0V6F01027,HYUNDAI,Hyundai Motor India Ltd.,Automobile and Auto Components
+INE0V9Q01010,LOTUSDEV,SRI LOTUS DEVELOPERS AND REALTY Ltd.,Realty
+INE0VDM01015,MEESHO,Meesho Ltd.,Consumer Services
+INE0W2G01015,SAGILITY,Sagility Ltd.,Information Technology
+INE0YD401026,JAINREC,Jain Resource Recycling Ltd.,Metals & Mining
+INE0Z4F01028,ATLANTAELE,Atlanta Electricals Ltd.,Capital Goods
+INE100A01010,ATUL,Atul Ltd.,Chemicals
+INE101A01026,M&M,Mahindra & Mahindra Ltd.,Automobile and Auto Components
+INE101D01020,GRANULES,Granules India Ltd.,Healthcare
+INE101I01011,AFCONS,Afcons Infrastructure Ltd.,Construction
+INE102B01014,CHOICEIN,Choice International Ltd.,Financial Services
+INE102D01028,GODREJCP,Godrej Consumer Products Ltd.,Fast Moving Consumer Goods
+INE103A01014,MRPL,Mangalore Refinery & Petrochemicals Ltd.,Oil Gas & Consumable Fuels
+INE109A01011,SCI,Shipping Corporation of India Ltd.,Services
+INE111A01025,CONCOR,Container Corporation of India Ltd.,Services
+INE111Q01021,PDSL,PDS Ltd.,Textiles
+INE112L01020,METROPOLIS,Metropolis Healthcare Ltd.,Healthcare
+INE113A01013,GNFC,Gujarat Narmada Valley Fertilizers and Chemicals Ltd.,Chemicals
+INE114A01011,SAIL,Steel Authority of India Ltd.,Metals & Mining
+INE115A01026,LICHSGFIN,LIC Housing Finance Ltd.,Financial Services
+INE115Q01022,IKS,Inventurus Knowledge Solutions Ltd.,Information Technology
+INE117A01022,ABB,ABB India Ltd.,Capital Goods
+INE118A01012,BAJAJHLDNG,Bajaj Holdings & Investment Ltd.,Financial Services
+INE118D01016,NUVOCO,Nuvoco Vistas Corporation Ltd.,Construction Materials
+INE118H01025,BSE,BSE Ltd.,Financial Services
+INE119201023,PARKHOSPS,Park Medi World Ltd.,Healthcare
+INE119A01028,BALRAMCHIN,Balrampur Chini Mills Ltd.,Fast Moving Consumer Goods
+INE120A01034,CARBORUNIV,Carborundum Universal Ltd.,Capital Goods
+INE121A01024,CHOLAFIN,Cholamandalam Investment and Finance Company Ltd.,Financial Services
+INE121E01018,JSWENERGY,JSW Energy Ltd.,Power
+INE121J01017,INDUSTOWER,Indus Towers Ltd.,Telecommunication
+INE121R01077,AMAGI,Amagi Media Labs Ltd.,Information Technology
+INE123F01029,MMTC,MMTC Ltd.,Services
+INE123W01016,SBILIFE,SBI Life Insurance Company Ltd.,Financial Services
+INE126A01031,EIDPARRY,E.I.D. Parry (India) Ltd.,Fast Moving Consumer Goods
+INE127D01025,HDFCAMC,HDFC Asset Management Company Ltd.,Financial Services
+INE128S01021,FIVESTAR,Five-Star Business Finance Ltd.,Financial Services
+INE128X01021,ACI,Archean Chemical Industries Ltd.,Chemicals
+INE129A01019,GAIL,GAIL (India) Ltd.,Oil Gas & Consumable Fuels
+INE12F801023,KISSHT,OnEMI Technology Solutions Ltd.,Financial Services
+INE12UN01015,SHADOWFAX,Shadowfax Technologies Ltd.,Services
+INE12UR01024,UTLSOLAR,Fujiyama Power Systems Ltd.,Capital Goods
+INE131A01031,GMDCLTD,Gujarat Mineral Development Corporation Ltd.,Metals & Mining
+INE131B01039,RELAXO,Relaxo Footwears Ltd.,Consumer Durables
+INE132H01018,AURIONPRO,Aurionpro Solution Ltd.,Information Technology
+INE133E01013,TI,Tilaknagar Industries Ltd.,Fast Moving Consumer Goods
+INE134E01011,PFC,Power Finance Corporation Ltd.,Financial Services
+INE136B01020,CYIENT,Cyient Ltd.,Information Technology
+INE136S01016,NEOGEN,NEOGEN CHEMICALS LTD.,Chemicals
+INE138Y01010,KFINTECH,Kfin Technologies Ltd.,Financial Services
+INE139A01034,NATIONALUM,National Aluminium Co. Ltd.,Metals & Mining
+INE142M01025,TATATECH,Tata Technologies Ltd.,Information Technology
+INE146L01010,KIRLOSENG,Kirloskar Oil Eng Ltd.,Capital Goods
+INE148I01020,SAMMAANCAP,Sammaan Capital Ltd.,Financial Services
+INE148O01028,DELHIVERY,Delhivery Ltd.,Services
+INE149A01033,CHOLAHLDNG,Cholamandalam Financial Holdings Ltd.,Financial Services
+INE149K01016,SANDUMA,Sandur Manganese & Iron Ores Ltd.,Metals & Mining
+INE14LE01019,ABLBL,Aditya Birla Lifestyle Brands Ltd.,Consumer Services
+INE150B01039,ALKYLAMINE,Alkyl Amines Chemicals Ltd.,Chemicals
+INE151A01013,TATACOMM,Tata Communications Ltd.,Telecommunication
+INE151G01028,SHAILY,Shaily Engineering Plastics Ltd.,Consumer Durables
+INE152A01029,THERMAX,Thermax Ltd.,Capital Goods
+INE152M01016,TRITURBINE,Triveni Turbine Ltd.,Capital Goods
+INE153T01027,BLS,BLS International Services Ltd.,Consumer Services
+INE154A01025,ITC,ITC Ltd.,Fast Moving Consumer Goods
+INE155A01022,TMPV,Tata Motors Passenger Vehicles Ltd.,Automobile and Auto Components
+INE158A01026,HEROMOTOCO,Hero MotoCorp Ltd.,Automobile and Auto Components
+INE159A01016,GLAXO,Glaxosmithkline Pharmaceuticals Ltd.,Healthcare
+INE15B701018,PINELABS,Pine Labs Ltd.,Financial Services
+INE160A01022,PNB,Punjab National Bank,Financial Services
+INE162B01018,LUMAXIND,Lumax Industries Ltd.,Automobile and Auto Components
+INE168A01041,J&KBANK,Jammu & Kashmir Bank Ltd.,Financial Services
+INE168P01015,EMCURE,Emcure Pharmaceuticals Ltd.,Healthcare
+INE169A01031,COROMANDEL,Coromandel International Ltd.,Chemicals
+INE171A01029,FEDERALBNK,Federal Bank Ltd.,Financial Services
+INE171Z01026,BDL,Bharat Dynamics Ltd.,Capital Goods
+INE172A01027,CASTROLIND,Castrol India Ltd.,Oil Gas & Consumable Fuels
+INE176A01028,BATAINDIA,Bata India Ltd.,Consumer Durables
+INE176B01034,HAVELLS,Havells India Ltd.,Consumer Durables
+INE177H01039,GPIL,Godawari Power & Ispat Ltd.,Capital Goods
+INE178A01016,CHENNPETRO,Chennai Petroleum Corporation Ltd.,Oil Gas & Consumable Fuels
+INE180A01020,MFSL,Max Financial Services Ltd.,Financial Services
+INE180C01042,CGCL,Capri Global Capital Ltd.,Financial Services
+INE182A01018,PFIZER,Pfizer Ltd.,Healthcare
+INE183A01024,FINPIPE,Finolex Industries Ltd.,Capital Goods
+INE186A01019,GUJALKALI,Gujarat Alkalies & Chemicals Ltd.,Chemicals
+INE188A01015,FACT,Fertilisers and Chemicals Travancore Ltd.,Chemicals
+INE18JU01028,EBGNG,GNG Electronics Ltd.,Information Technology
+INE191B01025,WELCORP,Welspun Corp Ltd.,Capital Goods
+INE191H01014,PVRINOX,PVR INOX Ltd.,Media Entertainment & Publication
+INE192A01025,TATACONSUM,Tata Consumer Products Ltd.,Fast Moving Consumer Goods
+INE192B01031,WELSPUNLIV,Welspun Living Ltd.,Textiles
+INE192R01011,DMART,Avenue Supermarts Ltd.,Consumer Services
+INE195A01028,SUPREMEIND,Supreme Industries Ltd.,Capital Goods
+INE195J01029,PNCINFRA,PNC Infratech Ltd.,Construction
+INE196A01026,MARICO,Marico Ltd.,Fast Moving Consumer Goods
+INE199A01012,PGHL,Procter & Gamble Health Ltd.,Healthcare
+INE19RI01016,TENNIND,Tenneco Clean Air India Ltd.,Automobile and Auto Components
+INE1B6101010,SHREEJISPG,Shreeji Shipping Global Ltd.,Services
+INE1C6T01020,EMMVEE,Emmvee Photovoltaic Power Ltd.,Capital Goods
+INE1CDF01017,VAML,Vedanta Aluminium Metal Ltd.,Metals & Mining
+INE1CLE01013,VISL,Vedanta Iron and Steel Ltd.,Metals & Mining
+INE1NPP01017,ENRIN,Siemens Energy India Ltd.,Capital Goods
+INE1TAE01010,TMCV,Tata Motors Ltd.,Capital Goods
+INE200A01026,GVT&D,GE Vernova T&D India Ltd.,Capital Goods
+INE200M01039,VBL,Varun Beverages Ltd.,Fast Moving Consumer Goods
+INE202B01038,PIRAMALFIN,Piramal Finance Ltd.,Financial Services
+INE202E01016,IREDA,Indian Renewable Energy Development Agency Ltd.,Financial Services
+INE203G01027,IGL,Indraprastha Gas Ltd.,Oil Gas & Consumable Fuels
+INE205A01025,VEDL,Vedanta Ltd.,Metals & Mining
+INE205B01031,ELECON,Elecon Engineering Co. Ltd.,Capital Goods
+INE205C01021,POLYMED,Poly Medicure Ltd.,Healthcare
+INE206F01022,AIIL,Authum Investment & Infrastructure Ltd.,Financial Services
+INE208A01029,ASHOKLEY,Ashok Leyland Ltd.,Capital Goods
+INE208C01025,AEGISLOG,Aegis Logistics Ltd.,Oil Gas & Consumable Fuels
+INE209L01016,JWL,Jupiter Wagons Ltd.,Capital Goods
+INE211B01039,PHOENIXLTD,Phoenix Mills Ltd.,Realty
+INE211R01019,POWERMECH,Power Mech Projects Ltd.,Construction
+INE212H01026,AIAENG,AIA Engineering Ltd.,Capital Goods
+INE212S01015,FRACTAL,Fractal Analytics Ltd.,Information Technology
+INE213A01029,ONGC,Oil & Natural Gas Corporation Ltd.,Oil Gas & Consumable Fuels
+INE213C01025,BANCOINDIA,Banco Products (India) Ltd.,Automobile and Auto Components
+INE214T01019,LTM,LTM Ltd.,Information Technology
+INE216A01030,BRITANNIA,Britannia Industries Ltd.,Fast Moving Consumer Goods
+INE216P01012,AAVAS,Aavas Financiers Ltd.,Financial Services
+INE217B01036,KAJARIACER,Kajaria Ceramics Ltd.,Consumer Durables
+INE218I01013,CRAMC,Canara Robeco Asset Management Company Ltd.,Financial Services
+INE220B01022,KPIL,Kalpataru Projects International Ltd.,Construction
+INE220G01021,JSL,Jindal Stainless Ltd.,Metals & Mining
+INE221B01012,DYNAMATECH,Dynamatic Technologies Ltd.,Capital Goods
+INE221J01015,SHARDACROP,Sharda Cropchem Ltd.,Chemicals
+INE224A01026,GREAVESCOT,Greaves Cotton Ltd.,Capital Goods
+INE226A01021,VOLTAS,Voltas Ltd.,Consumer Durables
+INE227W01023,CLEAN,Clean Science and Technology Ltd.,Chemicals
+INE228A01035,USHAMART,Usha Martin Ltd.,Capital Goods
+INE230A01023,EIHOTEL,EIH Ltd.,Consumer Services
+INE232I01014,SPARC,Sun Pharma Advanced Research Company Ltd.,Healthcare
+INE233A01035,GODREJIND,Godrej Industries Ltd.,Diversified
+INE235A01022,FINCABLES,Finolex Cables Ltd.,Capital Goods
+INE236E01022,ELLEN,Ellenbarrie Industrial Gases Ltd.,Chemicals
+INE237A01036,KOTAKBANK,Kotak Mahindra Bank Ltd.,Financial Services
+INE238A01034,AXISBANK,Axis Bank Ltd.,Financial Services
+INE239A01024,NESTLEIND,Nestle India Ltd.,Fast Moving Consumer Goods
+INE239C01020,STYLAMIND,Stylam Industries Ltd.,Consumer Durables
+INE242A01010,IOC,Indian Oil Corporation Ltd.,Oil Gas & Consumable Fuels
+INE242C01024,ANANTRAJ,Anant Raj Ltd.,Realty
+INE245A01021,TATAPOWER,Tata Power Co. Ltd.,Power
+INE248A01017,ITI,ITI Ltd.,Telecommunication
+INE249Z01020,MAZDOCK,Mazagoan Dock Shipbuilders Ltd.,Capital Goods
+INE251B01027,ZENTEC,Zen Technologies Ltd.,Capital Goods
+INE255A01020,EPL,EPL Ltd.,Capital Goods
+INE255X01014,MSTCLTD,MSTC Ltd.,Services
+INE255Z01027,E2E,E2E NETWORKS Ltd.,Information Technology
+INE256A01028,ZEEL,Zee Entertainment Enterprises Ltd.,Media Entertainment & Publication
+INE257A01026,BHEL,Bharat Heavy Electricals Ltd.,Capital Goods
+INE258A01024,BEML,BEML Ltd.,Capital Goods
+INE258G01013,SUMICHEM,Sumitomo Chemical India Ltd.,Chemicals
+INE259A01022,COLPAL,Colgate Palmolive (India) Ltd.,Fast Moving Consumer Goods
+INE260B01028,GODFRYPHLP,Godfrey Phillips India Ltd.,Fast Moving Consumer Goods
+INE260D01016,OLECTRA,Olectra Greentech Ltd.,Automobile and Auto Components
+INE262H01021,PERSISTENT,Persistent Systems Ltd.,Information Technology
+INE263A01024,BEL,Bharat Electronics Ltd.,Capital Goods
+INE267A01025,HINDZINC,Hindustan Zinc Ltd.,Metals & Mining
+INE269A01021,SONATSOFTW,Sonata Software Ltd.,Information Technology
+INE271C01023,DLF,DLF Ltd.,Realty
+INE274F01020,WESTLIFE,Westlife Foodworld Ltd.,Consumer Services
+INE274J01014,OIL,Oil India Ltd.,Oil Gas & Consumable Fuels
+INE278Y01022,CAMPUS,Campus Activewear Ltd.,Consumer Durables
+INE280A01028,TITAN,Titan Company Ltd.,Consumer Durables
+INE281B01032,LLOYDSME,Lloyds Metals And Energy Ltd.,Metals & Mining
+INE284S01014,SJS,S.J.S. Enterprises Ltd.,Automobile and Auto Components
+INE285A01027,ELGIEQUIP,Elgi Equipments Ltd.,Capital Goods
+INE285K01026,TECHNOE,Techno Electric & Engineering Company Ltd.,Construction
+INE287B01021,SUBROS,Subros Ltd.,Capital Goods
+INE288B01029,DEEPAKNTR,Deepak Nitrite Ltd.,Chemicals
+INE290S01011,CARTRADE,Cartrade Tech Ltd.,Consumer Services
+INE291A01017,GRWRHITECH,Garware Hi-Tech Films Ltd.,Capital Goods
+INE292B01021,HBLENGINE,HBL Engineering Ltd.,Capital Goods
+INE294B01019,SMLMAH,SML Mahindra Ltd.,Capital Goods
+INE296A01032,BAJFINANCE,Bajaj Finance Ltd.,Financial Services
+INE297H01019,GALLANTT,Gallantt Ispat Ltd.,Capital Goods
+INE298A01020,CUMMINSIND,Cummins India Ltd.,Capital Goods
+INE298J01013,NAM-INDIA,Nippon Life India Asset Management Ltd.,Financial Services
+INE299N01021,WAAREERTL,Waaree Renewable Technologies Ltd.,Capital Goods
+INE299U01018,CROMPTON,Crompton Greaves Consumer Electricals Ltd.,Consumer Durables
+INE2KCE01013,KWIL,Kwality Wall's (India) Ltd.,Fast Moving Consumer Goods
+INE2OVN25015,BAGMANE,Bagmane Prime Office REIT,Realty
+INE302A01020,EXIDEIND,Exide Industries Ltd.,Automobile and Auto Components
+INE303R01014,KALYANKJIL,Kalyan Jewellers India Ltd.,Consumer Durables
+INE304W01038,BLUESTONE,BlueStone Jewellery and Lifestyle Ltd.,Consumer Durables
+INE306R01017,INTELLECT,Intellect Design Arena Ltd.,Information Technology
+INE314T01033,GOKULAGRO,Gokul Agro Resources Ltd.,Fast Moving Consumer Goods
+INE318A01026,PIDILITIND,Pidilite Industries Ltd.,Chemicals
+INE320B01020,CENTUM,Centum Electronics Ltd.,Capital Goods
+INE320J01015,RITES,RITES Ltd.,Construction
+INE321T01012,DOMS,DOMS Industries Ltd.,Fast Moving Consumer Goods
+INE322A01010,GILLETTE,Gillette India Ltd.,Fast Moving Consumer Goods
+INE323A01034,BOSCHLTD,Bosch Ltd.,Automobile and Auto Components
+INE323I01011,PURVA,Puravankara Ltd.,Realty
+INE324A01032,JINDALSAW,Jindal Saw Ltd.,Capital Goods
+INE324D01010,LGEINDIA,LG Electronics India Ltd.,Consumer Durables
+INE325A01013,TIMKEN,Timken India Ltd.,Capital Goods
+INE326A01037,LUPIN,Lupin Ltd.,Healthcare
+INE330T01021,HAPPYFORGE,Happy Forgings Ltd.,Capital Goods
+INE331A01037,RAMCOCEM,The Ramco Cements Ltd.,Construction Materials
+INE332A01027,THOMASCOOK,Thomas Cook (India) Ltd.,Consumer Services
+INE335A01020,SURYAROSNI,Surya Roshni Ltd.,Capital Goods
+INE335Y01020,IRCTC,Indian Railway Catering And Tourism Corporation Ltd.,Consumer Services
+INE338H01029,CONCORDBIO,Concord Biotech Ltd.,Healthcare
+INE338I01027,MOTILALOFS,Motilal Oswal Financial Services Ltd.,Financial Services
+INE340A01012,BIRLACORPN,Birla Corporation Ltd.,Construction Materials
+INE342J01019,ZFCVINDIA,ZF Commercial Vehicle Control Systems India Ltd.,Automobile and Auto Components
+INE343G01021,BHARTIHEXA,Bharti Hexacom Ltd.,Telecommunication
+INE343H01029,SOLARINDS,Solar Industries India Ltd.,Chemicals
+INE346A01027,ICICIAMC,ICICI Prudential Asset Management Company Ltd.,Financial Services
+INE347G01014,PETRONET,Petronet LNG Ltd.,Oil Gas & Consumable Fuels
+INE348A01023,ASHAPURMIN,Ashapura Minechem Ltd.,Metals & Mining
+INE351F01018,JPPOWER,Jaiprakash Power Ventures Ltd.,Power
+INE356A01018,MPHASIS,MphasiS Ltd.,Information Technology
+INE358A01014,ABBOTINDIA,Abbott India Ltd.,Healthcare
+INE361B01024,DIVISLAB,Divi's Laboratories Ltd.,Healthcare
+INE364U01010,ADANIGREEN,Adani Green Energy Ltd.,Power
+INE365B01017,DATAMATICS,Datamatics Global Services Ltd.,Information Technology
+INE367G01038,PFOCUS,Prime Focus Ltd.,Media Entertainment & Publication
+INE371A01025,GRAPHITE,Graphite India Ltd.,Capital Goods
+INE371P01015,AMBER,Amber Enterprises India Ltd.,Consumer Durables
+INE372A01015,APARINDS,Apar Industries Ltd.,Capital Goods
+INE372C01037,PRECWIRE,Precision Wires India Ltd.,Capital Goods
+INE376G01013,BIOCON,Biocon Ltd.,Healthcare
+INE377N01017,WAAREEENER,Waaree Energies Ltd.,Capital Goods
+INE377Y01014,BAJAJHFL,Bajaj Housing Finance Ltd.,Financial Services
+INE379A01028,ITCHOTELS,ITC Hotels Ltd.,Consumer Services
+INE382Z01011,GRSE,Garden Reach Shipbuilders & Engineers Ltd.,Capital Goods
+INE383A01012,INDIACEM,India Cements Ltd.,Construction Materials
+INE385C01021,SARDAEN,Sarda Energy and Minerals Ltd.,Metals & Mining
+INE385F01024,SGMART,SG Mart Ltd.,Metals & Mining
+INE386A01023,VESUVIUS,Vesuvius India Ltd.,Capital Goods
+INE386C01029,ASTRAMICRO,Astra Microwave Products Ltd.,Capital Goods
+INE387A01021,SUNDRMFAST,Sundram Fasteners Ltd.,Automobile and Auto Components
+INE388Y01029,NYKAA,FSN E-Commerce Ventures Ltd.,Consumer Services
+INE389H01022,KEC,Kec International Ltd.,Construction
+INE395N01027,TVSSCS,TVS Supply Chain Solutions Ltd.,Services
+INE397D01024,BHARTIARTL,Bharti Airtel Ltd.,Telecommunication
+INE398R01022,SYNGENE,Syngene International Ltd.,Healthcare
+INE399G01023,RKFORGE,Ramkrishna Forgings Ltd.,Automobile and Auto Components
+INE399K01017,RTNPOWER,RattanIndia Power Ltd.,Power
+INE399L01023,ATGL,Adani Total Gas Ltd.,Oil Gas & Consumable Fuels
+INE404A01024,ABSLAMC,Aditya Birla Sun Life AMC Ltd.,Financial Services
+INE405E01023,UNOMINDA,UNO Minda Ltd.,Automobile and Auto Components
+INE406A01037,AUROPHARMA,Aurobindo Pharma Ltd.,Healthcare
+INE406M01024,ERIS,Eris Lifesciences Ltd.,Healthcare
+INE410P01011,NH,Narayana Hrudayalaya Ltd.,Healthcare
+INE414G01012,MUTHOOTFIN,Muthoot Finance Ltd.,Financial Services
+INE415G01027,RVNL,Rail Vikas Nigam Ltd.,Construction
+INE417T01026,POLICYBZR,PB Fintech Ltd.,Financial Services
+INE418L01047,NAZARA,Nazara Technologies Ltd.,Media Entertainment & Publication
+INE419M01035,TDPOWERSYS,TD Power Systems Ltd.,Capital Goods
+INE419U01012,HAPPSTMNDS,Happiest Minds Technologies Ltd.,Information Technology
+INE420C01059,PAISALO,Paisalo Digital Ltd.,Financial Services
+INE421D01022,CCL,CCL Products (I) Ltd.,Fast Moving Consumer Goods
+INE423A01024,ADANIENT,Adani Enterprises Ltd.,Metals & Mining
+INE423Y01016,SBFC,SBFC Finance Ltd.,Financial Services
+INE424H01027,SUNTV,Sun TV Network Ltd.,Media Entertainment & Publication
+INE427F01016,CHALET,Chalet Hotels Ltd.,Consumer Services
+INE428V01029,NEPHROPLUS,Nephrocare Health Services Ltd.,Healthcare
+INE429E01023,SAFARI,Safari Industries (India) Ltd.,Consumer Durables
+INE437A01024,APOLLOHOSP,Apollo Hospitals Enterprise Ltd.,Healthcare
+INE438A01022,APOLLOTYRE,Apollo Tyres Ltd.,Automobile and Auto Components
+INE439A01020,ASAHIINDIA,Asahi India Glass Ltd.,Automobile and Auto Components
+INE439E01022,SKIPPER,Skipper Ltd.,Capital Goods
+INE442H01029,ASHOKA,Ashoka Buildcon Ltd.,Construction
+INE450U01017,ROUTE,Route Mobile Ltd.,Telecommunication
+INE451A01017,FORCEMOT,Force Motors Ltd.,Automobile and Auto Components
+INE454P01035,TRANSRAILL,Transrail Lighting Ltd.,Capital Goods
+INE455I01029,KSCL,Kaveri Seed Company Ltd.,Fast Moving Consumer Goods
+INE455K01017,POLYCAB,Polycab India Ltd.,Capital Goods
+INE457A01014,MAHABANK,Bank of Maharashtra,Financial Services
+INE457L01029,PGEL,PG Electroplast Ltd.,Consumer Durables
+INE463A01038,BERGEPAINT,Berger Paints India Ltd.,Consumer Durables
+INE463V01026,ANANDRATHI,Anand Rathi Wealth Ltd.,Financial Services
+INE465A01025,BHARATFORG,Bharat Forge Ltd.,Automobile and Auto Components
+INE466L01038,360ONE,360 ONE WAM Ltd.,Financial Services
+INE467B01029,TCS,Tata Consultancy Services Ltd.,Information Technology
+INE470Y01017,NIACL,The New India Assurance Company Ltd.,Financial Services
+INE472A01039,BLUESTARCO,Blue Star Ltd.,Consumer Durables
+INE473A01011,LINDEINDIA,Linde India Ltd.,Chemicals
+INE474Q01031,MEDANTA,Global Health Ltd.,Healthcare
+INE475E01026,CAPLIPOINT,Caplin Point Laboratories Ltd.,Healthcare
+INE476A01022,CANBK,Canara Bank,Financial Services
+INE477A01020,CANFINHOME,Can Fin Homes Ltd.,Financial Services
+INE481G01011,ULTRACEMCO,UltraTech Cement Ltd.,Construction Materials
+INE481N01025,HOMEFIRST,Home First Finance Company India Ltd.,Financial Services
+INE481Y01014,GICRE,General Insurance Corporation of India,Financial Services
+INE482A01020,CEATLTD,Ceat Ltd.,Automobile and Auto Components
+INE483A01010,CENTRALBK,Central Bank of India,Financial Services
+INE483B01026,ICIL,Indo Count Industries Ltd.,Textiles
+INE483C01032,TANLA,Tanla Platforms Ltd.,Information Technology
+INE484J01027,GODREJPROP,Godrej Properties Ltd.,Realty
+INE486A01021,CESC,CESC Ltd.,Power
+INE489L01022,IIFLCAPS,IIFL Capital Services Ltd.,Financial Services
+INE490G01020,MOIL,MOIL Ltd.,Metals & Mining
+INE491A01021,CUB,City Union Bank Ltd.,Financial Services
+INE494B01023,TVSMOTOR,TVS Motor Company Ltd.,Automobile and Auto Components
+INE495B01038,SUVEN,Suven Life Sciences Ltd.,Healthcare
+INE495P01020,BECTORFOOD,Mrs. Bectors Food Specialities Ltd.,Fast Moving Consumer Goods
+INE498L01015,LTF,L&T Finance Ltd.,Financial Services
+INE501A01019,DEEPAKFERT,Deepak Fertilisers & Petrochemicals Corp. Ltd.,Chemicals
+INE503A01015,DCBBANK,DCB Bank Ltd.,Financial Services
+INE506V01022,RUBICON,Rubicon Research Ltd.,Healthcare
+INE508G01029,TIMETECHNO,Time Technoplast Ltd.,Capital Goods
+INE509F01029,CUPID,Cupid Ltd.,Fast Moving Consumer Goods
+INE510A01028,ENGINERSIN,Engineers India Ltd.,Construction
+INE511C01022,POONAWALLA,Poonawalla Fincorp Ltd.,Financial Services
+INE513A01022,SCHAEFFLER,Schaeffler India Ltd.,Automobile and Auto Components
+INE517B01013,TTML,Tata Teleservices (Maharashtra) Ltd.,Telecommunication
+INE517F01014,GPPL,Gujarat Pipavav Port Ltd.,Services
+INE520A01027,ZENSARTECH,Zensar Technolgies Ltd.,Information Technology
+INE522D01027,MANAPPURAM,Manappuram Finance Ltd.,Financial Services
+INE522F01014,COALINDIA,Coal India Ltd.,Oil Gas & Consumable Fuels
+INE524A01029,GABRIEL,Gabriel India Ltd.,Automobile and Auto Components
+INE526E01018,SHRIPISTON,SPR Auto Technologies Ltd.,Automobile and Auto Components
+INE528G01035,YESBANK,Yes Bank Ltd.,Financial Services
+INE530B01024,IIFL,IIFL Finance Ltd.,Financial Services
+INE531A01024,KANSAINER,Kansai Nerolac Paints Ltd.,Consumer Durables
+INE531E01026,HINDCOPPER,Hindustan Copper Ltd.,Metals & Mining
+INE531F01023,NUVAMA,Nuvama Wealth Management Ltd.,Financial Services
+INE532F01054,EDELWEISS,Edelweiss Financial Services Ltd.,Financial Services
+INE536A01023,GRINDWELL,Grindwell Norton Ltd.,Capital Goods
+INE536H01010,CIEINDIA,CIE Automotive India Ltd.,Automobile and Auto Components
+INE540H01012,VOLTAMP,Voltamp Transformers Ltd,Capital Goods
+INE540L01014,ALKEM,Alkem Laboratories Ltd.,Healthcare
+INE542W01025,KPIGREEN,KPI Green Energy Ltd.,Power
+INE545A01024,HEGAM,HEG Advanced Materials Ltd.,Capital Goods
+INE545U01014,BANDHANBNK,Bandhan Bank Ltd.,Financial Services
+INE546C01010,PICCADIL,Piccadily Agro Industries Ltd.,Fast Moving Consumer Goods
+INE548A01028,HFCL,HFCL Ltd.,Telecommunication
+INE548C01032,EMAMILTD,Emami Ltd.,Fast Moving Consumer Goods
+INE549A01026,HCC,Hindustan Construction Co. Ltd.,Construction
+INE551W01018,UJJIVANSFB,Ujjivan Small Finance Bank Ltd.,Financial Services
+INE552Z01027,ABDL,Allied Blenders and Distillers Ltd.,Fast Moving Consumer Goods
+INE555B01013,AXISCADES,AXISCADES Technologies Ltd.,Capital Goods
+INE559A01017,IFBIND,IFB Industries Ltd.,Consumer Durables
+INE560A01023,INDIAGLYCO,India Glycols Ltd.,Fast Moving Consumer Goods
+INE562A01011,INDIANB,Indian Bank,Financial Services
+INE565A01014,IOB,Indian Overseas Bank,Financial Services
+INE570A01022,IONEXCHANG,Ion Exchange (India) Ltd.,Utilities
+INE570L01029,SAILIFE,Sai Life Sciences Ltd.,Healthcare
+INE571A01038,IPCALAB,Ipca Laboratories Ltd.,Healthcare
+INE572E01012,PNBHOUSING,PNB Housing Finance Ltd.,Financial Services
+INE573A01042,JKTYRE,JK Tyre & Industries Ltd.,Automobile and Auto Components
+INE575P01011,STARHEALTH,Star Health and Allied Insurance Company Ltd.,Financial Services
+INE576O01020,LXCHEM,Laxmi Organic Industries Ltd.,Chemicals
+INE584A01023,NMDC,NMDC Ltd.,Metals & Mining
+INE585B01010,MARUTI,Maruti Suzuki India Ltd.,Automobile and Auto Components
+INE589A01014,NLCINDIA,NLC India Ltd.,Power
+INE591G01025,COFORGE,Coforge Ltd.,Information Technology
+INE594H01019,THYROCARE,Thyrocare Technologies Ltd.,Healthcare
+INE596F01018,PTCIL,PTC Industries Ltd.,Capital Goods
+INE596I01020,CAMS,Computer Age Management Services Ltd.,Financial Services
+INE599M01018,JUSTDIAL,Justdial Ltd.,Consumer Services
+INE600L01024,LALPATHLAB,Dr. Lal Path Labs Ltd.,Healthcare
+INE602A01031,PCBL,PCBL Chemical Ltd.,Chemicals
+INE602G01020,KITEX,Kitex Garments Ltd.,Textiles
+INE602W01027,SENCO,Senco Gold Ltd.,Consumer Durables
+INE603J01030,PIIND,PI Industries Ltd.,Chemicals
+INE613A01020,RALLIS,Rallis India Ltd.,Chemicals
+INE614B01018,KTKBANK,Karnataka Bank Ltd.,Financial Services
+INE614G01033,RPOWER,Reliance Power Ltd.,Power
+INE615H01020,TITAGARH,Titagarh Rail Systems Ltd.,Capital Goods
+INE615P01015,QUESS,Quess Corp Ltd.,Services
+INE616N01034,INOXINDIA,INOX India Ltd.,Capital Goods
+INE619A01035,PATANJALI,Patanjali Foods Ltd.,Fast Moving Consumer Goods
+INE619B01017,NEWGEN,Newgen Software Technologies Ltd.,Information Technology
+INE621H01010,RELIGARE,Religare Enterprises Ltd.,Financial Services
+INE621L01012,TEXRAIL,Texmaco Rail & Eng. Ltd.,Capital Goods
+INE622W01025,ACMESOLAR,ACME Solar Holdings Ltd.,Power
+INE625G01013,WELENT,Welspun Enterprises Ltd.,Construction
+INE628A01036,UPL,UPL Ltd.,Chemicals
+INE634I01029,KNRCON,KNR Constructions Ltd.,Construction
+INE634S01028,MANKIND,Mankind Pharma Ltd.,Healthcare
+INE646L01027,INDIGO,InterGlobe Aviation Ltd.,Services
+INE647A01010,SRF,SRF Ltd.,Chemicals
+INE647O01011,ABFRL,Aditya Birla Fashion and Retail Ltd.,Consumer Services
+INE647U01026,CLEANMAX,Clean Max Enviro Energy Solutions Ltd.,Power
+INE659A01023,SUDARSCHEM,Sudarshan Chemical Industries Ltd.,Chemicals
+INE660A01013,SUNDARMFIN,Sundaram Finance Ltd.,Financial Services
+INE663A01033,SPLPETRO,Supreme Petrochem Ltd.,Chemicals
+INE663F01032,NAUKRI,Info Edge (India) Ltd.,Consumer Services
+INE665A01038,SWANCORP,Swan Corp Ltd.,Chemicals
+INE665J01013,VMART,V-Mart Retail Ltd.,Consumer Services
+INE666D01022,BORORENEW,Borosil Renewables Ltd.,Capital Goods
+INE668A01016,TMB,Tamilnad Mercantile Bank Ltd.,Financial Services
+INE668F01031,JYOTHYLAB,Jyothy Labs Ltd.,Fast Moving Consumer Goods
+INE669C01036,TECHM,Tech Mahindra Ltd.,Information Technology
+INE669E01016,IDEA,Vodafone Idea Ltd.,Telecommunication
+INE670A01012,TATAELXSI,Tata Elxsi Ltd.,Information Technology
+INE670K01029,LODHA,Lodha Developers Ltd.,Realty
+INE671A01010,HONAUT,Honeywell Automation India Ltd.,Capital Goods
+INE671H01015,SOBHA,Sobha Ltd.,Realty
+INE672A01026,TATAINVEST,Tata Investment Corporation Ltd.,Financial Services
+INE673O01025,TBOTEK,TBO Tek Ltd.,Consumer Services
+INE674K01013,ABCAPITAL,Aditya Birla Capital Ltd.,Financial Services
+INE676A01027,BBOX,Black Box Ltd.,Information Technology
+INE679A01013,CSBBANK,CSB Bank Ltd.,Financial Services
+INE679V01027,AVL,Aditya Vision Ltd.,Consumer Services
+INE683A01023,SOUTHBANK,South Indian Bank Ltd.,Financial Services
+INE684F01012,FSL,Firstsource Solutions Ltd.,Services
+INE685A01028,TORNTPHARM,Torrent Pharmaceuticals Ltd.,Healthcare
+INE686A01026,CEMPRO,Cemindia Projects Ltd.,Construction
+INE686F01025,UBL,United Breweries Ltd.,Fast Moving Consumer Goods
+INE688D01026,RESPONIND,Responsive Industries Ltd.,Consumer Durables
+INE690A01028,TTKPRESTIG,TTK Prestige Ltd.,Consumer Durables
+INE691A01018,UCOBANK,UCO Bank,Financial Services
+INE692A01016,UNIONBANK,Union Bank of India,Financial Services
+INE694L01019,VEDPOWER,Vedanta Power Ltd.,Power
+INE699H01024,AWL,AWL Agri Business Ltd.,Fast Moving Consumer Goods
+INE700A01033,JUBLPHARMA,Jubilant Pharmova Ltd.,Healthcare
+INE702C01027,APLAPOLLO,APL Apollo Tubes Ltd.,Capital Goods
+INE703B01027,RATNAMANI,Ratnamani Metals & Tubes Ltd.,Capital Goods
+INE704J01044,VOGL,Vedanta Oil and Gas Ltd.,Oil Gas & Consumable Fuels
+INE704P01025,COCHINSHIP,Cochin Shipyard Ltd.,Capital Goods
+INE713T01028,APOLLO,Apollo Micro Systems Ltd.,Capital Goods
+INE716A01013,WHIRLPOOL,Whirlpool of India Ltd.,Consumer Durables
+INE716B01029,TIPSMUSIC,Tips Music Ltd.,Media Entertainment & Publication
+INE718I01012,JSWCEMENT,JSW Cement Ltd.,Construction Materials
+INE721A01047,SHRIRAMFIN,Shriram Finance Ltd.,Financial Services
+INE725A01030,NAVA,Nava Ltd.,Power
+INE726G01019,ICICILIFE,ICICI Life Insurance Ltd.,Financial Services
+INE726V01018,PRICOLLTD,Pricol Ltd.,Automobile and Auto Components
+INE731H01025,ACE,Action Construction Equipment Ltd.,Capital Goods
+INE732A01036,KIRLOSBROS,Kirloskar Brothers Ltd.,Capital Goods
+INE732I01021,ANGELONE,Angel One Ltd.,Financial Services
+INE733E01010,NTPC,NTPC Ltd.,Power
+INE736A01011,CDSL,Central Depository Services (India) Ltd.,Financial Services
+INE737H01014,FIEMIND,Fiem Industries Ltd,Automobile and Auto Components
+INE738I01010,ECLERX,eClerx Services Ltd.,Services
+INE739E01017,CERA,Cera Sanitaryware Ltd,Consumer Durables
+INE741K01010,CREDITACC,CreditAccess Grameen Ltd.,Financial Services
+INE742F01042,ADANIPORTS,Adani Ports and Special Economic Zone Ltd.,Services
+INE743M01012,RHIM,RHI MAGNESITA INDIA LTD.,Capital Goods
+INE745G01043,MCX,Multi Commodity Exchange of India Ltd.,Financial Services
+INE749A01030,JINDALSTEL,Jindal Steel Ltd.,Metals & Mining
+INE750C01026,MARKSANS,Marksans Pharma Ltd.,Healthcare
+INE752E01010,POWERGRID,Power Grid Corporation of India Ltd.,Power
+INE756I01012,HDBFS,HDB Financial Services Ltd.,Financial Services
+INE758E01017,JIOFIN,Jio Financial Services Ltd.,Financial Services
+INE758T01015,ETERNAL,Eternal Ltd.,Consumer Services
+INE759A01021,MASTEK,Mastek Ltd.,Information Technology
+INE761H01022,PAGEIND,Page Industries Ltd.,Textiles
+INE763I01026,TARIL,Transformers And Rectifiers (India) Ltd.,Capital Goods
+INE765G01017,ICICIGI,ICICI Lombard General Insurance Company Ltd.,Financial Services
+INE768C01028,ZYDUSWELL,Zydus Wellness Ltd.,Fast Moving Consumer Goods
+INE769A01020,AARTIIND,Aarti Industries Ltd.,Chemicals
+INE774D01024,M&MFIN,Mahindra & Mahindra Financial Services Ltd.,Financial Services
+INE775A01035,MOTHERSON,Samvardhana Motherson International Ltd.,Automobile and Auto Components
+INE776C01039,GMRAIRPORT,GMR Airports Ltd.,Services
+INE777K01022,RRKABEL,R R Kabel Ltd.,Capital Goods
+INE780C01023,JMFINANCIL,JM Financial Ltd.,Financial Services
+INE785M01021,PCJEWELLER,PC Jeweller Ltd.,Consumer Durables
+INE787D01026,BALKRISIND,Balkrishna Industries Ltd.,Automobile and Auto Components
+INE789E01012,JKPAPER,JK Paper Ltd.,Forest Materials
+INE790G01031,SHILPAMED,Shilpa Medicare Ltd.,Healthcare
+INE791I01019,BRIGADE,Brigade Enterprises Ltd.,Realty
+INE794A01010,NEULANDLAB,Neuland Laboratories Ltd.,Healthcare
+INE795G01014,HDFCLIFE,HDFC Life Insurance Company Ltd.,Financial Services
+INE797F01020,JUBLFOOD,Jubilant Foodworks Ltd.,Consumer Services
+INE804L01022,MEDPLUS,Medplus Health Services Ltd.,Consumer Services
+INE805D01034,SUNTECK,Sunteck Realty Ltd.,Realty
+INE806T01020,SAPPHIRE,Sapphire Foods India Ltd.,Consumer Services
+INE807F01027,VIYASH,Viyash Scientific Ltd.,Healthcare
+INE810G01011,SHYAMMETL,Shyam Metalics and Energy Ltd.,Capital Goods
+INE811A01038,KIRLPNU,Kirloskar Pneumatic Company Ltd.,Capital Goods
+INE811K01011,PRESTIGE,Prestige Estates Projects Ltd.,Realty
+INE813H01021,TORNTPOWER,Torrent Power Ltd.,Power
+INE814H01029,ADANIPOWER,Adani Power Ltd.,Power
+INE818H01020,LTFOODS,LT Foods Ltd.,Fast Moving Consumer Goods
+INE819V01029,CPPLUS,Aditya Infotech Ltd.,Capital Goods
+INE821I01022,IRB,IRB Infrastructure Developers Ltd.,Construction
+INE823G01014,JKCEMENT,J.K. Cement Ltd.,Construction Materials
+INE825A01020,VTL,Vardhman Textiles Ltd.,Textiles
+INE825V01034,MANYAVAR,Vedant Fashions Ltd.,Consumer Services
+INE836A01035,BSOFT,Birlasoft Ltd.,Information Technology
+INE837H01020,ADVENZYMES,Advanced Enzyme Tech Ltd.,Healthcare
+INE839M01018,SCHNEIDER,Schneider Electric Infrastructure Ltd.,Capital Goods
+INE842C01021,MINDACORP,Minda Corporation Ltd.,Automobile and Auto Components
+INE848E01016,NHPC,NHPC Ltd.,Power
+INE849A01020,TRENT,Trent Ltd.,Consumer Services
+INE850D01014,GODREJAGRO,Godrej Agrovet Ltd.,Fast Moving Consumer Goods
+INE850M01015,NORTHARC,Northern Arc Capital Ltd.,Financial Services
+INE852O01025,APTUS,Aptus Value Housing Finance India Ltd.,Financial Services
+INE854B01010,JAYNECOIND,Jayaswal Neco Industries Ltd.,Capital Goods
+INE854D01024,UNITDSPR,United Spirits Ltd.,Fast Moving Consumer Goods
+INE855B01025,RAIN,Rain Industries Ltd,Chemicals
+INE855C01023,WEBELSOLAR,Websol Energy System Ltd.,Capital Goods
+INE860A01027,HCLTECH,HCL Technologies Ltd.,Information Technology
+INE864I01014,MTARTECH,MTAR Technologies Ltd.,Capital Goods
+INE868B01028,NCC,NCC Ltd.,Construction
+INE870D01012,NFL,National Fertilizers Ltd.,Chemicals
+INE870H01013,NETWORK18,Network18 Media & Investments Ltd.,Media Entertainment & Publication
+INE871C01038,AVANTIFEED,Avanti Feeds Ltd.,Fast Moving Consumer Goods
+INE872H01027,LUMAXTECH,Lumax Auto Technologies Ltd.,Automobile and Auto Components
+INE872J01023,DEVYANI,Devyani International Ltd.,Consumer Services
+INE877F01012,PTC,PTC India Ltd.,Power
+INE878B01027,KEI,KEI Industries Ltd.,Capital Goods
+INE879I01012,DBREALTY,VALOR ESTATE Ltd.,Realty
+INE880J01026,JSWINFRA,JSW Infrastructure Ltd.,Services
+INE881D01027,OFSS,Oracle Financial Services Software Ltd.,Information Technology
+INE883A01011,MRF,MRF Ltd.,Automobile and Auto Components
+INE883F01010,AADHARHFC,Aadhar Housing Finance Ltd.,Financial Services
+INE884A01027,VAIBHAVGBL,Vaibhav Global Ltd.,Consumer Durables
+INE885A01032,ARE&M,Amara Raja Energy & Mobility Ltd.,Automobile and Auto Components
+INE887G01027,GOKEX,Gokaldas Exports Ltd.,Textiles
+INE891D01026,REDINGTON,Redington Ltd.,Services
+INE894V01022,BELRISE,Belrise Industries Ltd.,Automobile and Auto Components
+INE900L01028,MBAPL,Madhya Bharat Agro Products Ltd.,Chemicals
+INE903U01023,SIGNATURE,Signatureglobal (India) Ltd.,Realty
+INE908D01010,SHAKTIPUMP,Shakti Pumps (India) Ltd.,Capital Goods
+INE913H01037,ENDURANCE,Endurance Technologies Ltd.,Automobile and Auto Components
+INE914M01019,ASTERDM,Aster DM Quality Care Ltd.,Healthcare
+INE916U01025,SFL,Sheela Foam Ltd.,Consumer Durables
+INE917I01010,BAJAJ-AUTO,Bajaj Auto Ltd.,Automobile and Auto Components
+INE917M01012,DBL,Dilip Buildcon Ltd.,Construction
+INE918I01026,BAJAJFINSV,Bajaj Finserv Ltd.,Financial Services
+INE918Z01012,KAYNES,Kaynes Technology India Ltd.,Capital Goods
+INE919H01018,IMFA,Indian Metals & Ferro Alloys Ltd.,Metals & Mining
+INE921L01032,POWERICA,Powerica Ltd.,Capital Goods
+INE925R01014,CMSINFO,CMS Info Systems Ltd.,Services
+INE926X01010,HGINFRA,H.G. Infra Engineering Ltd.,Construction
+INE927D01051,JBMA,JBM Auto Ltd.,Automobile and Auto Components
+INE930H01031,KPRMILL,K.P.R. Mill Ltd.,Textiles
+INE930P01018,ANURAS,Anupam Rasayan India Ltd.,Chemicals
+INE931S01010,ADANIENSOL,Adani Energy Solutions Ltd.,Power
+INE932X01026,SHAREINDIA,Share India Securities Ltd.,Financial Services
+INE933B01012,SIGMAADV,SIGMA ADVANCED SYSTEMS LTD.,Capital Goods
+INE933K01021,BAJAJCON,Bajaj Consumer Care Ltd.,Fast Moving Consumer Goods
+INE933S01016,INDIAMART,Indiamart Intermesh Ltd.,Consumer Services
+INE935A01035,GLENMARK,Glenmark Pharmaceuticals Ltd.,Healthcare
+INE935N01020,DIXON,Dixon Technologies (India) Ltd.,Consumer Durables
+INE939A01011,STAR,Strides Pharma Science Ltd.,Healthcare
+INE940H01022,PGIL,Pearl Global Industries Ltd.,Textiles
+INE944F01028,RADICO,Radico Khaitan Ltd,Fast Moving Consumer Goods
+INE945H01021,V2RETAIL,V2 Retail Ltd.,Consumer Services
+INE947A01014,SUNFLAG,Sunflag Iron & Steel Company Ltd.,Capital Goods
+INE947N01017,AEQUS,Aequs Ltd.,Capital Goods
+INE947Q01028,LAURUSLABS,Laurus Labs Ltd.,Healthcare
+INE949L01017,AUBANK,AU Small Finance Bank Ltd.,Financial Services
+INE951I01027,VGUARD,V-Guard Industries Ltd.,Consumer Durables
+INE953L01027,JSFB,Jana Small Finance Bank Ltd.,Financial Services
+INE953O01021,SANSERA,Sansera Engineering Ltd.,Automobile and Auto Components
+INE953R01016,PNGJL,P N Gadgil Jewellers Ltd.,Consumer Durables
+INE955D01029,GENUSPOWER,Genus Power Infrastructures Ltd.,Capital Goods
+INE955V01021,ARVINDFASN,Arvind Fashions Ltd.,Consumer Services
+INE956G01038,WABAG,Va Tech Wabag Ltd.,Utilities
+INE956O01016,LENSKART,Lenskart Solutions Ltd.,Consumer Services
+INE959A01019,PRIVISCL,Privi Speciality Chemicals Ltd.,Chemicals
+INE961O01016,RAINBOW,Rainbow Childrens Medicare Ltd.,Healthcare
+INE962Y01021,IRCON,IRCON International Ltd.,Construction
+INE967H01025,KIMS,Krishna Institute of Medical Sciences Ltd.,Healthcare
+INE970X01018,LEMONTREE,Lemon Tree Hotels Ltd.,Consumer Services
+INE974X01010,TIINDIA,Tube Investments of India Ltd.,Automobile and Auto Components
+INE976G01028,RBLBANK,RBL Bank Ltd.,Financial Services
+INE976I01016,TATACAP,Tata Capital Ltd.,Financial Services
+INE978A01027,HERITGFOOD,Heritage Foods Ltd.,Fast Moving Consumer Goods
+INE979A01025,SAREGAMA,Saregama India Ltd,Media Entertainment & Publication
+INE980O01024,JYOTICNC,Jyoti CNC Automation Ltd.,Capital Goods
+INE982J01020,PAYTM,One 97 Communications Ltd.,Financial Services
+INE987B01026,NATCOPHARM,NATCO Pharma Ltd.,Healthcare
+INE989C01038,DIACABS,Diamond Power Infrastructure Ltd.,Capital Goods
+INE995S01015,NIVABUPA,Niva Bupa Health Insurance Company Ltd.,Financial Services
+INE999A01023,KSB,KSB Ltd.,Capital Goods

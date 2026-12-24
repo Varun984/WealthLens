@@ -12,6 +12,10 @@ dependencies = [
     "pandas>=2.2",
     "pyarrow>=18",
     "casparser>=1.5,<2",
+    "numpy>=2",
+    "scipy>=1.14",
+    "scikit-learn>=1.6",
+    "hmmlearn>=0.3.3",
 ]
 
 [dependency-groups]
@@ -28,6 +32,7 @@ data = [
     "reportlab>=4.2",
     "yfinance>=0.2.66",
     "requests>=2.32",
+    "openpyxl>=3.1",
 ]
 
 [tool.uv]
@@ -57,5 +62,5 @@ files = ["app"]
 plugins = ["pydantic.mypy"]
 
 [[tool.mypy.overrides]]
-module = ["casparser.*", "pyarrow.*"]
+module = ["casparser.*", "pyarrow.*", "hmmlearn.*", "scipy.*"]
 ignore_missing_imports = true

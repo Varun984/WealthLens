@@ -2,22 +2,50 @@
   "instruments": {
     "file": "instruments.csv",
     "as_of": "2026-12-22",
-    "source": "Curated by hand; see PLAN.md",
-    "fetched_at": "2026-12-23T13:22:40+00:00",
-    "sha256": "1d5059bed243b232f0adcba8221e08c087fc6393f555b8e71c74a3e72d796b9b"
+    "source": "Curated by hand; ISINs checked",
+    "fetched_at": "2026-12-23T13:56:03+00:00",
+    "sha256": "c19d0242e04a91a5f04077d55f3136f0069cd8ce30c1faef33d4959ec85012d9"
   },
   "prices": {
     "file": "prices.parquet",
     "as_of": "2026-12-22",
     "source": "yfinance (NSE)",
-    "fetched_at": "2026-12-23T13:22:40+00:00",
-    "sha256": "695980a2400877f67f8f1fab07ce8ea037392c3197de9d857c6bbbc7c7848204"
+    "fetched_at": "2026-12-23T13:56:03+00:00",
+    "sha256": "717ff59e7ad8706885f3fc95ed98ef96a4982a12d0e24ee9a69036bffc094202"
   },
   "navs": {
     "file": "navs.parquet",
     "as_of": "2026-12-22",
     "source": "AMFI NAV history via mfapi.in",
-    "fetched_at": "2026-12-23T13:22:40+00:00",
+    "fetched_at": "2026-12-23T13:56:03+00:00",
     "sha256": "bcfc20a62fa8108d508df642e6f2d895299ccfb1acaf96d8c3c1396699ed051a"
+  },
+  "sectors": {
+    "file": "sectors.csv",
+    "as_of": "2026-12-22",
+    "source": "NSE Indices, Nifty Total Market list",
+    "fetched_at": "2026-12-23T13:54:08+00:00",
+    "sha256": "0418511cfad0caa9a55d072f38802f0e802b3d6463ad84ff30d5f55229d26007"
+  },
+  "nifty50": {
+    "file": "nifty50.csv",
+    "as_of": "2026-12-22",
+    "source": "NSE Indices, Nifty 50 list",
+    "fetched_at": "2026-12-23T13:54:09+00:00",
+    "sha256": "b9cee372d453d535a97009f26f236bfb4337e6ee7cd97c93a4c8b6e3f8967253"
+  },
+  "fund_holdings": {
+    "file": "fund_holdings.csv",
+    "as_of": "2026-10-31",
+    "source": "Fund house monthly disclosures",
+    "fetched_at": "2026-12-23T13:54:13+00:00",
+    "sha256": "7586e078384b0e25413578a648f1adc19ee346176c575e85ad5a01015f219917"
+  },
+  "index_valuation": {
+    "file": "index_valuation.csv",
+    "as_of": "2026-12-22",
+    "source": "NSE Indices daily snapshot archive",
+    "fetched_at": "2026-12-23T13:54:42+00:00",
+    "sha256": "a4907f02a41246e82dad12841ffc838606f60d909160351c05a8edb25f28cf26"
   }
 }

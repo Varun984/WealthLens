@@ -23,15 +23,26 @@ class Instrument(Frozen):
     name: str
     kind: Literal["stock", "etf", "fund"]
     asset_class: AssetClass
-    sector: str | None
     symbol: str | None
     amfi: str | None
+
+
+class FundDisclosure(Frozen):
+    """A fund's listed equity holdings, as fractions of its net assets."""
+
+    as_of: date
+    weights: dict[str, float]
+    names: dict[str, str]
 
 
 class MarketCache:
     def __init__(self, root: Path) -> None:
         self.root = root
         self._frames: dict[str, pd.DataFrame] = {}
+
+    def version(self) -> str:
+        """Changes whenever any cached dataset does, so results can be memoised safely."""
+        return hashlib.sha256((self.root / "manifest.json").read_bytes()).hexdigest()
 
     def source(self, dataset: str) -> Source:
         entry = self._entry(dataset)
@@ -57,6 +68,32 @@ class MarketCache:
     def navs(self, isins: list[str]) -> pd.DataFrame:
         """Daily fund NAVs, one column per ISIN."""
         return self._wide("navs", "isin", isins, "nav")
+
+    def sectors(self) -> dict[str, str]:
+        """NSE sector for each listed company, keyed by ISIN."""
+        frame = pd.read_csv(self._verified_path("sectors"))
+        return dict(zip(frame["isin"], frame["sector"], strict=True))
+
+    def nifty50(self) -> list[str]:
+        """Price symbols of today's Nifty 50 members."""
+        return [f"{s}.NS" for s in pd.read_csv(self._verified_path("nifty50"))["symbol"]]
+
+    def fund_holdings(self) -> dict[str, FundDisclosure]:
+        """The latest cached portfolio disclosure for each equity fund, keyed by fund ISIN."""
+        frame = pd.read_csv(self._verified_path("fund_holdings"))
+        return {
+            str(fund): FundDisclosure(
+                as_of=rows["as_of"].iloc[0],
+                weights=dict(zip(rows["isin"], rows["weight"], strict=True)),
+                names=dict(zip(rows["isin"], rows["name"], strict=True)),
+            )
+            for fund, rows in frame.groupby("fund_isin")
+        }
+
+    def index_valuation(self) -> pd.DataFrame:
+        """Month-end Nifty 50 close, P/E, P/B and dividend yield."""
+        path = self._verified_path("index_valuation")
+        return pd.read_csv(path, parse_dates=["date"], index_col="date")
 
     def _wide(self, dataset: str, key: str, wanted: list[str], field: str) -> pd.DataFrame:
         if dataset not in self._frames:

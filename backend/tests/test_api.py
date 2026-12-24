@@ -53,3 +53,21 @@ def test_upload_size_limit(client: TestClient, api_settings: Settings) -> None:
 
 def test_unknown_portfolio(client: TestClient) -> None:
     assert client.get("/portfolios/none").status_code == 404
+
+
+def test_risk_and_signals_match_the_agent_tools(client: TestClient, demo_dir: Path) -> None:
+    broker = (demo_dir / "sharma_broker.csv").read_bytes()
+    client.post("/portfolios/demo/ingest", files={"broker_csv": broker})
+    paths = ["risk/allocation", "risk/market", "risk/overlap"]
+    for path in [*(f"/portfolios/demo/{p}" for p in paths), "/signals"]:
+        response = client.get(path)
+        assert response.status_code == 200, path
+        assert response.json()["sources"], path
+
+
+def test_risk_of_an_unknown_security_explains_why(client: TestClient) -> None:
+    text = b"owner,account,isin,name,units,price,as_of\nA,D1,US0378331005,Apple,1,1,2026-12-22\n"
+    client.post("/portfolios/x/ingest", files={"broker_csv": text})
+    response = client.get("/portfolios/x/risk/market")
+    assert response.status_code == 422
+    assert "US0378331005" in response.json()["message"]

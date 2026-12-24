@@ -7,20 +7,26 @@ Everything else reads the files written here, so the app and the tests run offli
 """
 
 import argparse
-import hashlib
-import json
-from datetime import UTC, date, datetime, timedelta
-from pathlib import Path
+from datetime import date, timedelta
 
 import pandas as pd
 import requests
 import yfinance as yf
 
 from app.config import get_settings
-from app.market.clean import find_bad_ticks
+from app.market.clean import Correction, apply_corrections, find_bad_ticks
+from scripts.manifest import record
 
 START = date(2010, 1, 1)
 INDEX_SYMBOLS = ["^NSEI"]
+INDEX_FUND = "NIFTYBEES.NS"  # investable, and its adjusted price includes dividends
+
+CORRECTIONS = [
+    # The 1:2 bonus went ex on 4 June 2026, but the feed only adjusts prices from 1 January.
+    Correction("TRENT.NS", pd.Timestamp("2026-01-01"), "1:2 bonus", ratio=1 / 1.5),
+    Correction("ADANIENT.NS", pd.Timestamp("2015-06-03"), "ports and power demerger", ratio=None),
+    Correction("TMPV.NS", pd.Timestamp("2025-10-14"), "commercial vehicle demerger", ratio=None),
+]
 
 
 def fetch_prices(symbols: list[str], end: date) -> pd.DataFrame:
@@ -41,6 +47,7 @@ def fetch_prices(symbols: list[str], end: date) -> pd.DataFrame:
     if missing:
         raise RuntimeError(f"No prices returned for {sorted(missing)}")
     long["date"] = pd.to_datetime(long["date"]).dt.tz_localize(None)
+    long = apply_corrections(long, CORRECTIONS)
     long = long.sort_values(["symbol", "date"], ignore_index=True)
     bad = long.groupby("symbol")["close"].transform(find_bad_ticks).astype(bool)
     # With no trades the feed repeats the last price, or gives an ETF's NAV. An index has no volume.
@@ -70,42 +77,28 @@ def fetch_navs(codes: dict[str, str], end: date) -> pd.DataFrame:
     return navs.drop_duplicates(["isin", "date"]).sort_values(["isin", "date"], ignore_index=True)
 
 
-def manifest_entry(path: Path, as_of: date, source: str) -> dict[str, str]:
-    return {
-        "file": path.name,
-        "as_of": as_of.isoformat(),
-        "source": source,
-        "fetched_at": datetime.now(UTC).isoformat(timespec="seconds"),
-        "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
-    }
-
-
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--end", type=date.fromisoformat, default=date.today() - timedelta(days=1))
     end: date = parser.parse_args().end
 
     cache = get_settings().cache_dir
-    instruments_path = cache / "instruments.csv"
-    instruments = pd.read_csv(instruments_path, dtype=str)
+    instruments = pd.read_csv(cache / "instruments.csv", dtype=str)
+    members = pd.read_csv(cache / "nifty50.csv")["symbol"] + ".NS"
 
-    symbols = instruments["symbol"].dropna().tolist() + INDEX_SYMBOLS
+    held = instruments["symbol"].dropna()
+    symbols = sorted({*held, *members, INDEX_FUND}) + INDEX_SYMBOLS
     funds = instruments.dropna(subset=["amfi"])
     prices = fetch_prices(symbols, end)
     navs = fetch_navs(dict(zip(funds["isin"], funds["amfi"], strict=True)), end)
 
     prices.to_parquet(cache / "prices.parquet", index=False)
     navs.to_parquet(cache / "navs.parquet", index=False)
-    manifest = {
-        "instruments": manifest_entry(instruments_path, end, "Curated by hand; see PLAN.md"),
-        "prices": manifest_entry(
-            cache / "prices.parquet", prices["date"].max().date(), "yfinance (NSE)"
-        ),
-        "navs": manifest_entry(
-            cache / "navs.parquet", navs["date"].max().date(), "AMFI NAV history via mfapi.in"
-        ),
-    }
-    (cache / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", newline="\n")
+    record(cache, "instruments", "instruments.csv", end, "Curated by hand; ISINs checked")
+    record(cache, "prices", "prices.parquet", prices["date"].max().date(), "yfinance (NSE)")
+    record(
+        cache, "navs", "navs.parquet", navs["date"].max().date(), "AMFI NAV history via mfapi.in"
+    )
     print(prices.groupby("symbol")["date"].agg(["min", "max", "count"]))
     print(navs.groupby("isin")["date"].agg(["min", "max", "count"]))
 
