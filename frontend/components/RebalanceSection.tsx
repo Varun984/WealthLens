@@ -26,6 +26,8 @@ const METHODS = Object.entries(METHOD_NAMES) as [Method, string][];
 const EVENTS: Record<string, string> = {
   rebalance_proposed: "Proposed",
   rebalance_blocked: "Blocked",
+  switch_proposed: "Fund switch proposed",
+  switch_blocked: "Fund switch blocked",
 };
 
 export function RebalanceSection({ questionnaire }: { questionnaire: Questionnaire }) {

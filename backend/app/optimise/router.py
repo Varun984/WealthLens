@@ -16,4 +16,4 @@ def optimise(
     portfolio_id: str, settings: Annotated[Settings, Depends(get_settings)]
 ) -> ToolResult[OptimiseReport]:
     portfolio = PortfolioStore(settings.database_path).load(portfolio_id)
-    return optimise_tool(portfolio, MarketCache(settings.cache_dir), settings.policies_path)
+    return optimise_tool(portfolio, MarketCache(settings.cache_dir))

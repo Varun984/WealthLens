@@ -3,18 +3,22 @@
 import { useCallback, useEffect, useState } from "react";
 import { Card } from "@/components/Card";
 import { ChatSection } from "@/components/ChatSection";
+import { CostSection } from "@/components/CostSection";
 import { OptimiserSection } from "@/components/OptimiserSection";
 import { RebalanceSection } from "@/components/RebalanceSection";
+import { ReliabilitySection } from "@/components/ReliabilitySection";
 import { RiskSection } from "@/components/RiskSection";
 import { SignalsSection } from "@/components/SignalsSection";
 import { UploadForm } from "@/components/UploadForm";
 import {
   ApiError,
   loadDashboard,
+  loadEvaluation,
   loadOptimiser,
   loadQuestionnaire,
   loadSignals,
   type Dashboard,
+  type Evaluation,
   type OptimiseReport,
   type Questionnaire,
   type SignalsReport,
@@ -28,6 +32,7 @@ export default function Home() {
   const [signals, setSignals] = useState<ToolResult<SignalsReport> | null>(null);
   const [optimiser, setOptimiser] = useState<ToolResult<OptimiseReport> | null>(null);
   const [questionnaire, setQuestionnaire] = useState<Questionnaire | null>(null);
+  const [evaluation, setEvaluation] = useState<ToolResult<Evaluation> | null>(null);
   const [loading, setLoading] = useState(true);
   const [problem, setProblem] = useState<string | null>(null);
 
@@ -51,6 +56,9 @@ export default function Home() {
     loadSignals()
       .then(setSignals)
       .catch((e: ApiError) => setProblem(e.message));
+    loadEvaluation()
+      .then(setEvaluation)
+      .catch(() => {}); // the score is extra; the dashboard works without it
     loadQuestionnaire()
       .then(setQuestionnaire)
       .catch((e: ApiError) => setProblem(e.message));
@@ -60,6 +68,9 @@ export default function Home() {
     <main className="mx-auto w-full max-w-7xl space-y-4 p-4 sm:p-8">
       <header>
         <h1 className="text-3xl font-semibold">WealthLens</h1>
+        <p className="text-sm text-muted">
+          An audit of what a family&apos;s investments cost, with a source for every number.
+        </p>
         <p className="text-sm text-muted">
           Research demo with synthetic data. Not investment advice. No real orders are placed.
         </p>
@@ -73,8 +84,10 @@ export default function Home() {
         </p>
       )}
       {loading && <p className="text-sm text-muted">Looking for a loaded portfolio…</p>}
-      {dashboard && <RiskSection dashboard={dashboard} />}
+      {dashboard && <CostSection result={dashboard.costs} />}
       {dashboard && <ChatSection />}
+      {evaluation && <ReliabilitySection result={evaluation} />}
+      {dashboard && <RiskSection dashboard={dashboard} />}
       {dashboard && !optimiser && !problem && (
         <p className="text-sm text-muted">Running the optimiser backtests…</p>
       )}

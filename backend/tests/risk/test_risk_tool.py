@@ -49,7 +49,10 @@ def test_market_risk_of_the_demo_family(demo: Portfolio, cache: MarketCache) -> 
 def test_large_cap_funds_overlap_most(demo: Portfolio, cache: MarketCache) -> None:
     result = overlap_tool(demo, cache)
     top = result.data.pairs[0]
-    assert {top.fund_a, top.fund_b} == {"HDFC Large Cap Fund", "ICICI Prudential Large Cap Fund"}
+    assert {top.fund_a, top.fund_b} == {
+        "HDFC Large Cap Fund (Regular)",
+        "ICICI Prudential Large Cap Fund (Regular)",
+    }
     assert 0.4 < top.overlap < 0.8
     assert any("may be higher" in w for w in result.warnings)
 

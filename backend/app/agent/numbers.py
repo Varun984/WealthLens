@@ -67,6 +67,17 @@ def _matches(stated: _Stated, value: Decimal, unit: str | None) -> bool:
     return value.quantize(places, ROUND_HALF_UP) == stated.value
 
 
+def states_value(answer: str, value: float, tolerance: float = 0.02) -> bool:
+    """Whether the answer gives this figure, in any unit, and not too coarsely rounded."""
+    target = abs(Decimal(str(value)))
+    return any(
+        _matches(s, target, None)
+        and abs(s.value * _SCALE.get(s.unit or "", Decimal(1)) - target)
+        <= target * Decimal(tolerance)
+        for s in _stated(_CITATION.sub("", answer))
+    )
+
+
 def unsupported_numbers(answer: str, outputs: Iterable[Json]) -> list[str]:
     """The numbers in ``answer`` that no tool output supports, as written."""
     known = {pair for output in outputs for pair in _known(output)}

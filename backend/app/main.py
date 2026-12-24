@@ -3,15 +3,15 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
 from app.agent.model import AgentUnavailableError
-from app.agent.router import NotDemoDataError
+from app.agent.router import NotDemoDataError, evaluation_router
 from app.agent.router import router as agent_router
 from app.compliance.router import router as compliance_router
 from app.config import get_settings
 from app.core.store import PortfolioNotFoundError
+from app.costs.router import router as costs_router
 from app.ingest.models import IngestError
 from app.ingest.router import router as ingest_router
 from app.optimise.router import router as optimise_router
-from app.optimise.saved import PolicyError
 from app.optimise.tool import OptimiseError
 from app.risk.router import router as risk_router
 from app.risk.tool import RiskError
@@ -26,10 +26,12 @@ app.add_middleware(
 )
 app.include_router(ingest_router)
 app.include_router(risk_router)
+app.include_router(costs_router)
 app.include_router(signals_router)
 app.include_router(optimise_router)
 app.include_router(compliance_router)
 app.include_router(agent_router)
+app.include_router(evaluation_router)
 
 
 @app.exception_handler(IngestError)
@@ -53,7 +55,6 @@ def _not_demo(_: Request, error: NotDemoDataError) -> JSONResponse:
 
 
 @app.exception_handler(AgentUnavailableError)
-@app.exception_handler(PolicyError)
 def _unavailable(_: Request, error: Exception) -> JSONResponse:
     return JSONResponse({"message": str(error), "details": []}, status_code=503)
 

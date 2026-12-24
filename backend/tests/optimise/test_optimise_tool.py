@@ -4,9 +4,8 @@ from app.backtest.config import TEST_START
 from app.config import get_settings
 from app.core.models import Holding, Portfolio, ToolResult
 from app.market.cache import MarketCache
-from app.optimise.rahrl import STOCK_CAP
-from app.optimise.saved import load_policies
 from app.optimise.tool import (
+    STOCK_CAP,
     Method,
     OptimiseError,
     OptimiseReport,
@@ -19,18 +18,12 @@ from app.optimise.tool import (
 @pytest.fixture(scope="module")
 def result(demo_portfolio: Portfolio) -> ToolResult[OptimiseReport]:
     settings = get_settings()
-    return optimise_tool(demo_portfolio, MarketCache(settings.cache_dir), settings.policies_path)
-
-
-def test_policies_never_saw_the_test_period() -> None:
-    saved, agents = load_policies(get_settings().policies_path)
-    assert saved.train_end == str(TEST_START.date())
-    assert len(agents) >= 5
+    return optimise_tool(demo_portfolio, MarketCache(settings.cache_dir))
 
 
 def test_same_stocks_dates_and_costs_for_every_method(result: ToolResult[OptimiseReport]) -> None:
     test = result.data.comparison.backtest
-    assert set(test.benchmarks) == {"Mean-variance", "Equal weights"}
+    assert set(test.benchmarks) == {"Equal weights"}
     assert str(test.start) >= str(TEST_START.date())
     assert test.cost_per_trade > 0
 
@@ -42,16 +35,9 @@ def test_targets_respect_the_cap_and_add_up(result: ToolResult[OptimiseReport]) 
         assert sum(w.weight for w in target.weights) + target.cash == pytest.approx(1)
 
 
-def test_every_seed_is_reported(result: ToolResult[OptimiseReport]) -> None:
-    _, agents = load_policies(get_settings().policies_path)
-    assert len(result.data.comparison.seed_sharpes) == len(agents)
-
-
 def test_results_are_repeatable(result: ToolResult[OptimiseReport]) -> None:
     settings = get_settings()
-    assert compare(MarketCache(settings.cache_dir), settings.policies_path) == (
-        result.data.comparison
-    )
+    assert compare(MarketCache(settings.cache_dir)) == (result.data.comparison)
 
 
 def test_sleeve_covers_direct_stocks_only(holding: Holding) -> None:

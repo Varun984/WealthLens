@@ -2,29 +2,31 @@
 
 from collections.abc import Callable
 from dataclasses import dataclass
-from pathlib import Path
-from typing import Any
+from typing import Annotated, Any
+
+from pydantic import Field
 
 from app.agent.model import ToolSpec
 from app.agent.numbers import Json
 from app.agent.rebalance import rebalance_tool
+from app.agent.switch import fund_switch_tool
 from app.compliance.audit import AuditLog
 from app.compliance.profile import Profile
 from app.core.models import Frozen, Portfolio, ToolResult
+from app.costs.tool import MAX_YEARS, costs_tool
 from app.market.cache import MarketCache
 from app.optimise.tool import Method, optimise_tool
 from app.risk.tool import allocation_tool, market_risk_tool, overlap_tool
 from app.signals.tool import SignalsReport
 
-# Chart points are for the dashboard. They would cost tokens and add nothing to an answer.
-_CHART_ONLY = {"curve", "model"}
+# For the dashboard and the planner only. In an answer they would cost tokens and add nothing.
+_CHART_ONLY = {"curve", "model", "lots"}
 
 
 @dataclass(frozen=True)
 class Context:
     portfolio: Portfolio
     cache: MarketCache
-    policies: Path
     log: AuditLog
     signals: Callable[[], ToolResult[SignalsReport]]
 
@@ -36,6 +38,11 @@ class NoInput(Frozen):
 class RebalanceInput(Frozen):
     method: Method
     profile: Profile
+
+
+class SwitchInput(Frozen):
+    profile: Profile
+    years: Annotated[int, Field(ge=1, le=MAX_YEARS)]
 
 
 @dataclass(frozen=True)
@@ -72,6 +79,21 @@ TOOLS: dict[str, AgentTool] = {
         NoInput,
         lambda c, _: overlap_tool(c.portfolio, c.cache),
     ),
+    "get_fund_costs": AgentTool(
+        "Commission paid each year on regular mutual fund plans, fund by fund in rupees, and how"
+        " much money is in the same shares through two funds. For any question about fees,"
+        " commission, costs or regular and direct plans.",
+        NoInput,
+        lambda c, _: costs_tool(c.portfolio, c.cache),
+    ),
+    "propose_fund_switch": AgentTool(
+        "Compare keeping regular plans with ways of switching to direct plans, after exit load"
+        " and capital gains tax, check it against the risk profile and record it in the audit"
+        " log. Needs a profile and the number of years (1 to 20) the money stays invested; ask"
+        " the user when either is missing.",
+        SwitchInput,
+        lambda c, i: fund_switch_tool(c.portfolio, c.cache, c.log, i.profile, i.years),
+    ),
     "get_signals": AgentTool(
         "Current momentum, valuation and market regime readings, each with its backtest against"
         " a benchmark.",
@@ -79,18 +101,18 @@ TOOLS: dict[str, AgentTool] = {
         lambda c, _: c.signals(),
     ),
     "compare_optimisers": AgentTool(
-        "Backtest of the RA-HRL and mean-variance allocators against equal weights, and the"
-        " weights each would hold now. For how well the methods work. It does not check"
+        "Backtest of the mean-variance allocator against equal weights, and the"
+        " weights each would hold now. For how well each method works. It does not check"
         " suitability, so use propose_rebalance for anything about what to change.",
         NoInput,
-        lambda c, _: optimise_tool(c.portfolio, c.cache, c.policies),
+        lambda c, _: optimise_tool(c.portfolio, c.cache),
     ),
     "propose_rebalance": AgentTool(
         "Build a simulated order list for the family's direct stocks, check it against their"
         " risk profile and record it in the audit log. Needs a method and a profile; ask the"
         " user when either is missing.",
         RebalanceInput,
-        lambda c, i: rebalance_tool(c.portfolio, c.cache, c.policies, c.log, i.method, i.profile),
+        lambda c, i: rebalance_tool(c.portfolio, c.cache, c.log, i.method, i.profile),
     ),
 }
 

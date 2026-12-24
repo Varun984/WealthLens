@@ -1,7 +1,6 @@
 """One rebalance from start to finish: target weights, orders, suitability check, audit entry."""
 
 from decimal import Decimal
-from pathlib import Path
 
 from app.backtest.config import COST
 from app.compliance.audit import AuditLog
@@ -40,13 +39,12 @@ def _exposure(
 def rebalance_tool(
     portfolio: Portfolio,
     cache: MarketCache,
-    policies: Path,
     log: AuditLog,
     method: Method,
     profile: Profile,
 ) -> ToolResult[RebalanceProposal]:
     """Orders are only returned when the resulting portfolio fits the profile."""
-    optimised = optimise_tool(portfolio, cache, policies)
+    optimised = optimise_tool(portfolio, cache)
     target = optimised.data.comparison.targets[method]
     weights = {w.isin: w.weight for w in target.weights}
     tradable = {w.isin for w in optimised.data.sleeve.current}

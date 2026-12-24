@@ -8,10 +8,12 @@ import { splitCitations } from "@/lib/citations";
 type Exchange = { question: string; answer: Answer };
 
 const EXAMPLES = [
+  "How much commission do we pay each year?",
+  "Is it worth moving to direct plans if we stay invested for 10 years? Our profile is moderate.",
   "How risky is this portfolio?",
-  "Do the family's funds overlap?",
-  "Did RA-HRL beat mean-variance?",
 ];
+
+const STEPS = { model: "Model", tool: "Tool", check: "Check of" };
 
 export function ChatSection() {
   const [exchanges, setExchanges] = useState<Exchange[]>([]);
@@ -65,7 +67,7 @@ export function ChatSection() {
               key={example}
               disabled={busy}
               onClick={() => void ask(example)}
-              className="rounded-full border border-line px-3 py-1 text-sm disabled:opacity-50"
+              className="rounded-2xl border border-line px-3 py-1 text-sm disabled:opacity-50"
             >
               {example}
             </button>
@@ -135,6 +137,21 @@ function AnswerView({ answer }: { answer: Answer }) {
           <pre className="mt-2 max-h-72 overflow-auto">{JSON.stringify(open.result.data, null, 2)}</pre>
         </div>
       )}
+      <details className="text-xs text-muted">
+        <summary className="cursor-pointer">
+          How this answer was made ({answer.trace.length} steps,{" "}
+          {(answer.trace.reduce((sum, t) => sum + t.milliseconds, 0) / 1000).toFixed(1)} seconds)
+        </summary>
+        <ol className="mt-2 list-decimal space-y-1 pl-5">
+          {answer.trace.map((t, i) => (
+            <li key={i}>
+              {STEPS[t.kind]} {t.name}: {t.ok ? "passed" : "failed"}, {t.milliseconds} ms
+              {t.output_tokens > 0 && `, ${t.output_tokens} tokens`}
+              {t.detail && `. ${t.detail}`}
+            </li>
+          ))}
+        </ol>
+      </details>
     </>
   );
 }

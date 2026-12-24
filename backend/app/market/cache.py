@@ -25,6 +25,25 @@ class Instrument(Frozen):
     asset_class: AssetClass
     symbol: str | None
     amfi: str | None
+    plan: Literal["regular", "direct"] | None = None  # funds only
+
+
+class ExitLoad(Frozen):
+    """The charge for leaving a fund early, for units bought on or after ``start``."""
+
+    start: date
+    months: int
+    rate: float
+    free_share: float  # of the units, which leave without a charge
+    on_plan_switch: bool  # False when the fund house waives it between plans of one scheme
+
+
+class FundPlan(Frozen):
+    """A regular plan, which pays a distributor, and the direct plan of the same scheme."""
+
+    regular: Isin
+    direct: Isin
+    loads: tuple[ExitLoad, ...]  # oldest first
 
 
 class FundDisclosure(Frozen):
@@ -91,7 +110,7 @@ class MarketCache:
     def fund_holdings(self) -> dict[str, FundDisclosure]:
         """The latest cached portfolio disclosure for each equity fund, keyed by fund ISIN."""
         frame = pd.read_csv(self._verified_path("fund_holdings"))
-        return {
+        disclosed = {
             str(fund): FundDisclosure(
                 as_of=rows["as_of"].iloc[0],
                 weights=dict(zip(rows["isin"], rows["weight"], strict=True)),
@@ -99,6 +118,28 @@ class MarketCache:
             )
             for fund, rows in frame.groupby("fund_isin")
         }
+        # Both plans of a scheme own the same portfolio.
+        plans = self.fund_plans().values()
+        return disclosed | {p.regular: disclosed[p.direct] for p in plans if p.direct in disclosed}
+
+    def fund_plans(self) -> dict[str, FundPlan]:
+        """The direct plan and exit loads for each regular plan, keyed by the regular ISIN."""
+        plans: dict[str, FundPlan] = {}
+        with self._verified_path("fund_plans").open(encoding="utf-8", newline="") as f:
+            for row in csv.DictReader(f):
+                load = ExitLoad(
+                    start=date.fromisoformat(row["load_from"]),
+                    months=int(row["load_months"]),
+                    rate=float(row["load_rate"]),
+                    free_share=float(row["load_free_share"]),
+                    on_plan_switch=row["load_on_plan_switch"] == "yes",
+                )
+                regular = row["regular_isin"]
+                earlier = plans[regular].loads if regular in plans else ()
+                plans[regular] = FundPlan(
+                    regular=regular, direct=row["direct_isin"], loads=(*earlier, load)
+                )
+        return plans
 
     def index_valuation(self) -> pd.DataFrame:
         """Month-end Nifty 50 close, P/E, P/B and dividend yield."""

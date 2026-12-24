@@ -91,10 +91,12 @@ def test_upload_to_order_list(client: TestClient, demo_dir: Path) -> None:
     questions = client.get("/questionnaire").json()["questions"]
     profile = client.post("/risk-profile", json={q["id"]: 2 for q in questions}).json()["profile"]
     assert client.get("/portfolios/demo/optimise").status_code == 200
-    ok = client.post("/portfolios/demo/rebalance", json={"method": "ra_hrl", "profile": profile})
+    ok = client.post(
+        "/portfolios/demo/rebalance", json={"method": "mean_variance", "profile": profile}
+    )
     assert ok.json()["data"]["plan"]["orders"]
     blocked = client.post(
-        "/portfolios/demo/rebalance", json={"method": "ra_hrl", "profile": "conservative"}
+        "/portfolios/demo/rebalance", json={"method": "mean_variance", "profile": "conservative"}
     )
     assert blocked.json()["data"]["plan"] is None
     trail = client.get("/portfolios/demo/audit").json()["data"]
@@ -137,3 +139,24 @@ def test_uploads_can_be_turned_off(
     refused = client.post("/portfolios/demo/ingest", files={"broker_csv": broker})
     assert refused.status_code == 403
     assert client.post("/portfolios/demo/demo").status_code == 200
+
+
+def test_costs_and_a_fund_switch(client: TestClient) -> None:
+    assert client.post("/portfolios/demo/demo").status_code == 200
+    costs = client.get("/portfolios/demo/costs").json()
+    assert costs["tool"] == "costs.audit"
+    assert costs["sources"]
+    body = {"profile": "moderate", "years": 10}
+    switch = client.post("/portfolios/demo/fund-switch", json=body).json()
+    assert switch["data"]["plan"]["best"] == "switch_selected"
+    entries = client.get("/portfolios/demo/audit").json()["data"]["entries"]
+    assert entries[-1]["event"] == "switch_proposed"
+    too_long = {"profile": "moderate", "years": 99}
+    assert client.post("/portfolios/demo/fund-switch", json=too_long).status_code == 422
+
+
+def test_the_evaluation_is_optional(
+    client: TestClient, api_settings: Settings, tmp_path: Path
+) -> None:
+    api_settings.data_dir = tmp_path
+    assert client.get("/evaluation").status_code == 404

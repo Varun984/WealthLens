@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { assetClassName, formatDate, formatInr, formatPercent } from "./format";
+import { assetClassName, formatDate, formatInr, formatPercent, formatRupees } from "./format";
 
 describe("formatInr", () => {
   it.each([
@@ -14,6 +14,14 @@ describe("formatInr", () => {
   it("rejects text that is not a number", () => {
     expect(() => formatInr("abc")).toThrow();
   });
+});
+
+it.each([
+  [79014.2, "₹79,014"],
+  [-5663.4, "-₹5,663"],
+  [-108822, "-₹1.09 L"],
+])("shows %s in whole rupees as %s", (value, expected) => {
+  expect(formatRupees(value)).toBe(expected);
 });
 
 it("formats fractions as percentages", () => {

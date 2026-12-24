@@ -34,8 +34,8 @@ class Settings(BaseSettings):
         return self.data_dir / "demo"
 
     @property
-    def policies_path(self) -> Path:
-        return REPO_ROOT / "research" / "policies.json"
+    def evaluation_path(self) -> Path:
+        return self.data_dir / "eval" / "agent.json"
 
     @property
     def audit_path(self) -> Path:

@@ -22,7 +22,7 @@ def _propose(
     portfolio: Portfolio, settings: Settings, log: AuditLog, method: Method, profile: Profile
 ) -> ToolResult[RebalanceProposal]:
     cache = MarketCache(settings.cache_dir)
-    return rebalance_tool(portfolio, cache, settings.policies_path, log, method, profile)
+    return rebalance_tool(portfolio, cache, log, method, profile)
 
 
 @pytest.mark.parametrize("method", list(Method))
@@ -57,7 +57,7 @@ def test_conservative_family_is_blocked_and_logged(
 def test_starting_exposure_matches_the_holdings(
     demo_portfolio: Portfolio, settings: Settings, log: AuditLog
 ) -> None:
-    data = _propose(demo_portfolio, settings, log, Method.RA_HRL, Profile.AGGRESSIVE).data
+    data = _propose(demo_portfolio, settings, log, Method.EQUAL_WEIGHTS, Profile.AGGRESSIVE).data
     equity = sum(
         (h.value for h in demo_portfolio.holdings if "equity" in h.asset_class), Decimal(0)
     )

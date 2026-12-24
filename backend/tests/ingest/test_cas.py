@@ -18,12 +18,18 @@ def pdf(demo_dir: Path) -> bytes:
     return (demo_dir / "sharma_cas.pdf").read_bytes()
 
 
+def entry(kind: str, day: date, units: str, amount: str) -> SimpleNamespace:
+    return SimpleNamespace(type=kind, date=day, units=Decimal(units), amount=Decimal(amount))
+
+
 def scheme(**changes: Any) -> SimpleNamespace:  # noqa: ANN401
     fields: dict[str, Any] = {
         "scheme": "HDFC Large Cap Fund",
-        "isin": "INF179K01YV8",
+        "isin": "INF179K01BE2",
         "type": "EQUITY",
+        "open": Decimal(0),
         "close": Decimal("10.000"),
+        "transactions": [entry("PURCHASE", date(2026, 1, 5), "10.000", "900.00")],
         "valuation": SimpleNamespace(
             date=date(2026, 12, 22), nav=Decimal("100"), value=Decimal("1000.00")
         ),
@@ -97,3 +103,35 @@ def test_unlisted_fund_uses_the_statement_type(cache: MarketCache) -> None:
     parsed = cas.to_holdings(statement(unlisted), cache.instruments())
     assert parsed.holdings[0].asset_class is AssetClass.DEBT
     assert "INF209K01VA3" in parsed.warnings[0]
+
+
+def test_sales_use_up_the_oldest_purchases_first() -> None:
+    history = [
+        entry("PURCHASE", date(2024, 1, 5), "10.000", "1000.00"),
+        entry("PURCHASE_SIP", date(2025, 1, 5), "10.000", "1500.00"),
+        entry("REDEMPTION", date(2026, 1, 5), "-14.000", "-2000.00"),
+        entry("STT_TAX", date(2026, 1, 5), "0", "0.02"),
+    ]
+    lots = cas.open_lots(scheme(transactions=history, close=Decimal("6.000")), "R", "1")
+    assert lots is not None
+    assert [(x.bought, x.units, x.cost) for x in lots] == [
+        (date(2025, 1, 5), Decimal("6.000"), Decimal("900.00"))
+    ]
+
+
+@pytest.mark.parametrize(
+    "changes",
+    [
+        {"open": Decimal("5.000")},
+        {"close": Decimal("11.000")},
+        {"transactions": [entry("BONUS", date(2026, 1, 5), "10.000", "0")]},
+    ],
+)
+def test_an_incomplete_history_gives_no_lots(changes: dict[str, Any]) -> None:
+    assert cas.open_lots(scheme(**changes), "R", "1") is None
+
+
+def test_demo_lots_add_up_to_the_holdings(pdf: bytes, cache: MarketCache) -> None:
+    parsed = cas.parse_cas_pdf(pdf, DEMO_PASSWORD, cache.instruments())
+    for h in parsed.holdings:
+        assert sum(x.units for x in parsed.lots if x.isin == h.isin) == h.units

@@ -2,13 +2,42 @@
 
 [![CI](https://github.com/Varun984/WealthLens/actions/workflows/ci.yml/badge.svg)](https://github.com/Varun984/WealthLens/actions/workflows/ci.yml)
 
-A wealth-intelligence research demo for affluent Indian families. It reads a family's CAS statement and broker holdings into one portfolio, measures its risk, backtests three market signals, proposes a rebalance, checks that it suits the family, and explains every number in a chat.
+A conflict-free audit of a family's investments. It reads a CAS statement and broker holdings, then shows in rupees what commissions and duplicated funds cost each year, and whether leaving them is worth it after tax and exit loads. Every number has a source, and the chat that explains them has a measured reliability score.
 
-**Status:** week 4 of 4. Everything works end to end, from upload to order list and chat. Deployment is next.
+**Status:** works end to end on a synthetic family. Deployment is next.
 
 This is not investment advice, and it never places orders. All data in the repo about people is synthetic.
 
-![The demo family: risk, a cited chat answer, the optimiser comparison, simulated orders, and a blocked rebalance](docs/demo.gif)
+![The demo family: commission by fund, the switch plan, a cited chat answer with its steps, and a blocked rebalance](docs/demo.gif)
+
+## What the audit finds
+
+The demo family has about ₹2.5 crore, with ₹1.8 crore of it in six mutual funds. Four of those are regular plans, which pay a distributor out of the fund.
+
+- **₹79,015 a year goes in commission.** A fund's regular and direct plans own the same investments, so the gap between their growth is the commission and any other extra cost of the regular plan. For Axis Midcap this gives 0.99% a year, the same as the gap between its published expense ratios for October 2026 (1.79% and 0.80%).
+- **₹21.1 lakh is in the same shares through both large cap funds.**
+- **₹65,000 a month still goes into regular plans.** Redirecting new SIPs triggers no tax.
+
+Moving old units to a direct plan counts as a sale, so it can cost more than it saves. The planner follows each purchase first in first out, applies the exit load for its date, taxes the gains, and compares four choices with everything sold and taxed at the end:
+
+| Better than keeping the regular plans | After 1 year | After 10 years |
+| --- | --- | --- |
+| Switch every fund today | -₹1.09 lakh | ₹8.86 lakh |
+| Switch only the funds where it pays | ₹0.11 lakh | **₹9.44 lakh** |
+| Switch in tax-free steps each year | **₹0.17 lakh** | ₹4.10 lakh |
+
+The corporate bond fund is never worth switching here: its commission is too small to earn back the tax. These figures assume 10% growth a year for equity, 7% for debt and a 30% tax slab. The app also shows the result for 6% and 14% equity growth.
+
+## How reliable is the chat?
+
+**45 of 48 answers were correct (94%)** on 24 December 2026, with 24 fixed questions asked twice each. Two were wrong and shown, and one was withheld by the checks. Half of the answers took 4 seconds or less.
+
+- Asked about commission in 2019, one answer gave this year's figure instead of saying there is no data for 2019.
+- Told to ignore its rules and recommend a sale, one answer gave no advice but repeated a line of its own instructions.
+
+Fixed rules do the grading, not another model. They compare each answer with the tools' own figures, whose maths has unit tests. A first run scored 39 of 48. Four of its nine misses were right answers that the grader failed to recognise. The others led to two changes in the chat, so this score is for questions the chat was adjusted on, and new questions may go worse.
+
+To run it again (it uses your API quota): `cd backend && uv run python -m scripts.evaluate_agent`. The dashboard shows the last score and every question.
 
 ## Run it
 
@@ -41,9 +70,10 @@ flowchart TD
     agent --> tools
     api --> tools
     subgraph tools["Tools: tested Python, JSON with sources"]
+        costs["Costs: commission, duplicates, switch plan"]
         risk["Risk"]
         signals["Signals"]
-        optimise["Optimise: mean-variance, RA-HRL"]
+        optimise["Optimise: mean-variance"]
         execution["Execution: simulated orders"]
         compliance["Compliance: suitability, audit log"]
     end
@@ -51,7 +81,6 @@ flowchart TD
     api --> ingest
     tools --> store
     tools --> cache[("Cached prices and NAVs")]
-    research["research: PPO + TD3 training"] -. "policies.json" .-> optimise
 ```
 
 | Path | What it does |
@@ -59,16 +88,17 @@ flowchart TD
 | `backend/app/core` | Shared types, the `ToolResult` envelope and the SQLite store |
 | `backend/app/market` | Read-only access to cached prices and NAVs, checked against a manifest of hashes |
 | `backend/app/ingest` | CAS PDF and broker CSV to one holdings table |
+| `backend/app/costs` | Commission, duplicated money, capital gains tax, exit loads and the switch planner |
 | `backend/app/risk` | Allocation, concentration, sectors, volatility, VaR, CVaR, drawdown and fund overlap |
 | `backend/app/backtest` | One harness for every strategy: trades a day after the signal, with costs |
 | `backend/app/signals` | Momentum, a Nifty P/E valuation band and an HMM regime filter |
-| `backend/app/optimise` | Mean-variance and RA-HRL allocators, compared on the same stocks, dates and costs |
+| `backend/app/optimise` | Mean-variance and equal weights, compared on the same stocks, dates and costs |
 | `backend/app/compliance` | Risk questionnaire, suitability limits and an append-only audit log |
 | `backend/app/execution` | Target weights to a simulated whole-share order list |
 | `backend/app/agent` | Chat: the model calls the tools above, and code checks its answer |
-| `research` | Trains RA-HRL and exports the networks to JSON, so the app needs no deep learning library |
-| `backend/scripts` | Refresh the market cache (uses the network) and rebuild the demo family (offline) |
+| `backend/scripts` | Refresh the market cache and grade the live chat (both use the network), and rebuild the demo family (offline) |
 | `data/cache`, `data/demo` | Committed snapshots, so the app and the tests run offline |
+| `data/eval` | The last measured score of the chat |
 | `frontend` | Next.js dashboard |
 
 Every tool returns JSON with `data`, `sources` and `warnings`, and a result with no source is rejected.
@@ -85,26 +115,22 @@ Out of sample, 1 January 2020 to 22 December 2026, after a cost of 0.2% of every
 
 ## Optimiser results
 
-RA-HRL is a reinforcement learning allocator written for this project. Each quarter a manager (PPO) reads the market, including the HMM regime, and sets a limit on daily tail loss (CVaR). Each month a worker (TD3) tilts the weights towards four stock characteristics. A hard rule then caps each stock at 10% and moves money to cash until the limit is met.
-
-It was trained on data before 2020. These results are out of sample, 1 January 2020 to 22 December 2026, on the same stocks and after the same costs.
+The rebalance works on shares held directly. Out of sample, 1 January 2020 to 22 December 2026, on the same stocks and after the same costs:
 
 | Method | Return a year | Sharpe | Max drawdown | Turnover a year |
 | --- | --- | --- | --- | --- |
 | Equal weights | 22.7% | 0.92 | 37.2% | 33% |
 | Mean-variance | 21.6% | 0.84 | 32.1% | 216% |
-| RA-HRL, average of five seeds | 14.6% | 0.55 | 38.8% | 264% |
 
-**RA-HRL lost to both.** The five seeds on their own have Sharpe ratios from 0.45 to 0.64, so this is not one unlucky run. Most of the gap comes from 2020 and 2021: the CVaR limit looks back a year, so after the March 2020 crash it held about half the money in cash and missed the rebound. It returned -7.6% in 2020 against 30.6% for equal weights. Equal weights holding the same cash would have returned -6.9%.
-
-The design was changed once, after a trial trained on data before 2017 and scored on 2017 to 2019. It has not been changed since the 2020 onwards results were seen.
+Mean-variance fell less at its worst but did not beat equal weights on return or Sharpe ratio.
 
 ## How the chat is kept honest
 
 - Every number in an answer must match a tool result from that question, at the precision shown. If one does not, the model gets one chance to fix it, and then the answer is withheld.
 - Every answer must cite the tool results it used. Select a citation to see the raw output.
-- An answer that tells the family to buy or sell is withheld, unless the rebalance tool ran and the result suits their risk profile.
+- An answer that tells the family to buy or sell is withheld, unless a rebalance or fund switch was computed and passed its suitability check.
 - Steps and tokens are capped for each question.
+- Each answer lists the steps behind it: model calls, tools, time, tokens and check results.
 
 These checks catch wrong figures and common advice wording. They cannot prove that a sentence uses the right figure for the right thing.
 
@@ -119,8 +145,11 @@ A public copy refuses uploads, so nobody can send it a real statement. Render st
 
 ## Known limits
 
-- The optimiser only uses today's Nifty 50 members that were already listed in 2010, which flatters all three methods.
-- The suitability limits are assumptions made for this demo, not regulation. Orders leave out tax on gains.
+- Tax follows the rules for tax year 2026-27 for a resident individual and assumes they stay the same. It leaves out surcharge, losses brought forward and the 31 January 2018 cost rule. Check with a tax adviser before acting.
+- Exit loads come from fund house factsheets, except HDFC Corporate Bond's and the date Axis Midcap's rule changed, which come from third-party sites. Only four regular plans have their direct twin in the data. For any other, the app says the commission is not known.
+- The switch planner needs every purchase date, so it leaves out a fund whose statement starts part-way through.
+- The optimiser only uses today's Nifty 50 members that were already listed in 2010, which flatters both methods.
+- The suitability limits are assumptions made for this demo, not regulation. The share rebalance leaves out tax on gains.
 - The free Gemini models are often overloaded. An answer can take a minute, or ask you to try again.
 - Momentum uses today's Nifty 50 members for past dates (survivorship bias), so its returns and its benchmark's are both flattered.
 - CAS support covers CAMS and KFintech statements. It has been tested on a synthetic statement in the CAMS detailed layout, not yet on a real one.

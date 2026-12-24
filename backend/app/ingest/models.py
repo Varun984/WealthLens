@@ -1,6 +1,6 @@
 from dataclasses import dataclass, field
 
-from app.core.models import Holding
+from app.core.models import Holding, Lot
 
 
 class IngestError(ValueError):
@@ -15,3 +15,4 @@ class IngestError(ValueError):
 class Parsed:
     holdings: list[Holding]
     warnings: list[str] = field(default_factory=list)
+    lots: list[Lot] = field(default_factory=list)

@@ -31,3 +31,6 @@ Thumbs.db
 
 # Private notes, never published
 /notes/
+
+# Papers and other private documents
+/*.pdf

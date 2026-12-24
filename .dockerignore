@@ -6,5 +6,5 @@
 !backend/scripts
 !data/cache
 !data/demo
-!research/policies.json
+!data/eval
 **/__pycache__

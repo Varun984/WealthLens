@@ -30,17 +30,18 @@ START = date(2023, 1, 2)
 PAISA, UNIT = Decimal("0.01"), Decimal("0.001")
 LAKH = 100_000
 
+# Four regular plans, sold by a distributor, and two direct plans.
 # isin, scheme code, AMC, printed name, folio, target value today, monthly SIP
 FUNDS = [
-    ("INF179K01YV8", "HLCG", "HDFC Mutual Fund", "HDFC Large Cap Fund", "9000101 / 11", 48, 25_000),
-    ("INF179K01XD8", "HCBG", "HDFC Mutual Fund", "HDFC Corporate Bond Fund", "9000101 / 11", 25, 0),
-    ("INF109K016L0", "P8016", "ICICI Prudential Mutual Fund", "ICICI Prudential Large Cap Fund",
+    ("INF179K01BE2", "HLCG", "HDFC Mutual Fund", "HDFC Large Cap Fund", "9000101 / 11", 48, 25_000),
+    ("INF179K01DC2", "HCBG", "HDFC Mutual Fund", "HDFC Corporate Bond Fund", "9000101 / 11", 25, 0),
+    ("INF109K01BL4", "P8016", "ICICI Prudential Mutual Fund", "ICICI Prudential Large Cap Fund",
      "9000202 / 22", 47, 25_000),
     ("INF109K01Q49", "P8042", "ICICI Prudential Mutual Fund", "ICICI Prudential Liquid Fund",
      "9000202 / 22", 10, 0),
     ("INF879O01027", "PP001", "PPFAS Mutual Fund", "Parag Parikh Flexi Cap Fund",
      "9000303 / 33", 28, 20_000),
-    ("INF846K01EH3", "128MC", "Axis Mutual Fund", "Axis Midcap Fund", "9000404 / 44", 22, 15_000),
+    ("INF846K01859", "128MC", "Axis Mutual Fund", "Axis Midcap Fund", "9000404 / 44", 22, 15_000),
 ]  # fmt: skip
 
 # owner, demat account, isin, target value today in lakh
@@ -56,7 +57,7 @@ STOCKS = [
     ("Priya Sharma", "DEMO0002", "INF247L01AP3", 7),
 ]
 # Also listed in the broker file, as some brokers do. Ingest must count it once.
-DUPLICATED_ISIN = "INF179K01XD8"
+DUPLICATED_ISIN = "INF179K01DC2"
 
 
 @dataclass(frozen=True)
@@ -76,6 +77,7 @@ class FundPosition:
     name: str
     folio: str
     asset_class: str
+    regular: bool
     purchases: tuple[Purchase, ...]
     nav: Decimal
 
@@ -157,6 +159,7 @@ def build_family(cache: MarketCache) -> Family:
         funds.append(
             FundPosition(
                 isin, code, amc, name, folio, known[isin].asset_class.value,
+                known[isin].plan == "regular",
                 _purchases(history, target, sip, rng),
                 Decimal(str(round(history.iloc[-1], 4))),
             )
@@ -259,8 +262,9 @@ class _Statement:
         self.advance()
         self.text(self.LEFT, "Rajesh Sharma")
         self.advance()
-        name = f"{fund.code}-{fund.name} - Direct Plan - Growth"
-        self.text(self.LEFT, f"{name} - ISIN: {fund.isin}(Advisor: DIRECT)   Registrar : CAMS")
+        plan, adviser = ("Regular", "ARN-000000") if fund.regular else ("Direct", "DIRECT")
+        name = f"{fund.code}-{fund.name} - {plan} Plan - Growth"
+        self.text(self.LEFT, f"{name} - ISIN: {fund.isin}(Advisor: {adviser})   Registrar : CAMS")
         self.advance()
         self.text(self.DESCRIPTION, "Opening Unit Balance: 0.000")
         self.advance()

@@ -80,11 +80,30 @@ export type SignalsReport = {
   regime: { as_of: string; regime: string; turbulent_probability: number; backtest: Backtest };
 };
 
+export type CostReport = {
+  commission_inr: number;
+  commission_rate: number;
+  fund_value: number;
+  monthly_sip_in_regular_plans: number;
+  funds: {
+    name: string;
+    owner: string;
+    isin: string;
+    plan: "regular" | "direct" | "unknown";
+    value: number;
+    commission_rate: number | null;
+    commission_inr: number | null;
+    monthly_sip: number;
+  }[];
+  duplicates: { fund_a: string; fund_b: string; value: number; commission_inr: number }[];
+};
+
 export type Dashboard = {
   portfolio: ToolResult<Portfolio>;
   allocation: ToolResult<AllocationReport>;
   risk: ToolResult<MarketRisk>;
   overlap: ToolResult<OverlapReport>;
+  costs: ToolResult<CostReport>;
 };
 
 export const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
@@ -116,13 +135,14 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
 
 export async function loadDashboard(): Promise<Dashboard> {
   const base = `/portfolios/${PORTFOLIO}`;
-  const [portfolio, allocation, risk, overlap] = await Promise.all([
+  const [portfolio, allocation, risk, overlap, costs] = await Promise.all([
     request<Dashboard["portfolio"]>(base),
     request<Dashboard["allocation"]>(`${base}/risk/allocation`),
     request<Dashboard["risk"]>(`${base}/risk/market`),
     request<Dashboard["overlap"]>(`${base}/risk/overlap`),
+    request<Dashboard["costs"]>(`${base}/costs`),
   ]);
-  return { portfolio, allocation, risk, overlap };
+  return { portfolio, allocation, risk, overlap, costs };
 }
 
 /** Set on the public site, where nobody should upload a real statement. */
@@ -136,7 +156,7 @@ export const loadSignals = () => request<ToolResult<SignalsReport>>("/signals");
 export const uploadStatements = (form: FormData) =>
   request<ToolResult<Portfolio>>(`/portfolios/${PORTFOLIO}/ingest`, { method: "POST", body: form });
 
-export type Method = "ra_hrl" | "mean_variance";
+export type Method = "mean_variance" | "equal_weights";
 export type Profile = "conservative" | "moderate" | "aggressive";
 
 type TargetWeight = { isin: string; name: string; weight: number };
@@ -152,7 +172,6 @@ export type OptimiseReport = {
   };
   comparison: {
     backtest: Backtest;
-    seed_sharpes: number[];
     targets: Record<Method, Target>;
     universe_size: number;
   };
@@ -176,15 +195,64 @@ export type Order = {
   value: string;
 };
 
+export type Suitability = {
+  profile: Profile;
+  suitable: boolean;
+  rules: { rule: string; passed: boolean; reason: string }[];
+};
+
+export type SwitchProposal = {
+  plan: {
+    years: number;
+    options: {
+      strategy: string;
+      label: string;
+      funds: string[];
+      tax: number;
+      exit_load: number;
+      levies: number;
+      final_value: number;
+      gain_over_keeping: number;
+    }[];
+    best: string;
+    break_even_years: number | null;
+    sensitivity: { equity_growth: number; gain_over_keeping: number }[];
+    steps: {
+      day: string;
+      tax: number;
+      exit_load: number;
+      levies: number;
+      moves: {
+        owner: string;
+        from_fund: string;
+        to_fund: string;
+        share: number;
+        sold: number;
+        reinvested: number;
+      }[];
+    }[];
+  } | null;
+  suitability: Suitability;
+  audit_id: number;
+};
+
+export type Evaluation = {
+  run_on: string;
+  models: string[];
+  runs: number;
+  correct: number;
+  withheld: number;
+  wrong: number;
+  unavailable: number;
+  median_seconds: number;
+  cases: { id: string; question: string; outcomes: string[]; faults: string[] }[];
+};
+
 export type RebalanceProposal = {
   method: Method;
   before: { equity: number };
   after: { equity: number };
-  suitability: {
-    profile: Profile;
-    suitable: boolean;
-    rules: { rule: string; passed: boolean; reason: string }[];
-  };
+  suitability: Suitability;
   plan: { orders: Order[]; cash_left: string; estimated_cost: string } | null;
   audit_id: number;
 };
@@ -203,11 +271,21 @@ export type ToolCall = {
   result: ToolResult<unknown>;
 };
 
+export type TraceStep = {
+  kind: "model" | "tool" | "check";
+  name: string;
+  ok: boolean;
+  milliseconds: number;
+  output_tokens: number;
+  detail: string;
+};
+
 export type Answer = {
   text: string;
   status: "answered" | "withheld" | "declined";
   calls: ToolCall[];
   problems: string[];
+  trace: TraceStep[];
 };
 
 const post = (body: unknown): RequestInit => ({
@@ -229,6 +307,14 @@ export const proposeRebalance = (method: Method, profile: Profile) =>
     `/portfolios/${PORTFOLIO}/rebalance`,
     post({ method, profile }),
   );
+
+export const proposeSwitch = (profile: Profile, years: number) =>
+  request<ToolResult<SwitchProposal>>(
+    `/portfolios/${PORTFOLIO}/fund-switch`,
+    post({ profile, years }),
+  );
+
+export const loadEvaluation = () => request<ToolResult<Evaluation>>("/evaluation");
 
 export const loadAudit = () => request<ToolResult<AuditTrail>>(`/portfolios/${PORTFOLIO}/audit`);
 

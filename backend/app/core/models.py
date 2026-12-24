@@ -64,6 +64,17 @@ class Holding(Frozen):
     as_of: date
 
 
+class Lot(Frozen):
+    """Units of a fund bought on one day and still held. Tax and exit loads depend on these."""
+
+    owner: Text
+    isin: Isin
+    account: Text
+    bought: date
+    units: Annotated[Decimal, Field(gt=0)]
+    cost: Annotated[Decimal, Field(ge=0)]
+
+
 class Source(Frozen):
     """Where a number came from."""
 
@@ -75,6 +86,7 @@ class Source(Frozen):
 class Portfolio(Frozen):
     id: Text
     holdings: Annotated[list[Holding], Field(min_length=1)]
+    lots: list[Lot] = []  # oldest first; only for funds whose full history was in the statement
     sources: list[Source] = []
     warnings: list[str] = []
 

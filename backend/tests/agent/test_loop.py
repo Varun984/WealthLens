@@ -60,9 +60,7 @@ def context(demo_portfolio: Portfolio, cache: MarketCache, tmp_path: Path) -> Co
     def no_signals() -> Any:  # noqa: ANN401
         raise AssertionError("not used here")
 
-    return Context(
-        demo_portfolio, cache, tmp_path / "none.json", AuditLog(tmp_path / "a.db"), no_signals
-    )
+    return Context(demo_portfolio, cache, AuditLog(tmp_path / "a.db"), no_signals)
 
 
 def _run(script: Script, context: Context, history: list[Turn] | None = None) -> Answer:
@@ -181,5 +179,30 @@ def test_every_tool_has_a_closed_schema() -> None:
     specs = {s.name: s.input_schema for s in tool_specs()}
     assert set(specs) == set(TOOLS)
     assert not any(s["additionalProperties"] for s in specs.values())
-    assert specs["propose_rebalance"]["properties"]["method"]["enum"] == ["mean_variance", "ra_hrl"]
+    assert specs["propose_rebalance"]["properties"]["method"]["enum"] == [
+        "mean_variance",
+        "equal_weights",
+    ]
     assert "$ref" not in str(specs)
+
+
+def test_the_trace_lists_every_step_in_order(context: Context) -> None:
+    script = Script(_calls("get_market_risk"), _says("Volatility is 55.5% [1]."), _says(GOOD))
+    trace = _run(script, context).trace
+    assert [(t.kind, t.ok) for t in trace] == [
+        ("model", True),
+        ("tool", True),
+        ("model", True),
+        ("check", False),
+        ("model", True),
+        ("check", True),
+    ]
+    assert "55.5%" in trace[3].detail
+
+
+def test_a_year_from_the_question_may_be_repeated_but_an_amount_may_not() -> None:
+    text = "I have no figures for 2019."
+    assert find_problems(text, [], "How much commission did we pay in 2019?") == []
+    assert find_problems(text, []) == ["No tool returned 2019"]
+    assert find_problems("Yes, it is 5000.", [], "Is it 5000 a year?") == ["No tool returned 5000"]
+    assert find_problems("Yes, 2019%.", [], "In 2019?") == ["No tool returned 2019%"]

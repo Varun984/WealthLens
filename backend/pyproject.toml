@@ -38,11 +38,6 @@ data = [
     "requests>=2.32",
     "openpyxl>=3.1",
 ]
-research = [
-    "gymnasium>=1.4.0",
-    "stable-baselines3>=2.9.2",
-    "torch>=2.16.0",
-]
 
 [tool.uv]
 package = false
@@ -74,11 +69,3 @@ plugins = ["pydantic.mypy"]
 module = ["casparser.*", "pyarrow.*", "hmmlearn.*", "scipy.*", "pypfopt.*", "threadpoolctl.*"]
 ignore_missing_imports = true
 
-# PyPI's Linux build of torch pulls in several GB of CUDA libraries.
-[[tool.uv.index]]
-name = "pytorch-cpu"
-url = "https://download.pytorch.org/whl/cpu"
-explicit = true
-
-[tool.uv.sources]
-torch = { index = "pytorch-cpu" }

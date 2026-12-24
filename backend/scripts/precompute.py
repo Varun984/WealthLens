@@ -14,7 +14,7 @@ def main() -> None:
     if settings.results_dir is None:
         raise SystemExit("Set WEALTHLENS_RESULTS_DIR first")
     signals(settings)
-    comparison_for(MarketCache(settings.cache_dir), settings.policies_path)
+    comparison_for(MarketCache(settings.cache_dir))
     print("Saved", ", ".join(sorted(p.name for p in settings.results_dir.iterdir())))
 
 

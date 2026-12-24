@@ -46,6 +46,7 @@ def ingest_files(
     portfolio = Portfolio(
         id=portfolio_id,
         holdings=merged.holdings,
+        lots=cas.lots,
         sources=[*sources, cache.source("instruments")],
         warnings=[*cas.warnings, *broker.warnings, *merged.warnings],
     )

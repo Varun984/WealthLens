@@ -5,22 +5,18 @@ from enum import StrEnum
 from functools import lru_cache
 from pathlib import Path
 
-import numpy as np
 import pandas as pd
 
 from app.backtest.report import BacktestReport, out_of_sample
 from app.config import get_settings
-from app.core.models import Frozen, Portfolio, Source, ToolResult
+from app.core.models import Frozen, Portfolio, ToolResult
 from app.core.precomputed import precomputed
 from app.market.cache import MarketCache
 from app.market.cash import cash_returns
-from app.market.regime import turbulent_probability
 from app.optimise.mean_variance import mean_variance_targets
-from app.optimise.rahrl import STOCK_CAP, build_features, ensemble_targets, rahrl_targets
-from app.optimise.saved import load_policies
 from app.optimise.universe import stock_universe
 
-EQUAL = "Equal weights"
+STOCK_CAP = 0.10
 
 
 class OptimiseError(ValueError):
@@ -29,10 +25,10 @@ class OptimiseError(ValueError):
 
 class Method(StrEnum):
     MEAN_VARIANCE = "mean_variance"
-    RA_HRL = "ra_hrl"
+    EQUAL_WEIGHTS = "equal_weights"
 
 
-NAMES = {Method.MEAN_VARIANCE: "Mean-variance", Method.RA_HRL: "RA-HRL"}
+NAMES = {Method.MEAN_VARIANCE: "Mean-variance", Method.EQUAL_WEIGHTS: "Equal weights"}
 
 
 class TargetWeight(Frozen):
@@ -50,8 +46,7 @@ class Target(Frozen):
 class Comparison(Frozen):
     """Everything here is out of sample, after costs, on the same stocks and dates."""
 
-    backtest: BacktestReport  # the strategy is RA-HRL, averaged over every training seed
-    seed_sharpes: list[float]  # each training seed on its own
+    backtest: BacktestReport  # the strategy is mean-variance
     targets: dict[Method, Target]
     universe_size: int
 
@@ -82,52 +77,38 @@ def _target(row: pd.Series, day: pd.Timestamp, by_symbol: dict[str, tuple[str, s
     )
 
 
-def compare(cache: MarketCache, policies: Path) -> Comparison:
+def compare(cache: MarketCache) -> Comparison:
     prices = stock_universe(cache)
     cash = cash_returns(cache, pd.DatetimeIndex(prices.index))
-    saved, agents = load_policies(policies)
-    index = np.log(cache.prices(["^NSEI"])["^NSEI"]).diff().dropna()
-    features = build_features(prices, turbulent_probability(index, saved.regime))
-
-    learned = ensemble_targets(features, list(agents.values()))
     classic = mean_variance_targets(prices, cash, STOCK_CAP)
-    # Every method starts on the same day, so none has a head start.
-    start = max(learned.index[0], classic.index[0])
-    learned, classic = learned.loc[start:], classic.loc[start:]
-    equal = pd.DataFrame(1 / prices.shape[1], index=learned.index, columns=prices.columns)
-
-    def sharpe(targets: pd.DataFrame) -> float:
-        return out_of_sample(prices, targets, {}, cash).strategy.sharpe
-
+    equal = pd.DataFrame(1 / prices.shape[1], index=classic.index, columns=prices.columns)
     members = cache.nifty50_members()
     return Comparison(
-        backtest=out_of_sample(
-            prices, learned, {NAMES[Method.MEAN_VARIANCE]: classic, EQUAL: equal}, cash
-        ),
-        seed_sharpes=[sharpe(rahrl_targets(features, a).loc[start:]) for a in agents.values()],
+        backtest=out_of_sample(prices, classic, {NAMES[Method.EQUAL_WEIGHTS]: equal}, cash),
         targets={
-            Method.RA_HRL: _target(learned.iloc[-1], learned.index[-1], members),
-            Method.MEAN_VARIANCE: _target(classic.iloc[-1], classic.index[-1], members),
+            method: _target(targets.iloc[-1], targets.index[-1], members)
+            for method, targets in (
+                (Method.MEAN_VARIANCE, classic),
+                (Method.EQUAL_WEIGHTS, equal),
+            )
         },
         universe_size=prices.shape[1],
     )
 
 
 @lru_cache(maxsize=2)
-def _compare_once(cache_dir: Path, policies: Path, version: str, trained: float) -> Comparison:
+def _compare_once(cache_dir: Path, version: str) -> Comparison:
     """Takes seconds and depends only on files, so keep it until one of them changes."""
     return precomputed(
         get_settings().results_dir,
         "comparison",
         Comparison,
-        lambda: compare(MarketCache(cache_dir), policies),
+        lambda: compare(MarketCache(cache_dir)),
     )
 
 
-def comparison_for(cache: MarketCache, policies: Path) -> Comparison:
-    if not policies.is_file():
-        load_policies(policies)  # raises an error that says how to make it
-    return _compare_once(cache.root, policies, cache.version(), policies.stat().st_mtime)
+def comparison_for(cache: MarketCache) -> Comparison:
+    return _compare_once(cache.root, cache.version())
 
 
 def stock_sleeve(portfolio: Portfolio, universe: dict[str, str], stocks: set[str]) -> StockSleeve:
@@ -151,31 +132,22 @@ def stock_sleeve(portfolio: Portfolio, universe: dict[str, str], stocks: set[str
     )
 
 
-def optimise_tool(
-    portfolio: Portfolio, cache: MarketCache, policies: Path
-) -> ToolResult[OptimiseReport]:
-    comparison = comparison_for(cache, policies)
+def optimise_tool(portfolio: Portfolio, cache: MarketCache) -> ToolResult[OptimiseReport]:
+    comparison = comparison_for(cache)
     members = cache.nifty50_members()
     universe = dict(members[str(s)] for s in stock_universe(cache).columns)
     stocks = {isin for isin, i in cache.instruments().items() if i.kind == "stock"}
     sleeve = stock_sleeve(portfolio, universe, stocks)
-    trained = load_policies(policies)[0].train_end
     return ToolResult[OptimiseReport](
         tool="optimise.report",
         data=OptimiseReport(sleeve=sleeve, comparison=comparison),
         sources=[
             *portfolio.sources,
             *(cache.source(s) for s in ("prices", "navs", "nifty50")),
-            Source(
-                id="ra_hrl_policies",
-                ref="research/policies.json",
-                as_of=date.fromisoformat(trained),
-            ),
         ],
         warnings=[
             "Only direct stocks are optimised. Funds, gold, debt and cash stay as they are.",
-            "Both methods choose from today's Nifty 50 members, which flatters past returns."
-            " Compare them with equal weights, which has the same bias.",
+            "Both methods choose from today's Nifty 50 members, which flatters past returns.",
             *(
                 f"{name} is not covered by the optimiser and stays as it is"
                 for name in sleeve.left_alone

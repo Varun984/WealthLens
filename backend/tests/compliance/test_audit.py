@@ -13,12 +13,12 @@ def path(tmp_path: Path) -> Path:
 
 def test_entries_come_back_in_order_with_their_details(path: Path) -> None:
     log = AuditLog(path)
-    log.append("p", "suggestion", {"method": "ra_hrl", "reasons": ["a"]})
+    log.append("p", "suggestion", {"method": "mean_variance", "reasons": ["a"]})
     log.append("other", "suggestion", {})
     second = log.append("p", "blocked", {"n": 2})
     entries = AuditLog(path).entries("p")
     assert [e.event for e in entries] == ["suggestion", "blocked"]
-    assert entries[0].details == {"method": "ra_hrl", "reasons": ["a"]}
+    assert entries[0].details == {"method": "mean_variance", "reasons": ["a"]}
     assert entries[1] == second
 
 

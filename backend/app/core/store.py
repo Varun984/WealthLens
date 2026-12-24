@@ -6,7 +6,7 @@ from collections.abc import Iterator
 from contextlib import contextmanager
 from pathlib import Path
 
-from app.core.models import Holding, Portfolio, Source
+from app.core.models import Holding, Lot, Portfolio, Source
 
 _SCHEMA = """
 CREATE TABLE IF NOT EXISTS portfolios (
@@ -26,6 +26,17 @@ CREATE TABLE IF NOT EXISTS holdings (
     account TEXT NOT NULL,
     as_of TEXT NOT NULL,
     PRIMARY KEY (portfolio_id, owner, isin)
+);
+CREATE TABLE IF NOT EXISTS lots (
+    portfolio_id TEXT NOT NULL REFERENCES portfolios (id) ON DELETE CASCADE,
+    position INTEGER NOT NULL,
+    owner TEXT NOT NULL,
+    isin TEXT NOT NULL,
+    account TEXT NOT NULL,
+    bought TEXT NOT NULL,
+    units TEXT NOT NULL,
+    cost TEXT NOT NULL,
+    PRIMARY KEY (portfolio_id, position)
 );
 """
 
@@ -71,6 +82,14 @@ class PortfolioStore:
                 " :asset_class, :units, :value, :owner, :account, :as_of)",
                 rows,
             )
+            db.executemany(
+                "INSERT INTO lots VALUES (:portfolio_id, :position, :owner, :isin, :account,"
+                " :bought, :units, :cost)",
+                [
+                    {"portfolio_id": portfolio.id, "position": i, **lot.model_dump(mode="json")}
+                    for i, lot in enumerate(portfolio.lots)
+                ],
+            )
 
     def load(self, portfolio_id: str) -> Portfolio:
         with self._connect() as db:
@@ -80,9 +99,13 @@ class PortfolioStore:
             rows = db.execute(
                 "SELECT * FROM holdings WHERE portfolio_id = ? ORDER BY position", (portfolio_id,)
             ).fetchall()
+            lots = db.execute(
+                "SELECT * FROM lots WHERE portfolio_id = ? ORDER BY position", (portfolio_id,)
+            ).fetchall()
         return Portfolio(
             id=portfolio_id,
             holdings=[Holding.model_validate(dict(r)) for r in rows],
+            lots=[Lot.model_validate(dict(r)) for r in lots],
             sources=[Source.model_validate(s) for s in json.loads(head["sources"])],
             warnings=json.loads(head["warnings"]),
         )

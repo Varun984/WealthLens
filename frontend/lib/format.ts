@@ -10,6 +10,13 @@ export function formatInr(value: string): string {
   return `₹${amount.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 }
 
+/** Whole rupees, for figures where paise would only be noise. */
+export function formatRupees(value: number): string {
+  if (Math.abs(value) >= LAKH) return formatInr(String(value)).replace("₹-", "-₹");
+  const whole = Math.round(value);
+  return `${whole < 0 ? "-" : ""}₹${Math.abs(whole).toLocaleString("en-IN")}`;
+}
+
 /** 0.1213 becomes 12.1%. */
 export const formatPercent = (value: number, digits = 1): string =>
   `${(value * 100).toFixed(digits)}%`;

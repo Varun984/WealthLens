@@ -1,6 +1,6 @@
 # WealthLens
 
-An agentic wealth-intelligence demo for affluent Indian families: ingest a CAS statement and broker holdings, measure risk, read signals, propose a rebalance (mean-variance vs an RA-HRL allocator built in `research/`), check suitability, and explain every number.
+A conflict-free portfolio audit for affluent Indian families: ingest a CAS statement and broker holdings, measure what commissions and duplicated funds cost each year, plan the way out after tax and exit loads, check suitability, and explain every number in a chat whose reliability is measured. Risk, signals and a mean-variance rebalance support the audit.
 
 **Read PLAN.md before starting any task.** It holds the goal, MVP scope, architecture, stack, data sources, week-by-week plan and risks. Stay inside the MVP list unless I say otherwise; put new ideas in the "later" list in PLAN.md.
 
@@ -19,4 +19,5 @@ An agentic wealth-intelligence demo for affluent Indian families: ingest a CAS s
 - Backend (from `backend/`): `uv sync`, `uv run pytest`, `uv run ruff check .`, `uv run mypy`, `uv run uvicorn app.main:app --reload`
 - Frontend (from `frontend/`): `npm ci`, `npm test`, `npm run lint`, `npm run dev`
 - Refresh cached market data (network): `uv run python -m scripts.refresh_cache`
+- Grade the live chat (network, uses API quota): `uv run python -m scripts.evaluate_agent`
 - Rebuild the demo family (offline): `uv run python -m scripts.generate_demo`

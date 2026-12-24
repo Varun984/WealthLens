@@ -5,7 +5,7 @@ services:
     volumes:
       - ./data/cache:/srv/data/cache:ro
       - ./data/demo:/srv/data/demo:ro
-      - ./research:/srv/research:ro
+      - ./data/eval:/srv/data/eval:ro
       - runtime:/srv/data/runtime
     environment:
       GEMINI_API_KEY: ${GEMINI_API_KEY:-}
