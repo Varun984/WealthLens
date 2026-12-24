@@ -9,3 +9,27 @@ export function formatInr(value: string): string {
   if (Math.abs(amount) >= LAKH) return `₹${(amount / LAKH).toFixed(2)} L`;
   return `₹${amount.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 }
+
+/** 0.1213 becomes 12.1%. */
+export const formatPercent = (value: number, digits = 1): string =>
+  `${(value * 100).toFixed(digits)}%`;
+
+/** 2026-12-22 becomes 22 Dec 2026. */
+export const formatDate = (iso: string): string =>
+  new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+
+const ASSET_CLASSES: Record<string, string> = {
+  equity: "Indian equity",
+  us_equity: "US equity",
+  debt: "Debt",
+  gold: "Gold",
+  cash: "Cash and liquid funds",
+  other: "Other",
+};
+
+export const assetClassName = (key: string): string => ASSET_CLASSES[key] ?? key;

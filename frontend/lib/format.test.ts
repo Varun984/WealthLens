@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatInr } from "./format";
+import { assetClassName, formatDate, formatInr, formatPercent } from "./format";
 
 describe("formatInr", () => {
   it.each([
@@ -14,4 +14,18 @@ describe("formatInr", () => {
   it("rejects text that is not a number", () => {
     expect(() => formatInr("abc")).toThrow();
   });
+});
+
+it("formats fractions as percentages", () => {
+  expect(formatPercent(0.1213)).toBe("12.1%");
+  expect(formatPercent(0.01076, 2)).toBe("1.08%");
+});
+
+it("formats dates without shifting the day", () => {
+  expect(formatDate("2026-12-22")).toBe("22 Dec 2026");
+});
+
+it("names asset classes and passes unknown ones through", () => {
+  expect(assetClassName("us_equity")).toBe("US equity");
+  expect(assetClassName("art")).toBe("art");
 });

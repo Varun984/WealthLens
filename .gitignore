@@ -28,3 +28,6 @@ out/
 Thumbs.db
 .idea/
 .vscode/
+
+# Private notes, never published
+/notes/
