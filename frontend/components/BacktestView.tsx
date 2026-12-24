@@ -15,12 +15,14 @@ import { formatDate, formatPercent } from "@/lib/format";
 
 const COLOURS = ["var(--series-1)", "var(--series-2)", "var(--series-3)"];
 
-export function BacktestView({ backtest }: { backtest: Backtest }) {
+type Props = { backtest: Backtest; name?: string };
+
+export function BacktestView({ backtest, name = "Strategy" }: Props) {
   const rows = [
-    { name: "Strategy", ...backtest.strategy },
-    ...Object.entries(backtest.benchmarks).map(([name, p]) => ({ name, ...p })),
+    { name, ...backtest.strategy },
+    ...Object.entries(backtest.benchmarks).map(([key, p]) => ({ name: key, ...p })),
   ];
-  const points = backtest.curve.map((p) => ({ date: p.date, ...p.values }));
+  const points = backtest.curve.map((p) => ({ date: p.date, ...p.values, [name]: p.values.Strategy }));
   return (
     <>
       <p className="text-sm text-muted">
